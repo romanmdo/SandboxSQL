@@ -41,6 +41,7 @@ export interface SampleQuery {
 export interface DatabasePreset {
   id: string;
   name: string;
+  category?: string;
   badge: string;
   description: string;
   tables: RelationTable[];

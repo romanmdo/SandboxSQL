@@ -10,7 +10,7 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react';
-import type { QueryLanguage } from '../types/database';
+import type { QueryLanguage } from '../types/database.ts';
 
 interface DocumentationViewProps {
   onTryExample: (language: QueryLanguage, query: string, presetId?: string) => void;
@@ -22,23 +22,23 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
   >('overview');
 
   const sections = [
-    { id: 'overview', label: 'Arquitectura & Teorema de Codd', icon: Cpu },
-    { id: 'ra', label: '1. Álgebra Relacional (RA)', icon: Sparkles },
-    { id: 'trc', label: '2. Cálculo de Tuplas (TRC)', icon: Layers },
-    { id: 'drc', label: '3. Cálculo de Dominios (DRC)', icon: Code2 },
-    { id: 'sql_dml', label: '4. Consultas SQL DML', icon: Terminal },
-    { id: 'sql_ddl', label: '5. Consultas SQL DDL', icon: Database },
-    { id: 'mkd', label: '6. Exportación .mkd & Open Source', icon: FileDown },
+    { id: 'overview', label: 'Arquitectura & Codd', icon: Cpu },
+    { id: 'ra', label: '1. Álgebra Relacional', icon: Sparkles },
+    { id: 'trc', label: '2. Cálculo de Tuplas', icon: Layers },
+    { id: 'drc', label: '3. Cálculo de Dominios', icon: Code2 },
+    { id: 'sql_dml', label: '4. SQL DML', icon: Terminal },
+    { id: 'sql_ddl', label: '5. SQL DDL', icon: Database },
+    { id: 'mkd', label: '6. Exportación .mkd', icon: FileDown },
   ] as const;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Sidebar Nav */}
-      <aside className="lg:col-span-3 space-y-2">
-        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
-          <div className="flex items-center gap-2 text-indigo-400 font-semibold text-sm mb-3">
-            <BookOpen className="w-4 h-4" />
-            <span>Manual Técnico SetQuery</span>
+      <aside className="lg:col-span-3 space-y-3">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
+          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-xs mb-2.5 px-1">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Documentación SetQuery</span>
           </div>
           <nav className="space-y-1">
             {sections.map((sec) => {
@@ -48,13 +48,13 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                 <button
                   key={sec.id}
                   onClick={() => setActiveSection(sec.id)}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-xs font-medium transition-all ${
+                  className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left text-xs font-medium transition ${
                     isActive
-                      ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 shadow-sm'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                      ? 'bg-black dark:bg-white text-white dark:text-black font-semibold shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
                   <span>{sec.label}</span>
                 </button>
               );
@@ -62,195 +62,165 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
           </nav>
         </div>
 
-        <div className="bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-indigo-500/20 rounded-xl p-4 text-xs text-slate-300 space-y-2">
-          <p className="font-semibold text-indigo-300">Acceso Instantáneo (Sin Sesión)</p>
-          <p className="text-slate-400 leading-relaxed">
-            SetQuery ejecuta su motor relacional 100% en el navegador (Client-Side In-Memory
-            Engine). No requiere registro ni inicio de sesión, y conserva tu progreso localmente.
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 text-xs text-slate-600 dark:text-slate-400 space-y-1.5 shadow-sm">
+          <p className="font-semibold text-slate-800 dark:text-slate-200">Sin autenticación</p>
+          <p className="text-[11px] leading-relaxed">
+            SetQuery procesa todas las expresiones 100% en el navegador en memoria (Zero-Auth Sandbox).
           </p>
         </div>
       </aside>
 
       {/* Main Content */}
-      <div className="lg:col-span-9 bg-slate-900/80 border border-slate-800 rounded-xl p-6 space-y-6">
+      <div className="lg:col-span-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-5">
         {activeSection === 'overview' && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 mb-2">
-                Documentación Oficial · AlgebraDB v1.0
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-300 dark:border-neutral-700 mb-2">
+                AlgebraDB v1.0 · Open Source
               </span>
-              <h2 className="text-2xl font-bold text-white">
-                SetQuery (AlgebraDB): Motor Multi-Paradigma de Bases de Datos Relacionales
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                SetQuery: Motor de Evaluación Relacional Multi-Paradigma
               </h2>
-              <p className="text-slate-300 text-sm mt-2 leading-relaxed">
-                <strong>AlgebraDB</strong> ( a través de su interfaz interactiva{' '}
-                <strong>SetQuery</strong>) es un entorno web de código abierto diseñado para la
-                experimentación, enseñanza y verificación formal de consultas sobre el Modelo
-                Relacional propuesto por <em>Edgar F. Codd (1970)</em>.
+              <p className="text-slate-600 dark:text-slate-300 text-xs mt-1.5 leading-relaxed">
+                Diseñado para la experimentación, estudio y verificación de los cinco formalismos del Modelo Relacional:
+                Álgebra Relacional procedural, Cálculos declarativos de Tuplas y Dominios, y SQL estándar.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-4">
-                <h3 className="text-indigo-400 font-semibold text-sm mb-1">
-                  Paradigma Procedural
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
+                <h3 className="text-slate-900 dark:text-white font-semibold text-xs mb-1">
+                  Álgebra Relacional
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  <strong>Álgebra Relacional (RA):</strong> Especifica <em>cómo</em> construir la
-                  relación resultado aplicando una secuencia anidada de operadores sobre conjuntos (
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Procedural: especifica <em>cómo</em> obtener el resultado mediante operadores de conjunto (
                   <code>σ, π, ρ, ⋈, ∪, ∩, −, ×, ÷</code>).
                 </p>
               </div>
-              <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-4">
-                <h3 className="text-cyan-400 font-semibold text-sm mb-1">
-                  Paradigma Declarativo Formal
+              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
+                <h3 className="text-cyan-600 dark:text-cyan-400 font-semibold text-xs mb-1">
+                  Cálculo Relacional
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  <strong>Cálculo de Tuplas (TRC) y Dominios (DRC):</strong> Especifican{' '}
-                  <em>qué</em> propiedades lógicas de primer orden deben cumplir las tuplas o
-                  dominios buscados (<code>{'{ t | P(t) }'}</code> y{' '}
-                  <code>{'{ <x₁, x₂> | P(x₁, x₂) }'}</code>).
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Declarativo formal: especifica <em>qué</em> propiedades deben satisfacer las tuplas (TRC) o dominios (DRC).
                 </p>
               </div>
-              <div className="bg-slate-950/70 border border-slate-800 rounded-lg p-4">
-                <h3 className="text-amber-400 font-semibold text-sm mb-1">
-                  Estándar Industrial SQL
+              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
+                <h3 className="text-amber-600 dark:text-amber-400 font-semibold text-xs mb-1">
+                  SQL DML &amp; DDL
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  <strong>SQL DML &amp; DDL:</strong> Manipulación de datos (<code>SELECT</code>,{' '}
-                  <code>JOIN</code>, <code>GROUP BY</code>, <code>INSERT</code>,{' '}
-                  <code>UPDATE</code>, <code>DELETE</code>) y definición de esquemas (
-                  <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>,{' '}
-                  <code>TRUNCATE</code>).
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Estándar industrial para consulta (`SELECT`, `JOIN`, `GROUP BY`) y definición (`CREATE`, `ALTER`, `DROP`).
                 </p>
               </div>
             </div>
 
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 space-y-3">
-              <h3 className="text-base font-semibold text-white">
-                Teorema de Equivalencia de Codd en SetQuery
+            <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-2">
+              <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                Equivalencia de Codd &amp; Exportación .mkd
               </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                El Teorema de Codd demuestra que el <strong>Álgebra Relacional Básica</strong>, el{' '}
-                <strong>Cálculo Relacional de Tuplas Seguro</strong> y el{' '}
-                <strong>Cálculo Relacional de Dominios Seguro</strong> tienen exactamente el mismo
-                poder expresivo. Por ello, cada vez que evalúas una consulta en SetQuery, el motor
-                genera automáticamente:
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Toda consulta evaluada genera automáticamente el árbol de operaciones paso a paso y la traducción equivalente
+                entre los distintos paradigmas, con exportación nativa a archivos Markdown extendidos (<code>.mkd</code>).
               </p>
-              <ul className="list-disc list-inside text-xs text-slate-400 space-y-1">
-                <li>
-                  <strong>Árbol y Traza Paso a Paso:</strong> Inspección de relaciones intermedias
-                  y cardinalidad en cada nodo de evaluación.
-                </li>
-                <li>
-                  <strong>Traducciones Equivalentes:</strong> Conversión cruzada entre RA, TRC, DRC
-                  y SQL para comparar cómo se expresa la misma consulta en cada formalismo.
-                </li>
-                <li>
-                  <strong>Exportación en formato .mkd:</strong> Descarga directa de reportes y
-                  cuadernos de consultas en archivos Markdown extendidos (<code>.mkd</code>).
-                </li>
-              </ul>
             </div>
           </div>
         )}
 
         {activeSection === 'ra' && (
-          <div className="space-y-5">
-            <h2 className="text-xl font-bold text-white">
-              1. Guía de Sintaxis: Álgebra Relacional (RA)
+          <div className="space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              1. Álgebra Relacional (RA)
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              El evaluador de Álgebra Relacional de SetQuery soporta tanto símbolos matemáticos
-              Unicode (insertables con un clic desde la barra de símbolos) como alias en texto
-              ASCII. Todas las operaciones aplican semántica estricta de conjuntos (sin tuplas
-              duplicadas).
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Soporta operadores matemáticos Unicode y sintaxis ASCII equivalente. Todas las relaciones operan con semántica estricta de conjuntos (sin duplicados).
             </p>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400 bg-slate-950/60">
-                    <th className="p-2.5">Operador</th>
-                    <th className="p-2.5">Notación Matemática</th>
-                    <th className="p-2.5">Alias ASCII</th>
-                    <th className="p-2.5">Semántica</th>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-950">
+                    <th className="p-2">Operador</th>
+                    <th className="p-2">Matemático</th>
+                    <th className="p-2">ASCII</th>
+                    <th className="p-2">Descripción</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70 text-slate-300">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
                   <tr>
-                    <td className="p-2.5 font-medium text-indigo-300">Selección</td>
-                    <td className="p-2.5 font-mono">σ_{'{condición}'}(R)</td>
-                    <td className="p-2.5 font-mono">sigma[cond](R) / select[cond](R)</td>
-                    <td className="p-2.5">Filtra filas que cumplen el predicado booleano.</td>
+                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Selección</td>
+                    <td className="p-2">σ_{'{cond}'}(R)</td>
+                    <td className="p-2">sigma[cond](R)</td>
+                    <td className="p-2 font-sans">Filtra filas por condición lógica.</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-medium text-indigo-300">Proyección</td>
-                    <td className="p-2.5 font-mono">π_{'{c1, c2}'}(R)</td>
-                    <td className="p-2.5 font-mono">pi[c1, c2](R) / project[c1, c2](R)</td>
-                    <td className="p-2.5">Extrae columnas específicas eliminando duplicados.</td>
+                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Proyección</td>
+                    <td className="p-2">π_{'{cols}'}(R)</td>
+                    <td className="p-2">pi[cols](R)</td>
+                    <td className="p-2 font-sans">Extrae columnas y elimina duplicados.</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-medium text-indigo-300">Renombramiento</td>
-                    <td className="p-2.5 font-mono">ρ_{'{S(a1, a2)}'}(R)</td>
-                    <td className="p-2.5 font-mono">rho[S](R) / rename[old-&gt;new](R)</td>
-                    <td className="p-2.5">Renombra la relación y/o sus atributos.</td>
+                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Renombramiento</td>
+                    <td className="p-2">ρ_{'{S}'}(R)</td>
+                    <td className="p-2">rho[S](R)</td>
+                    <td className="p-2 font-sans">Renombra la relación o atributos.</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-medium text-indigo-300">Reunión Natural</td>
-                    <td className="p-2.5 font-mono">R ⋈ S</td>
-                    <td className="p-2.5 font-mono">R join S</td>
-                    <td className="p-2.5">Igualdad automática en atributos homónimos.</td>
+                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Reunión Natural</td>
+                    <td className="p-2">R ⋈ S</td>
+                    <td className="p-2">R join S</td>
+                    <td className="p-2 font-sans">Reunión por atributos homónimos.</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-medium text-indigo-300">Reunión Theta</td>
-                    <td className="p-2.5 font-mono">R ⋈_{'{cond}'} S</td>
-                    <td className="p-2.5 font-mono">R join[cond] S</td>
-                    <td className="p-2.5">Producto cartesiano filtrado por condición θ.</td>
+                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Reunión Theta</td>
+                    <td className="p-2">R ⋈_{'{cond}'} S</td>
+                    <td className="p-2">R join[cond] S</td>
+                    <td className="p-2 font-sans">Producto cruz filtrado por condición.</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-medium text-indigo-300">Unión / Intersección / Dif.</td>
-                    <td className="p-2.5 font-mono">R ∪ S · R ∩ S · R − S</td>
-                    <td className="p-2.5 font-mono">union · intersect · diff</td>
-                    <td className="p-2.5">Operaciones de conjuntos (requieren aridad compatible).</td>
+                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Conjuntos</td>
+                    <td className="p-2">R ∪ S · R ∩ S · R − S</td>
+                    <td className="p-2">union · intersect · diff</td>
+                    <td className="p-2 font-sans">Unión, intersección y diferencia.</td>
                   </tr>
                   <tr>
-                    <td className="p-2.5 font-medium text-indigo-300">División Relacional</td>
-                    <td className="p-2.5 font-mono">R ÷ S</td>
-                    <td className="p-2.5 font-mono">R div S · R / S</td>
-                    <td className="p-2.5">Tuplas de R asociadas con TODAS las tuplas de S.</td>
+                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">División</td>
+                    <td className="p-2">R ÷ S</td>
+                    <td className="p-2">R div S</td>
+                    <td className="p-2 font-sans">Tuplas de R asociadas a todas las de S.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-slate-200">Ejemplos Interactivos</h3>
+            <div className="space-y-2 pt-1">
+              <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">Ejemplos para probar:</h3>
               {[
                 {
-                  title: 'Selección, Reunión Natural y Proyección Anidada',
-                  query:
-                    'π_{nombre, titulo, nota_final}(σ_{nota_final >= 9.0}(Estudiante ⋈ Inscripcion ⋈ Curso))',
+                  title: 'Selección simple (P2 Ej 1 Stock)',
+                  query: "σ_{Mes_Ult_Movim = 'AGOSTO'}(Articulo)",
+                  presetId: 'p2_ej1_stock',
                 },
                 {
-                  title: 'División Relacional (Estudiantes que aprobaron todos los cursos troncales)',
-                  query: 'π_{id_est, id_curso}(Inscripcion) ÷ CursoTroncal',
+                  title: 'Join Natural y Proyección (P2 Ej 2 Cursos)',
+                  query: 'π_{Nombre_y_Apellido, nota}(σ_{Cantidad_Maxima_Alumnos = 25}(Curso ⋈ Realiza ⋈ Alumno))',
+                  presetId: 'p2_ej2_cursos',
                 },
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-950 border border-slate-800 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
-                  <div>
-                    <p className="text-xs font-medium text-indigo-300">{ex.title}</p>
-                    <code className="text-xs font-mono text-slate-200 mt-1 block">{ex.query}</code>
+                  <div className="overflow-hidden">
+                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
-                    onClick={() => onTryExample('RA', ex.query, 'universidad')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium shrink-0 transition"
+                    onClick={() => onTryExample('RA', ex.query, ex.presetId)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3.5 h-3.5" />
-                    Probar en Editor
+                    <Play className="w-3 h-3" />
+                    Probar
                   </button>
                 </div>
               ))}
@@ -259,46 +229,42 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
         )}
 
         {activeSection === 'trc' && (
-          <div className="space-y-5">
-            <h2 className="text-xl font-bold text-white">
-              2. Guía de Sintaxis: Cálculo Relacional de Tuplas (TRC)
+          <div className="space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              2. Cálculo Relacional de Tuplas (TRC)
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              En el Cálculo Relacional de Tuplas una consulta tiene la forma{' '}
-              <code className="text-cyan-300">{'{ t.a1, t.a2 | P(t) }'}</code>, donde{' '}
-              <code>t</code> es una variable de tupla vinculada a una relación mediante{' '}
-              <code>Relacion(t)</code> o <code>t ∈ Relacion</code>, y <code>P(t)</code> es una
-              fórmula lógica de primer orden con conectivos (<code>∧, ∨, ¬, →</code>) y
-              cuantificadores (<code>∃, ∀</code>).
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Estructura: <code className="font-mono text-slate-900 dark:text-slate-100">{'{ t.col1, t.col2 | Relacion(t) ∧ condición }'}</code>.
+              Soporta conectivos lógicos (<code className="font-mono">∧, ∨, ¬, →</code>) y cuantificadores (<code className="font-mono">∃, ∀</code>).
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-2 pt-1">
               {[
                 {
-                  title: 'Variables de tupla libres y condiciones múltiples',
-                  query:
-                    "{ t.id_est, t.nombre, t.promedio | Estudiante(t) ∧ t.carrera = 'Ingeniería en Sistemas' ∧ t.promedio >= 9.0 }",
+                  title: 'Selección con condición simple (P2 Ej 1)',
+                  query: "{t | Articulo(t) ∧ t.Mes_Ult_Movim = 'AGOSTO'}",
+                  presetId: 'p2_ej1_stock',
                 },
                 {
-                  title: 'Fórmula con Cuantificador Existencial (∃)',
-                  query:
-                    '{ e.nombre, e.carrera | Estudiante(e) ∧ ∃i (Inscripcion(i) ∧ i.id_est = e.id_est ∧ i.nota_final >= 9.5) }',
+                  title: 'Cuantificador Existencial ∃ (P2 Ej 2)',
+                  query: "{t | ∃r (Realiza(r) ∧ r.Nombre_Curso = 'BASES DE DATOS' ∧ t.dni = r.dni)}",
+                  presetId: 'p2_ej2_cursos',
                 },
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-950 border border-slate-800 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
-                  <div>
-                    <p className="text-xs font-medium text-cyan-300">{ex.title}</p>
-                    <code className="text-xs font-mono text-slate-200 mt-1 block">{ex.query}</code>
+                  <div className="overflow-hidden">
+                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
-                    onClick={() => onTryExample('TRC', ex.query, 'universidad')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-medium shrink-0 transition"
+                    onClick={() => onTryExample('TRC', ex.query, ex.presetId)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3.5 h-3.5" />
-                    Probar en Editor
+                    <Play className="w-3 h-3" />
+                    Probar
                   </button>
                 </div>
               ))}
@@ -307,48 +273,42 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
         )}
 
         {activeSection === 'drc' && (
-          <div className="space-y-5">
-            <h2 className="text-xl font-bold text-white">
-              3. Guía de Sintaxis: Cálculo Relacional de Dominios (DRC)
+          <div className="space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              3. Cálculo Relacional de Dominios (DRC)
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              En el Cálculo Relacional de Dominios las variables toman valores de los atributos
-              individuales (dominios) en lugar de tuplas enteras:{' '}
-              <code className="text-emerald-300">
-                {'{ <x1, x2, ...> | Relacion(x1, x2, _, c4) ∧ condición }'}
-              </code>
-              . Puedes usar el comodín <code>_</code> para posiciones de dominio anónimas,
-              compartir variables entre relaciones para realizar reuniones (joins) o escribir
-              cuantificadores explícitos <code>∃v1, v2 (...)</code>.
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Estructura: <code className="font-mono text-slate-900 dark:text-slate-100">{'{ <x1, x2> | Relacion(x1, x2, _, c) ∧ condición }'}</code>.
+              Las variables corresponden a posiciones de atributos; el comodín <code className="font-mono">_</code> ignora posiciones.
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-2 pt-1">
               {[
                 {
-                  title: 'Cuantificación existencial explícita sobre atributos',
-                  query:
-                    '{ <cod, tit, depto> | ∃cred, cup (Curso(cod, tit, cred, depto, cup) ∧ cred = 6) }',
+                  title: 'Cuantificación existencial sobre atributos (P2 Ej 2)',
+                  query: "{<dni> | ∃c, n (Realiza(c, dni, n) ∧ c = 'BASES DE DATOS')}",
+                  presetId: 'p2_ej2_cursos',
                 },
                 {
-                  title: 'Join por variable de dominio compartida (id) y comodines (_)',
-                  query:
-                    '{ <nom, curso, nota> | Estudiante(id, nom, _, _, _, _) ∧ Inscripcion(id, curso, _, nota) ∧ nota >= 9.2 }',
+                  title: 'Filtro de fecha en reservas (P2 Ej 8)',
+                  query: "{<cod, nom> | ∃th, f, cli (habitaciones(cod, nom, th) ∧ reserva(f, cod, cli) ∧ f >= '2026-07-01' ∧ f <= '2026-07-31')}",
+                  presetId: 'p2_ej8_hotel',
                 },
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-950 border border-slate-800 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
-                  <div>
-                    <p className="text-xs font-medium text-emerald-300">{ex.title}</p>
-                    <code className="text-xs font-mono text-slate-200 mt-1 block">{ex.query}</code>
+                  <div className="overflow-hidden">
+                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
-                    onClick={() => onTryExample('DRC', ex.query, 'universidad')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium shrink-0 transition"
+                    onClick={() => onTryExample('DRC', ex.query, ex.presetId)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3.5 h-3.5" />
-                    Probar en Editor
+                    <Play className="w-3 h-3" />
+                    Probar
                   </button>
                 </div>
               ))}
@@ -357,46 +317,42 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
         )}
 
         {activeSection === 'sql_dml' && (
-          <div className="space-y-5">
-            <h2 className="text-xl font-bold text-white">
-              4. Guía de Sintaxis: Consultas SQL DML
+          <div className="space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              4. SQL DML (Manipulación de Datos)
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              El motor SQL DML de SetQuery evalúa consultas analíticas{' '}
-              <code>SELECT [DISTINCT] ... FROM ... JOIN ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT</code>{' '}
-              con funciones de agregación (<code>COUNT, SUM, AVG, MIN, MAX</code>), subconsultas{' '}
-              <code>IN (SELECT ...)</code>, operadores de conjunto (<code>UNION, INTERSECT, EXCEPT</code>)
-              y sentencias transaccionales que modifican las tablas en tiempo real (
-              <code>INSERT INTO</code>, <code>UPDATE</code>, <code>DELETE FROM</code>).
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Soporta `SELECT` con `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `UNION/INTERSECT/EXCEPT`,
+              y sentencias mutacionales `INSERT INTO`, `UPDATE`, `DELETE FROM`.
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-2 pt-1">
               {[
                 {
-                  title: 'Consulta Analítica con GROUP BY, COUNT, AVG y ORDER BY',
-                  query:
-                    'SELECT carrera, COUNT(*) AS total_alumnos, AVG(promedio) AS promedio_carrera FROM Estudiante GROUP BY carrera ORDER BY promedio_carrera DESC;',
+                  title: 'Filtrado y ordenamiento (P2 Ej 1)',
+                  query: 'SELECT nro_art, descripcion, cantidad, Stock_Min FROM Articulo WHERE cantidad <= Stock_Min ORDER BY cantidad ASC;',
+                  presetId: 'p2_ej1_stock',
                 },
                 {
-                  title: 'Inserción de una nueva tupla (INSERT INTO)',
-                  query:
-                    "INSERT INTO Estudiante (id_est, nombre, carrera, semestre, promedio, becado) VALUES (115, 'Valentina Quiroga', 'Ingeniería en Sistemas', 8, 9.8, true);",
+                  title: 'Join relacional con filtro (P2 Ej 2)',
+                  query: 'SELECT a.Nombre_y_Apellido, r.nota FROM Alumno a JOIN Realiza r ON a.dni = r.dni WHERE r.Nombre_Curso = \'BASES DE DATOS\';',
+                  presetId: 'p2_ej2_cursos',
                 },
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-950 border border-slate-800 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
-                  <div>
-                    <p className="text-xs font-medium text-amber-300">{ex.title}</p>
-                    <code className="text-xs font-mono text-slate-200 mt-1 block">{ex.query}</code>
+                  <div className="overflow-hidden">
+                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
-                    onClick={() => onTryExample('SQL_DML', ex.query, 'universidad')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium shrink-0 transition"
+                    onClick={() => onTryExample('SQL_DML', ex.query, ex.presetId)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3.5 h-3.5" />
-                    Probar en Editor
+                    <Play className="w-3 h-3" />
+                    Probar
                   </button>
                 </div>
               ))}
@@ -405,46 +361,42 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
         )}
 
         {activeSection === 'sql_ddl' && (
-          <div className="space-y-5">
-            <h2 className="text-xl font-bold text-white">
-              5. Guía de Sintaxis: Consultas SQL DDL
+          <div className="space-y-4">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              5. SQL DDL (Definición de Datos)
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Las sentencias SQL DDL permiten definir nuevas relaciones o alterar la estructura de
-              las tablas precargadas en la sesión activa. Puedes crear tablas con{' '}
-              <code>CREATE TABLE</code>, agregar, renombrar o quitar columnas con{' '}
-              <code>ALTER TABLE</code>, vaciar datos con <code>TRUNCATE TABLE</code> o eliminar
-              relaciones con <code>DROP TABLE</code>. En cualquier momento puedes restaurar el
-              dataset original con el botón <strong>Restaurar Datos</strong>.
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Modifica la estructura del catálogo en memoria: `CREATE TABLE`, `ALTER TABLE (ADD / DROP / RENAME COLUMN)`,
+              `TRUNCATE TABLE` y `DROP TABLE`. El botón <em>Restaurar</em> regresa el esquema a su estado original en cualquier momento.
             </p>
 
-            <div className="space-y-3">
+            <div className="space-y-2 pt-1">
               {[
                 {
-                  title: 'Crear una nueva tabla con restricciones (CREATE TABLE)',
-                  query:
-                    'CREATE TABLE Laboratorio (id_lab INTEGER PRIMARY KEY, nombre_lab VARCHAR NOT NULL, edificio VARCHAR, capacidad INTEGER DEFAULT 25);',
+                  title: 'Agregar columna a tabla existente (P2 Ej 1)',
+                  query: "ALTER TABLE Articulo ADD COLUMN proveedor_habitual VARCHAR DEFAULT 'Distribuidora Central';",
+                  presetId: 'p2_ej1_stock',
                 },
                 {
-                  title: 'Añadir una columna con valor por defecto (ALTER TABLE ADD COLUMN)',
-                  query:
-                    "ALTER TABLE Curso ADD COLUMN modalidad VARCHAR DEFAULT 'Presencial';",
+                  title: 'Creación de nueva tabla (P2 Ej 2)',
+                  query: 'CREATE TABLE Aula (nro_aula INTEGER PRIMARY KEY, capacidad INTEGER, edificio VARCHAR);',
+                  presetId: 'p2_ej2_cursos',
                 },
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-950 border border-slate-800 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
-                  <div>
-                    <p className="text-xs font-medium text-rose-300">{ex.title}</p>
-                    <code className="text-xs font-mono text-slate-200 mt-1 block">{ex.query}</code>
+                  <div className="overflow-hidden">
+                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
-                    onClick={() => onTryExample('SQL_DDL', ex.query, 'universidad')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium shrink-0 transition"
+                    onClick={() => onTryExample('SQL_DDL', ex.query, ex.presetId)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3.5 h-3.5" />
-                    Probar en Editor
+                    <Play className="w-3 h-3" />
+                    Probar
                   </button>
                 </div>
               ))}
@@ -453,26 +405,17 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
         )}
 
         {activeSection === 'mkd' && (
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold text-white">
-              6. Exportación de Consultas en Formato .mkd &amp; Despliegue en Vercel
+          <div className="space-y-3">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              6. Exportación en Archivos .mkd
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              SetQuery permite exportar tanto una consulta individual como todo tu cuaderno de
-              experimentos en un archivo con extensión <code>.mkd</code> (Markdown Query Document).
-              El archivo generado incluye:
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              El formato <code>.mkd</code> (Markdown Query Document) guarda la expresión, metadatos, traducciones equivalentes
+              y la tabla de resultados. Puedes exportar consultas individuales o el cuaderno completo en un solo clic.
             </p>
-            <ul className="list-disc list-inside text-xs text-slate-400 space-y-1.5">
-              <li>Metadatos de ejecución (fecha, esquema, paradigma, tiempo en milisegundos).</li>
-              <li>Bloque de código con la expresión original evaluada.</li>
-              <li>Traducciones equivalentes en Álgebra Relacional, TRC, DRC y SQL.</li>
-              <li>Tabla de tuplas resultantes formateada en Markdown estándar.</li>
-              <li>Traza paso a paso de los operadores ejecutados y resumen del esquema activo.</li>
-            </ul>
           </div>
         )}
       </div>
     </div>
   );
 };
-

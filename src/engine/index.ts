@@ -44,7 +44,7 @@ export const LANGUAGE_METADATA: Record<
     id: 'RA',
     label: 'Álgebra Relacional',
     shortLabel: 'Álgebra Rel.',
-    badgeColor: 'from-indigo-500 to-violet-600',
+    badgeColor: 'bg-black text-white dark:bg-white dark:text-black',
     formulaSymbol: 'π · σ · ⋈',
     placeholder:
       'π_{id_est, nombre, promedio}(σ_{promedio >= 9.0}(Estudiante))',

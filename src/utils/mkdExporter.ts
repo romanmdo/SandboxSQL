@@ -100,7 +100,7 @@ export function generateSingleQueryMkd(
     );
   }
 
-  if (result.steps.length > 0) {
+  if (result.steps && result.steps.length > 0) {
     lines.push('## 4. Árbol y Traza Paso a Paso de Evaluación', '');
     result.steps.forEach((step, idx) => {
       lines.push(
@@ -120,7 +120,7 @@ export function generateSingleQueryMkd(
     ''
   );
 
-  for (const t of tables) {
+  for (const t of (tables || [])) {
     const schemaCols = t.columns
       .map((c) => `${c.name}:${c.type}${c.primaryKey ? ' [PK]' : ''}`)
       .join(', ');
