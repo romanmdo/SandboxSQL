@@ -47,15 +47,15 @@ export const LANGUAGE_METADATA: Record<
     badgeColor: 'bg-black text-white dark:bg-white dark:text-black',
     formulaSymbol: 'π · σ · ⋈',
     placeholder:
-      'π_{id_est, nombre, promedio}(σ_{promedio >= 9.0}(Estudiante))',
+      'π(id_est, nombre, promedio)(σ(promedio >= 9.0)(Estudiante))',
     description:
       'Lenguaje procedural formal basado en operadores de teoría de conjuntos y operadores relacionales puros (σ, π, ρ, ⋈, ∪, ∩, −, ×, ÷).',
     quickSymbols: [
-      { symbol: 'σ', insert: 'σ_{condicion}()', title: 'Selección (σ)' },
-      { symbol: 'π', insert: 'π_{col1, col2}()', title: 'Proyección (π)' },
-      { symbol: 'ρ', insert: 'ρ_{NuevoNombre}()', title: 'Renombramiento (ρ)' },
-      { symbol: '⋈', insert: ' ⋈ ', title: 'Reunión Natural / Theta (⋈)' },
-      { symbol: '⋈_{θ}', insert: ' ⋈_{a = b} ', title: 'Theta Join (⋈_{cond})' },
+      { symbol: 'σ', insert: 'σ(condicion)(Tabla)', title: 'Selección σ(condición)(R)' },
+      { symbol: 'π', insert: 'π(col1, col2)(Tabla)', title: 'Proyección π(columnas)(R)' },
+      { symbol: 'ρ', insert: 'ρ(NuevoNombre)(Tabla)', title: 'Renombramiento ρ(Nuevo)(R)' },
+      { symbol: '⋈', insert: ' ⋈ ', title: 'Reunión Natural (⋈)' },
+      { symbol: '⋈(θ)', insert: ' ⋈(a = b) ', title: 'Reunión Theta con condición ⋈(condición)' },
       { symbol: '∪', insert: ' ∪ ', title: 'Unión de Conjuntos (∪)' },
       { symbol: '∩', insert: ' ∩ ', title: 'Intersección de Conjuntos (∩)' },
       { symbol: '−', insert: ' − ', title: 'Diferencia de Conjuntos (−)' },

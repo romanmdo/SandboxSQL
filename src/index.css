@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-150;
+    @apply bg-neutral-50 text-neutral-900 dark:bg-black dark:text-neutral-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-150;
   }
 }
 
@@ -19,18 +19,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(115, 115, 115, 0.4);
+  background: rgba(16, 185, 129, 0.25);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(163, 163, 163, 0.4);
+  background: rgba(16, 185, 129, 0.35);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(16, 185, 129, 0.7);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(52, 211, 153, 0.85);
 }

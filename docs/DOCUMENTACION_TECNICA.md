@@ -1,8 +1,8 @@
-# Documentación Técnica y Arquitectura de Ingeniería — AlgebraDB (SetQuery)
+# Documentación Técnica y Arquitectura de Ingeniería — ChameleonSQL (SetQuery)
 
 ## 1. Visión General del Sistema
 
-**AlgebraDB** es un sistema de evaluación relacional en memoria (*Client-Side Relational Evaluation Engine*) cuya interfaz web lleva por nombre **SetQuery**. Su objetivo es proporcionar un laboratorio abierto (*Open Source*, sin necesidad de autenticación) donde estudiantes, docentes e investigadores puedan escribir, ejecutar y comparar consultas en los cinco lenguajes fundamentales de bases de datos relacionales:
+**ChameleonSQL** es un sistema integral de evaluación relacional en memoria (*Client-Side Relational Evaluation Engine*) cuya interfaz de laboratorio interactivo lleva por nombre **SetQuery**. Su propósito es proporcionar un entorno de experimentación libre, transparente y de código abierto (*Open Source*, Licencia MIT), sin autenticación requerida (*Zero-Auth Sandbox*), donde estudiantes, docentes y desarrolladores puedan escribir, ejecutar, comparar y verificar consultas sobre los cinco formalismos cardinales de bases de datos relacionales:
 
 1. **Álgebra Relacional (`RA`)**
 2. **Cálculo Relacional de Tuplas (`TRC`)**
@@ -10,13 +10,17 @@
 4. **SQL DML (`Data Manipulation Language`)**
 5. **SQL DDL (`Data Definition Language`)**
 
-SetQuery incluye una interfaz de usuario minimalista y sobria en escala de grises y blanco/negro puro (*Strict Monochrome*), con soporte nativo de modo claro y modo oscuro, selector jerárquico de bases de datos organizadas por guías de trabajos prácticos, editor con barra de símbolos matemáticos, traza paso a paso de evaluación, visor de relaciones y exportador formal a archivos `.mkd`.
+ChameleonSQL adopta una interfaz minimalista de alta usabilidad con una estética refinada:
+- **Modo Oscuro (*Pure Black*):** Fondo negro puro (`#000000`) sin tonalidades azuladas ni violetas, garantizando nitidez absoluta y máxima eficiencia energética.
+- **Modo Claro:** Fondo neutro con controles, acentos y botones interactivos en verde camaleón esmeralda (`#10b981` / `emerald-600`).
+- **Isotipo Oficial:** Camaleón estilizado perched sobre un tambor/cilindro clásico de base de datos relacional de tres niveles, con espiral caudal y pupila esmeralda.
+- **Sintaxis de Operadores Limpia:** Sin necesidad de guiones bajos (`_`), admitiendo `σ(condición)(R)`, `π(columnas)(R)`, `ρ(Nuevo)(R)`, `R ⋈ S` y `R ⋈(condición) S`, manteniendo compatibilidad con notaciones en llaves y corchetes.
 
 ---
 
 ## 2. Arquitectura del Motor Relacional (`src/engine/`)
 
-El flujo de evaluación sigue una arquitectura de compilador e intérprete en cuatro etapas:
+El flujo de procesamiento sigue una arquitectura modular de intérprete y analizador sintáctico descendente recursivo (*Recursive Descent Parser*) sin dependencias externas:
 
 ```text
 [Expresión de Entrada + Esquema Relacional Activo]
@@ -75,64 +79,51 @@ Unifica la evaluación booleana y escalar para todos los lenguajes:
 
 ### 3.2 Motor de Álgebra Relacional (`src/engine/relationalAlgebra.ts`)
 
-Implementa un analizador sintáctico descendente recursivo (*Recursive Descent Parser*) que respeta el anidamiento de paréntesis y la precedencia de operadores:
+Implementa un analizador sintáctico descendente recursivo (*Recursive Descent Parser*) que procesa tanto la notación limpia moderna como las variantes bibliográficas tradicionales:
 
-1. **Nivel 1 (Menor precedencia — Operadores de conjunto aditivos):**
-   - Unión ($R \cup S$) y Diferencia ($R - S$). Verifican compatibilidad de aridad (grado de ambas relaciones) y normalizan los nombres de atributos al esquema del operando izquierdo.
-2. **Nivel 2 (Operador de conjunto multiplicativo):**
-   - Intersección ($R \cap S$).
-3. **Nivel 3 (Operadores binarios de combinación y cociente):**
-   - **Reunión Natural ($R \bowtie S$):** Detecta automáticamente la intersección de nombres de atributos $\text{Attr}(R) \cap \text{Attr}(S)$, iguala sus valores y elimina columnas duplicadas.
-   - **Reunión Theta ($R \bowtie_\theta S$):** Evalúa el producto cartesiano filtrado por la condición $\theta$.
-   - **Reuniones Externas ($R ⟕ S$, $R ⟖ S$, $R ⟗ S$):** Preservan tuplas huérfanas rellenando con `NULL` los atributos del operando opuesto.
-   - **Producto Cartesiano ($R \times S$):** Prefija con el nombre de relación los atributos homónimos para evitar colisiones.
-   - **División Relacional ($R \div S$):** Sea $R(X, Y)$ y $S(Y)$, calcula:
-     $$R \div S = \{ t[X] \mid t \in R \land \forall s \in S \, ( \langle t[X], s[Y] \rangle \in R ) \}$$
-4. **Nivel 4 (Operadores unarios prefijos):**
-   - **Selección ($\sigma_p(R)$):** Filtra tuplas según el predicado $p$.
-   - **Proyección ($\pi_{L}(R)$):** Extrae las columnas o expresiones en $L$ y aplica `deduplicateRows` para garantizar que el resultado sea un conjunto matemático sin repetidos.
-   - **Renombramiento ($\rho_{S(B_1, \dots, B_n)}(R)$):** Rebautiza la relación y/o sus atributos.
+1. **Operadores Unarios Limpios:**
+   - **Selección ($\sigma(p)(R)$ o $\sigma_p(R)$):** Filtra tuplas según el predicado booleano $p$.
+   - **Proyección ($\pi(L)(R)$ o $\pi_L(R)$):** Extrae los atributos o expresiones indicadas en $L$ y deduplica tuplas para respetar la semántica de conjuntos.
+   - **Renombramiento ($\rho(S)(R)$ o $\rho(S(B_1,\dots,B_n))(R)$):** Renombra la relación o sus atributos.
+2. **Operadores Binarios de Combinación:**
+   - **Reunión Natural ($R \bowtie S$):** Detecta automáticamente la intersección de atributos comunes $\text{Attr}(R) \cap \text{Attr}(S)$ e iguala sus valores.
+   - **Reunión Theta ($R \bowtie(p) S$ o $R \bowtie_p S$):** Aplica producto cartesiano y evalúa el predicado de unión $p$.
+   - **Reuniones Externas ($R ⟕ S$, $R ⟖ S$, $R ⟗ S$):** Preservan tuplas sin emparejar asignando `NULL` en atributos faltantes.
+3. **Operadores de Conjunto Clásicos:**
+   - Unión ($R \cup S$), Diferencia ($R - S$), Intersección ($R \cap S$), Producto Cartesiano ($R \times S$) y División Relacional ($R \div S$).
 
 ### 3.3 Motor de Cálculo Relacional de Tuplas (`src/engine/tupleCalculus.ts`)
 
-Evalúa expresiones declarativas de la forma:
+Evalúa expresiones declarativas seguras de la forma:
 $$\{ t_1.A_1, \dots, t_k.A_m \mid P(t_1, \dots, t_k) \}$$
 
-1. **Extracción de Dominios de Variables Libres:** Identifica los átomos de rango `Relacion(t)` o `t ∈ Relacion` en la conjunción de nivel superior para acotar el universo de discurso de cada variable libre (condición de *consulta segura* o *safe TRC expression*).
-2. **Construcción del Espacio de Entornos:** Genera las asignaciones candidatas de las variables libres.
-3. **Evaluación de Cuantificadores de Primer Orden:**
-   - **Cuantificador Existencial ($\exists v \, (\text{Rel}(v) \land F(v))$):** Se evalúa mediante `table.rows.some(...)` extendiendo el entorno léxico con las ligaduras de $v$.
-   - **Cuantificador Universal ($\forall v \, (\text{Rel}(v) \to F(v))$):** Se evalúa mediante `table.rows.every(...)`.
+- Identifica los átomos de pertenencia `Relacion(t)` o `t ∈ Relacion` en la conjunción principal para acotar las variables libres.
+- Evalúa cuantificadores existenciales ($\exists v \, (\text{Rel}(v) \land F(v))$) mediante `rows.some(...)` y universales ($\forall v \, (\text{Rel}(v) \to F(v))$) mediante `rows.every(...)`.
 
 ### 3.4 Motor de Cálculo Relacional de Dominios (`src/engine/domainCalculus.ts`)
 
-Evalúa expresiones de la forma:
+Evalúa expresiones posicionales de la forma:
 $$\{ \langle x_1, x_2, \dots, x_n \rangle \mid P(x_1, x_2, \dots, x_n) \}$$
 
-1. **Desempaquetado de Cuantificadores Existenciales:** Reconoce variables cuantificadas explícitamente ($\exists c_1, c_2$) o implícitamente.
-2. **Unificación Posicional de Dominios:** Para cada átomo relacional $R(a_1, a_2, \dots, a_m)$:
-   - Verifica que la aridad $m$ coincida con el grado de la tabla $R$.
-   - Si $a_i$ es el comodín `_`, acepta cualquier valor sin crear ligadura.
-   - Si $a_i$ es una constante literal (ej. `'BASES DE DATOS'` o `'AGOSTO'`), filtra las filas cuyo atributo $i$-ésimo coincida con la constante.
-   - Si $a_i$ es una variable de dominio aún no ligada en el entorno actual, la vincula al valor de la celda; si ya estaba ligada por el mismo u otro átomo, exige igualdad de valores (ejecutando naturalmente un *Equi-Join* por variable compartida).
+- Desempaqueta variables cuantificadas ($\exists c_1, c_2$).
+- Aplica unificación posicional de constantes, variables ligadas y comodines `_` sobre las relaciones referenciadas.
 
 ### 3.5 Motor SQL DML y SQL DDL (`src/engine/sqlEngine.ts`)
 
 - **Consultas `SELECT` (DML):**
   - Soporta `SELECT [DISTINCT]`, alias `AS`, comodines `*` y `alias.*`.
   - Soporta `INNER JOIN`, `LEFT [OUTER] JOIN`, `RIGHT [OUTER] JOIN`, `FULL [OUTER] JOIN`, `CROSS JOIN` y `NATURAL JOIN`.
-  - Soporta subconsultas correlacionadas/no correlacionadas en `WHERE col IN (SELECT ...)`, `WHERE col NOT IN (SELECT ...)`.
-  - Soporta agrupamiento `GROUP BY`, funciones de agregación (`COUNT(*)`, `COUNT(DISTINCT col)`, `SUM`, `AVG`, `MIN`, `MAX`), filtrado de grupos `HAVING`, ordenamiento multicriterio `ORDER BY ... ASC|DESC`, paginación `LIMIT / OFFSET` y operaciones de conjuntos (`UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`).
-- **Mutaciones `INSERT`, `UPDATE`, `DELETE` (DML):**
-  - Clonación inmutable del estado de las tablas (`cloneTables`), coerción de tipos según el esquema de cada columna y validación de unicidad de `PRIMARY KEY`.
-- **Definición de Esquemas `CREATE`, `ALTER`, `DROP`, `TRUNCATE` (DDL):**
-  - Modifica en vivo el catálogo de relaciones en memoria y refleja los cambios inmediatamente en el explorador lateral de tablas de SetQuery.
+  - Subconsultas en cláusula `WHERE col [NOT] IN (SELECT ...)`.
+  - Cláusulas `GROUP BY`, agregaciones (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), `HAVING`, `ORDER BY`, `LIMIT / OFFSET` y operaciones de conjuntos (`UNION`, `INTERSECT`, `EXCEPT`).
+- **Mutaciones DML e Instrucciones DDL:**
+  - `INSERT INTO`, `UPDATE`, `DELETE FROM` sobre estado inmutable.
+  - `CREATE TABLE`, `ALTER TABLE (ADD / DROP / RENAME COLUMN)`, `DROP TABLE`, `TRUNCATE TABLE`.
 
 ---
 
 ## 4. Esquemas Relacionales Oficiales (UNRC Bases de Datos 3384)
 
-El sistema incorpora **todas las tablas y relaciones oficiales** de las actividades prácticas de la Universidad Nacional de Río Cuarto (Facultad de Ciencias Exactas, Físico-Químicas y Naturales, Departamento de Computación, Asignatura: Bases de Datos 3384), pobladas con datos ficticios diseñados con precisión para satisfacer los requerimientos de las consignas:
+El sistema incorpora las 22 bases de datos de las guías prácticas oficiales de la Universidad Nacional de Río Cuarto:
 
 ### 4.1 Práctico Nº 2 (7 Presets)
 1. **P2 Ej 1: Control de Stock:** `Articulo` (#art, descripción, precio, cantidad, Stock_Min, Stock_Max, Mes_Ult_Movim, Fecha_Vto).
@@ -166,11 +157,10 @@ El sistema incorpora **todas las tablas y relaciones oficiales** de las activida
 
 ## 5. Especificación del Formato de Exportación `.mkd` (`src/utils/mkdExporter.ts`)
 
-Los archivos `.mkd` generados por SetQuery son documentos Markdown autodescriptivos que contienen:
-
-1. **Cabecera de Metadatos:** Sistema, esquema utilizado, paradigma evaluado, marca de tiempo y latencia en milisegundos.
-2. **Expresión Original:** Bloque de código con la expresión exacta evaluada.
-3. **Traducciones Equivalentes:** Expresiones equivalentes en RA, TRC, DRC y SQL.
-4. **Relación Resultante:** Tabla Markdown con todas las columnas y tuplas obtenidas.
-5. **Traza Paso a Paso:** Secuencia numerada de las operaciones intermedias ejecutadas.
-6. **Resumen del Esquema Relacional:** Catálogo de tablas y atributos activos durante la sesión.
+Los archivos `.mkd` descargables son documentos estructurados en Markdown estándar que contienen:
+1. **Encabezado y Metadatos:** Identificación de ChameleonSQL, esquema activo, lenguaje evaluado, fecha y latencia.
+2. **Código Fuente de la Consulta:** Bloque con la expresión analizada.
+3. **Traducciones Equivalentes:** Expresiones formales según Codd en RA, TRC, DRC y SQL.
+4. **Relación Resultante:** Tabla formateada en Markdown con columnas, tipos y tuplas.
+5. **Traza Paso a Paso:** Desglose secuencial de cada paso de evaluación intermedia con sus respectivas cardinalidades.
+6. **Catálogo de Tablas del Esquema:** Resumen de las relaciones y columnas activas.

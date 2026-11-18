@@ -1,6 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#000000"/>
-  <circle cx="26" cy="32" r="14" stroke="#ffffff" stroke-width="3" stroke-opacity="0.3"/>
-  <circle cx="38" cy="32" r="14" stroke="#ffffff" stroke-width="3" stroke-opacity="0.3"/>
-  <text x="32" y="38" text-anchor="middle" fill="#ffffff" font-family="monospace" font-weight="bold" font-size="20">⋈</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Classic SQL Database Drum (Minimalist White Silhouette) -->
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 32 46 C 32 39 76 39 76 46 C 76 53 32 53 32 46 Z" fill="#18181B" />
+    <path d="M 32 46 L 32 74" />
+    <path d="M 76 46 L 76 74" />
+    <path d="M 32 60 C 32 67 76 67 76 60" />
+    <path d="M 32 74 C 32 81 76 81 76 74" />
+  </g>
+
+  <!-- SQL Status LEDs (Chameleon Green) -->
+  <circle cx="68" cy="53" r="2.5" fill="#10B981" />
+  <circle cx="68" cy="67" r="2.5" fill="#10B981" />
+
+  <!-- Chameleon Tail (Iconic Spiral) -->
+  <path
+    d="M 35 48 C 26 50 18 56 16 64 C 14 73 21 80 29 79 C 36 78 40 71 38 65 C 36 59 29 58 25 61 C 22 63 23 68 27 68 C 29 68 31 66 30 64"
+    stroke="#10B981"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Chameleon Body (Arched back) -->
+  <path
+    d="M 35 48 C 38 34 46 22 58 19 C 64 17 71 20 75 25 C 78 28 83 31 82 34 C 80 37 74 38 71 38 C 66 43 59 47 48 48 Z"
+    fill="#10B981"
+    fill-opacity="0.25"
+    stroke="#10B981"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Dorsal Spines -->
+  <path d="M 44 28 L 46 25 M 50 24 L 52 21 M 57 21 L 59 18 M 63 20 L 65 17" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Feet on SQL drum -->
+  <path d="M 43 45 L 41 50 M 45 45 L 46 50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 64 43 L 63 48 M 67 43 L 68 48" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Chameleon Turret Eye -->
+  <circle cx="68" cy="27" r="4.5" fill="#000000" stroke="#10B981" stroke-width="2" />
+  <circle cx="69" cy="27" r="2" fill="#10B981" />
+  <circle cx="69.8" cy="26.2" r="0.7" fill="#FFFFFF" />
 </svg>

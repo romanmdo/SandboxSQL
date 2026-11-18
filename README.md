@@ -1,86 +1,61 @@
-# AlgebraDB — SetQuery (`v1.0.0`)
+# ChameleonSQL (`v1.0.0`)
+### *SetQuery — Laboratorio Web de Consultas y Modelos Relacionales*
 
-> **SetQuery** es la plataforma web interactiva de **AlgebraDB**, un motor relacional de código abierto (*Open Source*, Licencia MIT) construido con **React 19 + TypeScript + Tailwind CSS + Vite**, optimizado para despliegue instantáneo en **Vercel**.
+[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-10b981.svg)](LICENSE)
+[![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black.svg?logo=vercel)](https://vercel.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-10b981.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![React 19](https://img.shields.io/badge/React-19.3-10b981.svg?logo=react)](https://react.dev/)
 
-Permite evaluar, visualizar paso a paso y traducir expresiones formales en **5 lenguajes de bases de datos relacionales** sin necesidad de iniciar sesión ni configurar servidores externos:
+**ChameleonSQL** (a través de su entorno de trabajo **SetQuery**) es una plataforma web interactiva de código abierto (*Open Source*, Licencia MIT) diseñada para evaluar, experimentar y aprender los fundamentos del modelo relacional. Permite ejecutar de forma unificada expresiones formales en **5 lenguajes relacionales** sobre bases de datos con datos ficticios reales:
 
-1. **Álgebra Relacional (`RA`)** — $\sigma, \pi, \rho, \bowtie, \bowtie_\theta, \cup, \cap, -, \times, \div, ⟕, ⟖, ⟗$
-2. **Cálculo Relacional de Tuplas (`TRC`)** — $\{ t \mid P(t) \}$ con cuantificadores $\exists, \forall$
-3. **Cálculo Relacional de Dominios (`DRC`)** — $\{ \langle x_1, x_2, \dots \rangle \mid P(x_1, x_2, \dots) \}$
-4. **Consultas SQL DML (`SQL_DML`)** — `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `UNION/INTERSECT/EXCEPT`, `INSERT INTO`, `UPDATE`, `DELETE FROM`
-5. **Consultas SQL DDL (`SQL_DDL`)** — `CREATE TABLE`, `ALTER TABLE (ADD / DROP / RENAME COLUMN)`, `TRUNCATE TABLE`, `DROP TABLE`
+1. **Álgebra Relacional (`RA`)** — $\sigma, \pi, \rho, \bowtie, \bowtie(\theta), \cup, \cap, -, \times, \div, ⟕, ⟖, ⟗$ (con sintaxis limpia sin guiones bajos: `σ(...)`, `π(...)`, `ρ(...)`).
+2. **Cálculo Relacional de Tuplas (`TRC`)** — $\{ t \mid P(t) \}$ con cuantificadores existenciales y universales ($\exists, \forall$).
+3. **Cálculo Relacional de Dominios (`DRC`)** — $\{ \langle x_1, x_2, \dots \rangle \mid P(x_1, x_2, \dots) \}$.
+4. **Consultas SQL DML (`SQL_DML`)** — `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `UNION/INTERSECT/EXCEPT`, `INSERT`, `UPDATE`, `DELETE`.
+5. **Consultas SQL DDL (`SQL_DDL`)** — `CREATE TABLE`, `ALTER TABLE`, `TRUNCATE TABLE`, `DROP TABLE`.
 
 ---
 
-## Características Principales
+## 🦎 Identidad Visual y Diseño Minimalista
 
-- **Diseño Minimalista Monocromático:** Estética sobria en escala de grises y blanco/negro puro (*Strict Monochrome*), sin colores estridentes ni tonos violetas. Cuenta con selector dinámico de **Modo Claro** y **Modo Oscuro** persistido en `localStorage`.
-- **Uso Inmediato Sin Sesión (*Zero-Auth Sandbox*):** El usuario ingresa a **SetQuery** y puede seleccionar cualquiera de las 22 bases de datos de los trabajos prácticos oficiales con datos ficticios para experimentar inmediatamente.
-- **22 Bases de Datos de Trabajos Prácticos (UNRC Bases de Datos 3384):**
+- **Isotipo Exclusivo ChameleonSQL:** Un camaleón minimalista posado sobre el clásico tambor/cilindro de tres niveles de bases de datos relacionales, con su característica cola prensil en espiral, cresta dorsal y pupila verde esmeralda.
+- **Paleta de Colores de Alto Rendimiento:**
+  - **Modo Oscuro (*Pure Black*):** Fondo negro absoluto (`#000000`) sin tintes azulados ni violetas, garantizando el máximo contraste, elegancia y ahorro energético en pantallas OLED.
+  - **Modo Claro:** Fondo blanco neutro pulcro con botones, acentos y detalles interactivos en verde camaleón (`#10b981` / `emerald-600`).
+- **Simplicidad de Uso:** Barra de símbolos con inserción a un clic, editor con atajos de teclado (`Ctrl + Enter`), selector de base de datos categorizado y visualizador de tuplas interactivo.
+
+---
+
+## ✨ Características Principales
+
+- **Acceso Inmediato Sin Registro (*Zero-Auth Sandbox*):** Utilización directa en el navegador sin login ni bases de datos remotas.
+- **22 Bases de Datos Oficiales de Trabajos Prácticos (UNRC 3384):**
   - **Práctico Nº 2 (7 Presets):** Stock de Almacén (`Articulo`), Cursos y Alumnos (`Curso`, `Alumno`, `Realiza`), Producción Automotriz (`auto`, `color`, `produccion`), Turismo y Complejos (`complejos`, `turistas`, `reservas`), Programadores y Lenguajes (`Programador`, `Lenguaje`, `Programa`), Vuelos y Conexiones (`Vuelo`), Hotel y Habitaciones (`tipo`, `cliente`, `habitaciones`, `reserva`).
-  - **Práctico Nº 2 Complementaria (13 Presets):** Deportes Olímpicos (`competidor`, `deporte`, `competencia`, `medalla`), Clubes y Competencias (`Competencia_Club`, `Club`, `Participacion_Club`), Bodegas y Vinos (`tipo_uva`, `bodega`, `vinos`, `produccion_vino`), Clínica Veterinaria (`Mascota`, `Veterinario`, `Medicamento`, `Consulta`, `Suministra`), Boletas de Servicios (`proveedor`, `cliente_servicio`, `boleta_servicio`, `pago`), Máquinas e Importaciones (`paises`, `maquinas`, `importaciones`), Relojes y Pilas (`pilas`, `marcas`, `relojes`), Reparación de PCs (`pcs`, `tipo_reparacion`, `reparaciones`), Lámparas y Autos (`Lampara`, `Automovil`, `Lampara_Utilizada`, `Comercio`, `Vende`), Emergencias (`Afiliado`, `Ambulancia`, `Personal`, `Medico`, `Turno`, `Prestacion`), Tránsito e Infracciones (`Vehiculo`, `Propietario`, `Infraccion`, `Multa`, `Persona_Transito`), Salud y Vacunas (`municipios`, `vacunas`, `personas_salud`, `contagios`, `vacunados`), Seguridad y Delitos (`delitos`, `personas_seguridad`, `denuncias`).
+  - **Práctico Nº 2 Complementario (13 Presets):** Deportes Olímpicos, Clubes y Competencias, Bodegas y Vinos, Clínica Veterinaria, Boletas de Servicios, Máquinas e Importaciones, Relojes y Pilas, Reparación de PCs, Lámparas y Autos, Emergencias Médicas, Tránsito e Infracciones, Salud y Vacunación, Seguridad y Delitos.
   - **Práctico Nº 3 – SQL Primera Parte (2 Presets):** Facturación y Ventas (`Cliente_Facturacion`, `Producto_Facturacion`, `Factura`, `ItemFactura`), Alumnos y Talleres (`Alumno_Taller`, `Taller`, `Realiza_Taller`).
-- **Árbol y Traza de Evaluación Paso a Paso:** Cada subexpresión muestra la operación formal ejecutada, la relación intermedia generada y su cardinalidad.
-- **Traductor Automático de Equivalencias (Teorema de Codd):** Convierte consultas entre Álgebra Relacional, Cálculo de Tuplas, Cálculo de Dominios y SQL.
-- **Exportación Nativa a `.mkd`:** Permite descargar la consulta actual o un cuaderno completo de consultas en un archivo con extensión **`.mkd`** (*Markdown Query Document*) que incluye metadatos, código fuente, equivalencias, traza de ejecución y tablas de resultados.
+- **Sintaxis de Operadores Limpia y Elegante:** Se eliminó el guion bajo `_` obligatorio. Los operadores se escriben de forma natural: `σ(condicion)(Tabla)`, `π(col1, col2)(Tabla)`, `ρ(NuevoNombre)(Tabla)`, `R ⋈ S`, `R ⋈(a = b) S`.
+- **Traza de Ejecución y Pasos Intermedios:** Muestra paso a paso el árbol de ejecución de cada consulta con sus cardinalidades y tipos resultantes.
+- **Traductor de Equivalencias de Codd:** Traduce automáticamente consultas en Álgebra Relacional a sus equivalentes formales en TRC, DRC y SQL.
+- **Exportación a `.mkd` (*Markdown Query Document*):** Descarga consultas individuales o cuadernos de laboratorio completos listos para entregar en informes académicos o documentación técnica.
 
 ---
 
-## Estructura del Proyecto
-
-```text
-algebradb/
-├── index.html                        # Punto de entrada HTML (Título: SetQuery — AlgebraDB)
-├── package.json                      # Manifiesto de dependencias y scripts
-├── vercel.json                       # Configuración lista para deploy en Vercel
-├── LICENSE                           # Licencia MIT (Código Abierto)
-├── README.md                         # Documentación general del sistema
-├── docs/
-│   └── DOCUMENTACION_TECNICA.md      # Arquitectura interna, gramáticas y algoritmos
-└── src/
-    ├── App.tsx                       # Interfaz principal de la aplicación SetQuery
-    ├── main.tsx                      # Bootstrap de React 19
-    ├── index.css                     # Estilos base y configuración de Tailwind CSS
-    ├── types/
-    │   └── database.ts               # Contratos de tipos del modelo relacional
-    ├── data/
-    │   ├── presets.ts                # Índice unificado de bases de datos
-    │   └── presets/
-    │       ├── practico2.ts          # Ejercicios 1 al 8 del Práctico Nº 2
-    │       ├── practico2Compl.ts     # Ejercicios 1 al 13 del Práctico Nº 2 Compl.
-    │       └── practico3.ts          # Ejercicios 1 y 3 del Práctico Nº 3 (SQL)
-    ├── engine/
-    │   ├── index.ts                  # Enrutador multi-paradigma y metadatos de símbolos
-    │   ├── predicateEvaluator.ts     # Evaluador de fórmulas booleanas y aritméticas
-    │   ├── relationalAlgebra.ts      # Parser AST y evaluador de Álgebra Relacional
-    │   ├── tupleCalculus.ts          # Parser y evaluador de Cálculo Relacional de Tuplas
-    │   ├── domainCalculus.ts         # Parser y evaluador de Cálculo Relacional de Dominios
-    │   └── sqlEngine.ts              # Motor SQL DML y SQL DDL en memoria
-    ├── components/
-    │   ├── DocumentationView.tsx     # Documentación interactiva integrada en SetQuery
-    │   └── MkdExportModal.tsx        # Modal de vista previa y descarga de archivos .mkd
-    └── utils/
-        └── mkdExporter.ts            # Generador de documentos .mkd
-```
-
----
-
-## Guía Rápida de los 5 Lenguajes Soportados
+## 📚 Sintaxis de los 5 Lenguajes
 
 ### 1. Álgebra Relacional (`RA`)
 
-| Operación | Sintaxis Unicode | Sintaxis ASCII Alternativa | Ejemplo Funcional |
+| Operación | Sintaxis Limpia | Sintaxis Alternativa | Ejemplo Funcional |
 | :--- | :--- | :--- | :--- |
-| **Selección** | `σ_{condición}(R)` | `sigma[condición](R)` | `σ_{Mes_Ult_Movim = 'AGOSTO'}(Articulo)` |
-| **Proyección** | `π_{col1, col2}(R)` | `pi[col1, col2](R)` | `π_{Nombre_y_Apellido, nota}(Realiza)` |
-| **Renombramiento** | `ρ_{Nuevo(c1,c2)}(R)` | `rho[Nuevo](R)` | `ρ_{Alumnos}(Alumno)` |
+| **Selección** | `σ(condición)(R)` | `σ_{cond}(R)`, `sigma[cond](R)` | `σ(Mes_Ult_Movim = 'AGOSTO')(Articulo)` |
+| **Proyección** | `π(col1, col2)(R)` | `π_{cols}(R)`, `pi[cols](R)` | `π(Nombre_y_Apellido, nota)(Realiza)` |
+| **Renombramiento** | `ρ(Nuevo)(R)` | `ρ_{Nuevo}(R)`, `rho[Nuevo](R)` | `ρ(Alumnos)(Alumno)` |
 | **Reunión Natural** | `R ⋈ S` | `R join S` | `Curso ⋈ Realiza ⋈ Alumno` |
-| **Reunión Theta** | `R ⋈_{cond} S` | `R join[cond] S` | `relojes ⋈_{cod_pila = cod_pila} pilas` |
+| **Reunión Theta** | `R ⋈(cond) S` | `R ⋈_{cond} S`, `R join[cond] S` | `relojes ⋈(cod_pila = cod_pila) pilas` |
 | **Unión** | `R ∪ S` | `R union S` | `R ∪ S` |
 | **Intersección** | `R ∩ S` | `R intersect S` | `R ∩ S` |
-| **Diferencia** | `R − S` | `R diff S` | `π_{dni}(turistas) − π_{dni}(reservas)` |
+| **Diferencia** | `R − S` | `R diff S` | `π(dni)(turistas) − π(dni)(reservas)` |
 | **Producto Cartesiano**| `R × S` | `R cross S` | `auto × color` |
-| **División Relacional**| `R ÷ S` | `R div S` | `π_{dni, cod_complejo}(reservas) ÷ complejos` |
+| **División Relacional**| `R ÷ S` | `R div S` | `π(dni, cod_complejo)(reservas) ÷ complejos` |
 
 ### 2. Cálculo Relacional de Tuplas (`TRC`)
 
@@ -99,49 +74,57 @@ Con cuantificador existencial ($\exists$):
 { <dni> | ∃c, n (Realiza(c, dni, n) ∧ c = 'BASES DE DATOS') }
 ```
 
-Con variables de dominio compartidas (Join) y filtros de fecha:
-```text
-{ <cod, nom> | ∃th, f, cli (habitaciones(cod, nom, th) ∧ reserva(f, cod, cli) ∧ f >= '2026-07-01' ∧ f <= '2026-07-31') }
-```
-
 ### 4. Consultas SQL DML
 
 ```sql
-SELECT a.Nombre_y_Apellido, c.Nombre_Curso, r.nota 
-FROM Alumno a 
-JOIN Realiza r ON a.dni = r.dni 
-JOIN Curso c ON r.Nombre_Curso = c.Nombre_Curso 
-WHERE c.Cantidad_Maxima_Alumnos = 25 
-ORDER BY r.nota DESC;
+SELECT c.nombre_curso, COUNT(r.dni) AS total_alumnos, AVG(r.nota) AS promedio
+FROM Curso c
+JOIN Realiza r ON c.nombre_curso = r.nombre_curso
+WHERE r.nota >= 4
+GROUP BY c.nombre_curso
+ORDER BY promedio DESC;
 ```
 
 ### 5. Consultas SQL DDL
 
 ```sql
-ALTER TABLE Articulo ADD COLUMN proveedor_habitual VARCHAR DEFAULT 'Distribuidora Central';
-CREATE TABLE Aula (nro_aula INTEGER PRIMARY KEY, capacidad INTEGER, edificio VARCHAR);
+ALTER TABLE Articulo ADD COLUMN observacion VARCHAR DEFAULT 'Verificado';
 ```
 
 ---
 
-## Ejecución Local y Despliegue en Vercel
+## 🛠️ Tecnologías Empleadas
+
+- **Frontend:** [React 19](https://react.dev/), [TypeScript 5.9](https://www.typescriptlang.org/)
+- **Estilos:** [Tailwind CSS 4](https://tailwindcss.com/)
+- **Iconos:** [Lucide React](https://lucide.dev/) + Isotipo vectorial propio SVG
+- **Build Tool:** [Vite 8](https://vitejs.dev/)
+- **Hosting / Deploy:** [Vercel](https://vercel.com/) (configuración `vercel.json` incluida)
+
+---
+
+## 🚀 Instalación y Desarrollo Local
 
 ```bash
-# 1. Instalar dependencias
+# 1. Clonar el repositorio
+git clone https://github.com/usuario/chameleonsql.git
+cd chameleonsql
+
+# 2. Instalar dependencias
 npm install
 
-# 2. Iniciar servidor de desarrollo local
+# 3. Iniciar el servidor de desarrollo local
 npm run dev
 
-# 3. Compilar para producción (TypeScript + Vite)
+# 4. Compilar para producción
 npm run build
 
-# 4. Desplegar en Vercel (CLI)
-vercel
+# 5. Vista previa de la build de producción
+npm run preview
 ```
 
 ---
 
-## Licencia
+## 📄 Licencia
 
-Distribuido bajo la Licencia **MIT**. Consulta `LICENSE` para más información.
+Este proyecto está distribuido bajo la **Licencia MIT**. Eres libre de usarlo, modificarlo, redistribuirlo y desplegarlo para fines académicos o comerciales. Consulta el archivo [LICENSE](LICENSE) para más detalles.

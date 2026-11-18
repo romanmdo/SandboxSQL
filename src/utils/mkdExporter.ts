@@ -39,9 +39,9 @@ export function generateSingleQueryMkd(
   const dateStr = new Date(result.timestamp).toLocaleString('es-AR');
 
   const lines: string[] = [
-    `# ${customTitle || 'Reporte de Consulta — SetQuery (AlgebraDB)'}`,
+    `# ${customTitle || 'Reporte de Consulta — ChameleonSQL'}`,
     '',
-    `- **Sistema:** AlgebraDB — SetQuery v1.0.0 (Open Source)`,
+    `- **Sistema:** ChameleonSQL v1.0.0 (Open Source · Zero-Auth)`,
     `- **Esquema de Datos:** ${presetName}`,
     `- **Paradigma / Lenguaje:** ${langMeta.label} (\`${result.language}\`)`,
     `- **Fecha de Evaluación:** ${dateStr}`,
@@ -127,7 +127,7 @@ export function generateSingleQueryMkd(
     lines.push(`- **${t.name}** (${t.rows.length} tuplas): \`(${schemaCols})\``);
   }
 
-  lines.push('', '_Generado automáticamente por **SetQuery (AlgebraDB)** — Archivo `.mkd`._', '');
+  lines.push('', '_Generado automáticamente por **ChameleonSQL** — Archivo `.mkd`._', '');
   return lines.join('\n');
 }
 
@@ -138,9 +138,9 @@ export function generateNotebookMkd(
 ): string {
   const nowStr = new Date().toLocaleString('es-AR');
   const lines: string[] = [
-    '# Cuaderno de Consultas Relacionales — SetQuery (AlgebraDB)',
+    '# Cuaderno de Consultas Relacionales — ChameleonSQL',
     '',
-    `- **Generado por:** AlgebraDB — SetQuery (Sin sesión requerida · Open Source)`,
+    `- **Generado por:** ChameleonSQL (Sin sesión requerida · Open Source)`,
     `- **Esquema Base:** ${presetName}`,
     `- **Fecha de Exportación:** ${nowStr}`,
     `- **Total de Consultas Exportadas:** ${entries.length}`,
@@ -193,7 +193,7 @@ export function generateNotebookMkd(
     lines.push('---', '');
   });
 
-  lines.push('_Exportado en formato `.mkd` desde **SetQuery — AlgebraDB**._', '');
+  lines.push('_Exportado en formato `.mkd` desde **ChameleonSQL** (Open Source)._', '');
   return lines.join('\n');
 }
 

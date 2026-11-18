@@ -35,10 +35,10 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Sidebar Nav */}
       <aside className="lg:col-span-3 space-y-3">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
-          <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-xs mb-2.5 px-1">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Documentación SetQuery</span>
+        <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 shadow-sm">
+          <div className="flex items-center gap-2 text-neutral-900 dark:text-white font-semibold text-xs mb-2.5 px-1">
+            <BookOpen className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Guía ChameleonSQL</span>
           </div>
           <nav className="space-y-1">
             {sections.map((sec) => {
@@ -50,8 +50,8 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   onClick={() => setActiveSection(sec.id)}
                   className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left text-xs font-medium transition ${
                     isActive
-                      ? 'bg-black dark:bg-white text-white dark:text-black font-semibold shadow-xs'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      ? 'bg-emerald-600 dark:bg-emerald-500 text-white dark:text-black font-semibold shadow-xs'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-900'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -62,66 +62,70 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
           </nav>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 text-xs text-slate-600 dark:text-slate-400 space-y-1.5 shadow-sm">
-          <p className="font-semibold text-slate-800 dark:text-slate-200">Sin autenticación</p>
+        <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 text-xs text-neutral-600 dark:text-neutral-400 space-y-1.5 shadow-sm">
+          <p className="font-semibold text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+            Sin registro ni servidor
+          </p>
           <p className="text-[11px] leading-relaxed">
-            SetQuery procesa todas las expresiones 100% en el navegador en memoria (Zero-Auth Sandbox).
+            ChameleonSQL evalúa las expresiones en memoria en tu navegador. Puedes experimentar con datos ficticios y exportar tus consultas en archivos <code>.mkd</code>.
           </p>
         </div>
       </aside>
 
       {/* Main Content */}
-      <div className="lg:col-span-9 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-5">
+      <div className="lg:col-span-9 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-sm space-y-5">
         {activeSection === 'overview' && (
           <div className="space-y-5">
             <div>
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-300 dark:border-neutral-700 mb-2">
-                AlgebraDB v1.0 · Open Source
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 mb-2">
+                ChameleonSQL v1.0 · Open Source
               </span>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                SetQuery: Motor de Evaluación Relacional Multi-Paradigma
+              <h2 className="text-lg font-bold text-neutral-900 dark:text-white">
+                ChameleonSQL: Motor de Evaluación Relacional Multi-Paradigma
               </h2>
-              <p className="text-slate-600 dark:text-slate-300 text-xs mt-1.5 leading-relaxed">
+              <p className="text-neutral-600 dark:text-neutral-300 text-xs mt-1.5 leading-relaxed">
                 Diseñado para la experimentación, estudio y verificación de los cinco formalismos del Modelo Relacional:
                 Álgebra Relacional procedural, Cálculos declarativos de Tuplas y Dominios, y SQL estándar.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
-                <h3 className="text-slate-900 dark:text-white font-semibold text-xs mb-1">
+              <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-3.5">
+                <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   Álgebra Relacional
                 </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
                   Procedural: especifica <em>cómo</em> obtener el resultado mediante operadores de conjunto (
-                  <code>σ, π, ρ, ⋈, ∪, ∩, −, ×, ÷</code>).
+                  <code>σ, π, ρ, ⋈, ∪, ∩, −, ×, ÷</code>) sin necesidad de guiones bajos.
                 </p>
               </div>
-              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
-                <h3 className="text-cyan-600 dark:text-cyan-400 font-semibold text-xs mb-1">
+              <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-3.5">
+                <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   Cálculo Relacional
                 </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Declarativo formal: especifica <em>qué</em> propiedades deben satisfacer las tuplas (TRC) o dominios (DRC).
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                  Declarativo: especifica <em>qué</em> propiedades deben satisfacer las tuplas o variables de dominio (
+                  <code>TRC</code> y <code>DRC</code>).
                 </p>
               </div>
-              <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3.5">
-                <h3 className="text-amber-600 dark:text-amber-400 font-semibold text-xs mb-1">
-                  SQL DML &amp; DDL
+              <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-3.5">
+                <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
+                  SQL Estándar (DML / DDL)
                 </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Estándar industrial para consulta (`SELECT`, `JOIN`, `GROUP BY`) y definición (`CREATE`, `ALTER`, `DROP`).
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                  Consultas <code>SELECT</code>, subconsultas, agrupamiento y mutaciones en vivo sobre el esquema en memoria.
                 </p>
               </div>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-2">
-              <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                Equivalencia de Codd &amp; Exportación .mkd
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Toda consulta evaluada genera automáticamente el árbol de operaciones paso a paso y la traducción equivalente
-                entre los distintos paradigmas, con exportación nativa a archivos Markdown extendidos (<code>.mkd</code>).
+            <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/60 space-y-2">
+              <h4 className="font-semibold text-xs text-neutral-900 dark:text-white">
+                Teorema de Completitud de Codd
+              </h4>
+              <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                Edgar F. Codd demostró que el Álgebra Relacional básica y el Cálculo Relacional de primer orden seguro
+                poseen el mismo poder expresivo formal. ChameleonSQL traduce automáticamente entre ambos mundos y SQL.
               </p>
             </div>
           </div>
@@ -129,97 +133,90 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
         {activeSection === 'ra' && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               1. Álgebra Relacional (RA)
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Soporta operadores matemáticos Unicode y sintaxis ASCII equivalente. Todas las relaciones operan con semántica estricta de conjuntos (sin duplicados).
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Los operadores se escriben de manera limpia y directa: <code>σ(condición)(R)</code> y <code>π(columnas)(R)</code>,
+              sin necesidad de guiones bajos.
             </p>
 
-            <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-950">
-                    <th className="p-2">Operador</th>
-                    <th className="p-2">Matemático</th>
-                    <th className="p-2">ASCII</th>
-                    <th className="p-2">Descripción</th>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden">
+                <thead className="bg-neutral-100 dark:bg-neutral-900 font-semibold text-neutral-800 dark:text-neutral-200">
+                  <tr>
+                    <th className="p-2 border-b border-neutral-200 dark:border-neutral-800">Operador</th>
+                    <th className="p-2 border-b border-neutral-200 dark:border-neutral-800">Sintaxis Limpia</th>
+                    <th className="p-2 border-b border-neutral-200 dark:border-neutral-800">Significado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px]">
+                <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 font-mono text-[11px]">
                   <tr>
-                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Selección</td>
-                    <td className="p-2">σ_{'{cond}'}(R)</td>
-                    <td className="p-2">sigma[cond](R)</td>
-                    <td className="p-2 font-sans">Filtra filas por condición lógica.</td>
+                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">σ Selección</td>
+                    <td className="p-2">σ(condición)(R)</td>
+                    <td className="p-2 font-sans">Filtra tuplas que cumplen el predicado booleano</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Proyección</td>
-                    <td className="p-2">π_{'{cols}'}(R)</td>
-                    <td className="p-2">pi[cols](R)</td>
-                    <td className="p-2 font-sans">Extrae columnas y elimina duplicados.</td>
+                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">π Proyección</td>
+                    <td className="p-2">π(col1, col2)(R)</td>
+                    <td className="p-2 font-sans">Extrae columnas y elimina tuplas duplicadas</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Renombramiento</td>
-                    <td className="p-2">ρ_{'{S}'}(R)</td>
-                    <td className="p-2">rho[S](R)</td>
-                    <td className="p-2 font-sans">Renombra la relación o atributos.</td>
+                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">ρ Renombrar</td>
+                    <td className="p-2">ρ(NuevoNombre)(R)</td>
+                    <td className="p-2 font-sans">Rebautiza la relación o sus atributos</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Reunión Natural</td>
+                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">⋈ Join Natural</td>
                     <td className="p-2">R ⋈ S</td>
-                    <td className="p-2">R join S</td>
-                    <td className="p-2 font-sans">Reunión por atributos homónimos.</td>
+                    <td className="p-2 font-sans">Combina tuplas con valores idénticos en atributos comunes</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Reunión Theta</td>
-                    <td className="p-2">R ⋈_{'{cond}'} S</td>
-                    <td className="p-2">R join[cond] S</td>
-                    <td className="p-2 font-sans">Producto cruz filtrado por condición.</td>
+                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">⋈ Theta Join</td>
+                    <td className="p-2">R ⋈(condición) S</td>
+                    <td className="p-2 font-sans">Reunión condicionada por una expresión explícita</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">Conjuntos</td>
-                    <td className="p-2">R ∪ S · R ∩ S · R − S</td>
-                    <td className="p-2">union · intersect · diff</td>
-                    <td className="p-2 font-sans">Unión, intersección y diferencia.</td>
+                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">∪, ∩, − Conjuntos</td>
+                    <td className="p-2">R ∪ S, R ∩ S, R − S</td>
+                    <td className="p-2 font-sans">Unión, Intersección y Diferencia de esquemas compatibles</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-sans font-medium text-slate-900 dark:text-white">División</td>
+                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">÷ División</td>
                     <td className="p-2">R ÷ S</td>
-                    <td className="p-2">R div S</td>
-                    <td className="p-2 font-sans">Tuplas de R asociadas a todas las de S.</td>
+                    <td className="p-2 font-sans">Encuentra elementos de R asociados a TODOS los elementos de S</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div className="space-y-2 pt-1">
-              <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">Ejemplos para probar:</h3>
+              <h3 className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Ejemplos para probar:</h3>
               {[
                 {
                   title: 'Selección simple (P2 Ej 1 Stock)',
-                  query: "σ_{Mes_Ult_Movim = 'AGOSTO'}(Articulo)",
+                  query: "σ(Mes_Ult_Movim = 'AGOSTO')(Articulo)",
                   presetId: 'p2_ej1_stock',
                 },
                 {
                   title: 'Join Natural y Proyección (P2 Ej 2 Cursos)',
-                  query: 'π_{Nombre_y_Apellido, nota}(σ_{Cantidad_Maxima_Alumnos = 25}(Curso ⋈ Realiza ⋈ Alumno))',
+                  query: 'π(Nombre_y_Apellido, nota)(σ(Cantidad_Maxima_Alumnos = 25)(Curso ⋈ Realiza ⋈ Alumno))',
                   presetId: 'p2_ej2_cursos',
                 },
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
-                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
-                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
+                    <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-neutral-900 dark:text-neutral-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
                     onClick={() => onTryExample('RA', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3 h-3" />
+                    <Play className="w-3 h-3 fill-current" />
                     Probar
                   </button>
                 </div>
@@ -230,11 +227,11 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
         {activeSection === 'trc' && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               2. Cálculo Relacional de Tuplas (TRC)
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Estructura: <code className="font-mono text-slate-900 dark:text-slate-100">{'{ t.col1, t.col2 | Relacion(t) ∧ condición }'}</code>.
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Estructura: <code className="font-mono text-neutral-900 dark:text-neutral-100">{'{ t.col1, t.col2 | Relacion(t) ∧ condición }'}</code>.
               Soporta conectivos lógicos (<code className="font-mono">∧, ∨, ¬, →</code>) y cuantificadores (<code className="font-mono">∃, ∀</code>).
             </p>
 
@@ -247,23 +244,23 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                 },
                 {
                   title: 'Cuantificador Existencial ∃ (P2 Ej 2)',
-                  query: "{t | ∃r (Realiza(r) ∧ r.Nombre_Curso = 'BASES DE DATOS' ∧ t.dni = r.dni)}",
+                  query: "{ t.dni | Realiza(t) ∧ t.Nombre_Curso = 'BASES DE DATOS' }",
                   presetId: 'p2_ej2_cursos',
                 },
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
-                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
-                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
+                    <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-neutral-900 dark:text-neutral-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
                     onClick={() => onTryExample('TRC', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3 h-3" />
+                    <Play className="w-3 h-3 fill-current" />
                     Probar
                   </button>
                 </div>
@@ -274,11 +271,11 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
         {activeSection === 'drc' && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               3. Cálculo Relacional de Dominios (DRC)
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Estructura: <code className="font-mono text-slate-900 dark:text-slate-100">{'{ <x1, x2> | Relacion(x1, x2, _, c) ∧ condición }'}</code>.
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              Estructura: <code className="font-mono text-neutral-900 dark:text-neutral-100">{'{ <x1, x2> | Relacion(x1, x2, _, c) ∧ condición }'}</code>.
               Las variables corresponden a posiciones de atributos; el comodín <code className="font-mono">_</code> ignora posiciones.
             </p>
 
@@ -297,17 +294,17 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
-                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
-                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
+                    <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-neutral-900 dark:text-neutral-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
                     onClick={() => onTryExample('DRC', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3 h-3" />
+                    <Play className="w-3 h-3 fill-current" />
                     Probar
                   </button>
                 </div>
@@ -318,10 +315,10 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
         {activeSection === 'sql_dml' && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               4. SQL DML (Manipulación de Datos)
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Soporta `SELECT` con `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `UNION/INTERSECT/EXCEPT`,
               y sentencias mutacionales `INSERT INTO`, `UPDATE`, `DELETE FROM`.
             </p>
@@ -341,17 +338,17 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
-                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
-                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
+                    <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-neutral-900 dark:text-neutral-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
                     onClick={() => onTryExample('SQL_DML', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3 h-3" />
+                    <Play className="w-3 h-3 fill-current" />
                     Probar
                   </button>
                 </div>
@@ -362,10 +359,10 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
         {activeSection === 'sql_ddl' && (
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               5. SQL DDL (Definición de Datos)
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               Modifica la estructura del catálogo en memoria: `CREATE TABLE`, `ALTER TABLE (ADD / DROP / RENAME COLUMN)`,
               `TRUNCATE TABLE` y `DROP TABLE`. El botón <em>Restaurar</em> regresa el esquema a su estado original en cualquier momento.
             </p>
@@ -385,17 +382,17 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
-                    <p className="font-medium text-slate-800 dark:text-slate-200">{ex.title}</p>
-                    <code className="text-[11px] font-mono text-slate-900 dark:text-slate-100 truncate block mt-0.5">{ex.query}</code>
+                    <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
+                    <code className="text-[11px] font-mono text-neutral-900 dark:text-neutral-100 truncate block mt-0.5">{ex.query}</code>
                   </div>
                   <button
                     onClick={() => onTryExample('SQL_DDL', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-black hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
                   >
-                    <Play className="w-3 h-3" />
+                    <Play className="w-3 h-3 fill-current" />
                     Probar
                   </button>
                 </div>
@@ -406,10 +403,10 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
         {activeSection === 'mkd' && (
           <div className="space-y-3">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               6. Exportación en Archivos .mkd
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
               El formato <code>.mkd</code> (Markdown Query Document) guarda la expresión, metadatos, traducciones equivalentes
               y la tabla de resultados. Puedes exportar consultas individuales o el cuaderno completo en un solo clic.
             </p>

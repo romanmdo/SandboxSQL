@@ -172,9 +172,9 @@ interface UnaryParseResult {
 }
 
 function parseUnaryOperator(expr: string): UnaryParseResult | null {
-  // Matches: (σ|sigma|select|π|pi|project|ρ|rho|rename) followed by _{...} or [...] and then (...)
+  // Matches: (σ|sigma|select|π|pi|project|ρ|rho|rename) followed by _{...} or {...} or [...] or (...) and then (...)
   const prefixMatch = expr.match(
-    /^(σ|sigma|select|π|pi|project|ρ|rho|rename)\s*(?:_\{|\{|\[)/i
+    /^(σ|sigma|select|π|pi|project|ρ|rho|rename)\s*(?:_\{|\{|\[|\()/i
   );
   if (!prefixMatch) return null;
 
@@ -187,7 +187,7 @@ function parseUnaryOperator(expr: string): UnaryParseResult | null {
   // Find where the parameter bracket closes
   const startBracketIdx = prefixMatch[0].length - 1;
   const openChar = expr[startBracketIdx];
-  const closeChar = openChar === '[' ? ']' : '}';
+  const closeChar = openChar === '[' ? ']' : openChar === '(' ? ')' : '}';
 
   let depth = 0;
   let inSingle = false;
@@ -355,9 +355,9 @@ function scanForJoinOrProductTokens(expr: string): BinarySplitResult | null {
     if (depth === 0) {
       const rest = expr.slice(i);
 
-      // Check join with optional condition: (⋈|⟕|⟖|⟗|join|leftjoin|rightjoin|fulljoin) followed optionally by _{cond} or [cond]
+      // Check join with optional condition: (⋈|⟕|⟖|⟗|join|leftjoin|rightjoin|fulljoin) followed optionally by _{cond} or {cond} or [cond] or (cond)
       const joinMatch = rest.match(
-        /^(⋈|⟕|⟖|⟗|\bjoin\b|\bleftjoin\b|\brightjoin\b|\bfulljoin\b)\s*(?:_\{([^}]+)\}|\{([^}]+)\}|\[([^\]]+)\])?/i
+        /^(⋈|⟕|⟖|⟗|\bjoin\b|\bleftjoin\b|\brightjoin\b|\bfulljoin\b)\s*(?:_\{([^}]+)\}|\{([^}]+)\}|\[([^\]]+)\]|\(([^)]+)\))?/i
       );
       if (joinMatch) {
         const rawSym = joinMatch[1].toLowerCase();
@@ -365,7 +365,7 @@ function scanForJoinOrProductTokens(expr: string): BinarySplitResult | null {
         if (/^[a-z]+$/.test(rawSym) && i > 0 && !/[\s)]/.test(expr[i - 1])) {
           continue;
         }
-        const cond = (joinMatch[2] ?? joinMatch[3] ?? joinMatch[4])?.trim();
+        const cond = (joinMatch[2] ?? joinMatch[3] ?? joinMatch[4] ?? joinMatch[5])?.trim();
         let op: BinaryOpType = 'JOIN';
         if (rawSym === '⟕' || rawSym === 'leftjoin') op = 'LEFT_JOIN';
         else if (rawSym === '⟖' || rawSym === 'rightjoin') op = 'RIGHT_JOIN';
@@ -923,7 +923,7 @@ function buildEquivalentFromRA(
 
   // Pattern match common RA forms to produce clean SQL, TRC, and DRC translations
   const projSelMatch = query.match(
-    /^(?:π|pi|project)\s*(?:_\{|\{|\[)([^}\]]+)(?:\}|\])\s*\(\s*(?:σ|sigma|select)\s*(?:_\{|\{|\[)([^}\]]+)(?:\}|\])\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*\)$/i
+    /^(?:π|pi|project)\s*(?:_\{|\{|\[|\()([^}\]\)]+)(?:\}|\]|\))\s*\(\s*(?:σ|sigma|select)\s*(?:_\{|\{|\[|\()([^}\]\)]+)(?:\}|\]|\))\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*\)$/i
   );
   if (projSelMatch) {
     const pCols = projSelMatch[1].trim();
@@ -944,7 +944,7 @@ function buildEquivalentFromRA(
   }
 
   const selOnlyMatch = query.match(
-    /^(?:σ|sigma|select)\s*(?:_\{|\{|\[)([^}\]]+)(?:\}|\])\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)$/i
+    /^(?:σ|sigma|select)\s*(?:_\{|\{|\[|\()([^}\]\)]+)(?:\}|\]|\))\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)$/i
   );
   if (selOnlyMatch) {
     const cond = selOnlyMatch[1].trim();
