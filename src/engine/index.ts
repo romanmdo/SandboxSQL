@@ -8,7 +8,7 @@ import { evaluateRelationalAlgebra } from './relationalAlgebra.ts';
 import { evaluateSQL } from './sqlEngine.ts';
 import { evaluateTupleCalculus } from './tupleCalculus.ts';
 
-export function evaluateSetQuery(
+export function evaluateChameleonQuery(
   query: string,
   language: QueryLanguage,
   tables: RelationTable[]

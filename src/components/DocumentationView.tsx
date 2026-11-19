@@ -18,7 +18,7 @@ interface DocumentationViewProps {
 
 export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExample }) => {
   const [activeSection, setActiveSection] = useState<
-    'overview' | 'ra' | 'trc' | 'drc' | 'sql_dml' | 'sql_ddl' | 'mkd'
+    'overview' | 'ra' | 'trc' | 'drc' | 'sql_dml' | 'sql_ddl' | 'mkd' | 'biblio'
   >('overview');
 
   const sections = [
@@ -29,6 +29,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
     { id: 'sql_dml', label: '4. SQL DML', icon: Terminal },
     { id: 'sql_ddl', label: '5. SQL DDL', icon: Database },
     { id: 'mkd', label: '6. Exportación .mkd', icon: FileDown },
+    { id: 'biblio', label: '7. Bibliografía Oficial', icon: BookOpen },
   ] as const;
 
   return (
@@ -410,6 +411,35 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               El formato <code>.mkd</code> (Markdown Query Document) guarda la expresión, metadatos, traducciones equivalentes
               y la tabla de resultados. Puedes exportar consultas individuales o el cuaderno completo en un solo clic.
             </p>
+          </div>
+        )}
+
+        {activeSection === 'biblio' && (
+          <div className="space-y-4">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">
+              7. Bibliografía Oficial de Cátedra
+            </h2>
+            <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+              <img
+                src="/silberschatz_book.jpg"
+                alt="Fundamentos de Bases de Datos"
+                className="w-32 rounded-lg shadow-md border border-neutral-200 dark:border-neutral-700 shrink-0"
+              />
+              <div className="space-y-2 text-xs">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  Texto Canónico
+                </span>
+                <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                  Fundamentos de Bases de Datos (6.ª Edición)
+                </h3>
+                <p className="text-neutral-600 dark:text-neutral-400">
+                  Abraham Silberschatz, Henry F. Korth, S. Sudarshan · McGraw-Hill Education.
+                </p>
+                <p className="text-neutral-500 text-[11px] leading-relaxed">
+                  Referencia académica oficial para el estudio del modelo relacional, álgebra relacional formal, cálculo de tuplas y dominios, y diseño de consultas SQL avanzadas.
+                </p>
+              </div>
+            </div>
           </div>
         )}
       </div>

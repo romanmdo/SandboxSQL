@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Download,
+  Home,
   Moon,
   Play,
   RotateCcw,
@@ -14,8 +15,9 @@ import {
   Trash2,
 } from 'lucide-react';
 import { DATABASE_PRESETS } from './data/presets.ts';
-import { evaluateSetQuery, LANGUAGE_METADATA } from './engine/index.ts';
+import { evaluateChameleonQuery, LANGUAGE_METADATA } from './engine/index.ts';
 import { ChameleonLogo } from './components/ChameleonLogo.tsx';
+import { LandingPage } from './components/LandingPage.tsx';
 import { DocumentationView } from './components/DocumentationView.tsx';
 import { MkdExportModal } from './components/MkdExportModal.tsx';
 import { downloadMkdFile, generateSingleQueryMkd } from './utils/mkdExporter.ts';
@@ -69,6 +71,38 @@ export function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  // View: Landing Page or Studio Sandbox
+  const [view, setView] = useState<'landing' | 'studio'>(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#studio') {
+      return 'studio';
+    }
+    return 'landing';
+  });
+
+  useEffect(() => {
+    const handleHash = () => {
+      if (window.location.hash === '#studio') {
+        setView('studio');
+      } else if (window.location.hash === '#landing' || !window.location.hash) {
+        setView('landing');
+      }
+    };
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
+  }, []);
+
+  const navigateToStudio = () => {
+    setView('studio');
+    window.location.hash = 'studio';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToLanding = () => {
+    setView('landing');
+    window.location.hash = 'landing';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Preset and active schema
   const [presetId, setPresetId] = useState<string>('p2_ej1_stock');
   const [tables, setTables] = useState<RelationTable[]>(() => clonePresetTables('p2_ej1_stock'));
@@ -76,7 +110,7 @@ export function App() {
 
   // Query and Engine State
   const [language, setLanguage] = useState<QueryLanguage>('RA');
-  const [queryText, setQueryText] = useState<string>(
+  const [queryInput, setQueryInput] = useState<string>(
     "σ(Mes_Ult_Movim = 'AGOSTO')(Articulo)"
   );
   const [result, setResult] = useState<QueryEvaluationResult | null>(null);
@@ -129,7 +163,7 @@ export function App() {
 
   // Evaluate initial query on mount
   useEffect(() => {
-    const initialRes = evaluateSetQuery(queryText, language, tables);
+    const initialRes = evaluateChameleonQuery(queryInput, language, tables);
     setResult(initialRes);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -156,8 +190,8 @@ export function App() {
     const firstSample = preset.sampleQueries.find((sq) => sq.language === language) ?? preset.sampleQueries[0];
     if (firstSample) {
       setLanguage(firstSample.language);
-      setQueryText(firstSample.query);
-      const res = evaluateSetQuery(firstSample.query, firstSample.language, cloned);
+      setQueryInput(firstSample.query);
+      const res = evaluateChameleonQuery(firstSample.query, firstSample.language, cloned);
       setResult(res);
     }
     showToast(`Base de datos: ${preset.name}`);
@@ -176,21 +210,21 @@ export function App() {
     setLanguage(nextLang);
     const sample = currentPreset.sampleQueries.find((s) => s.language === nextLang);
     if (sample) {
-      setQueryText(sample.query);
-      const res = evaluateSetQuery(sample.query, nextLang, tables);
+      setQueryInput(sample.query);
+      const res = evaluateChameleonQuery(sample.query, nextLang, tables);
       setResult(res);
       if (res.mutatedDatabase) {
         setTables(res.mutatedDatabase);
       }
     } else {
-      setQueryText(LANGUAGE_METADATA[nextLang].placeholder);
+      setQueryInput(LANGUAGE_METADATA[nextLang].placeholder);
     }
   };
 
   const handleEvaluate = (customQuery?: string, customLang?: QueryLanguage) => {
-    const q = customQuery ?? queryText;
+    const q = customQuery ?? queryInput;
     const l = customLang ?? language;
-    const evalRes = evaluateSetQuery(q, l, tables);
+    const evalRes = evaluateChameleonQuery(q, l, tables);
     setResult(evalRes);
 
     if (evalRes.mutatedDatabase) {
@@ -213,13 +247,13 @@ export function App() {
   const handleInsertText = (snippet: string) => {
     const el = editorRef.current;
     if (!el) {
-      setQueryText((prev) => `${prev}${snippet}`);
+      setQueryInput((prev) => `${prev}${snippet}`);
       return;
     }
-    const start = el.selectionStart ?? queryText.length;
-    const end = el.selectionEnd ?? queryText.length;
-    const next = queryText.slice(0, start) + snippet + queryText.slice(end);
-    setQueryText(next);
+    const start = el.selectionStart ?? queryInput.length;
+    const end = el.selectionEnd ?? queryInput.length;
+    const next = queryInput.slice(0, start) + snippet + queryInput.slice(end);
+    setQueryInput(next);
     setTimeout(() => {
       el.focus();
       const cursor =
@@ -249,19 +283,19 @@ export function App() {
       generated = `ALTER TABLE ${table.name} ADD COLUMN observacion VARCHAR DEFAULT 'Verificado';`;
     }
 
-    setQueryText(generated);
+    setQueryInput(generated);
     handleEvaluate(generated, language);
     setResultTab('table');
   };
 
   const handleSaveToNotebook = () => {
-    if (!queryText.trim()) return;
-    const currentEval = result ?? evaluateSetQuery(queryText, language, tables);
+    if (!queryInput.trim()) return;
+    const currentEval = result ?? evaluateChameleonQuery(queryInput, language, tables);
     const newEntry: SavedQueryEntry = {
       id: `sq-${Date.now()}`,
       title: `${LANGUAGE_METADATA[language].shortLabel} · ${selectedTableName || currentPreset.name}`,
       language,
-      query: queryText,
+      query: queryInput,
       notes: `Esquema: ${currentPreset.name}`,
       presetId,
       createdAt: new Date().toISOString(),
@@ -280,7 +314,7 @@ export function App() {
   };
 
   const handleQuickDownloadMkd = () => {
-    const activeResult = result ?? evaluateSetQuery(queryText, language, tables);
+    const activeResult = result ?? evaluateChameleonQuery(queryInput, language, tables);
     const content = generateSingleQueryMkd(
       activeResult,
       currentPreset.name,
@@ -293,6 +327,16 @@ export function App() {
 
   const langMeta = LANGUAGE_METADATA[language];
   const samplesForCurrentLang = currentPreset.sampleQueries.filter((s) => s.language === language);
+
+  if (view === 'landing') {
+    return (
+      <LandingPage
+        onOpenStudio={navigateToStudio}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-neutral-50 dark:bg-black text-neutral-900 dark:text-neutral-100 flex flex-col font-sans transition-colors duration-150">
@@ -308,19 +352,21 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-black/90 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           {/* Logo & Brand: Chameleon perched on SQL database drum */}
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shadow-xs">
-              <ChameleonLogo className="w-6 h-6 text-neutral-900 dark:text-white" />
+          <button
+            type="button"
+            onClick={navigateToLanding}
+            className="flex items-center gap-2.5 text-left group cursor-pointer"
+            title="Ir a la página principal / Landing"
+          >
+            <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shadow-xs p-1">
+              <ChameleonLogo className="w-full h-full" />
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-bold text-sm tracking-tight text-neutral-900 dark:text-white">
+              <span className="font-bold text-sm tracking-tight text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
                 ChameleonSQL
               </span>
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold hidden sm:inline">
-                SetQuery
-              </span>
             </div>
-          </div>
+          </button>
 
           {/* Minimalist Segmented Language Switcher */}
           <nav className="hidden md:flex items-center p-1 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg text-xs">
@@ -345,6 +391,17 @@ export function App() {
 
           {/* Right Controls */}
           <div className="flex items-center gap-2">
+            {/* Home / Landing navigation button */}
+            <button
+              type="button"
+              onClick={navigateToLanding}
+              title="Volver a la página principal y apuntes"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 text-xs font-medium transition"
+            >
+              <Home className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
+              <span className="hidden sm:inline">Inicio</span>
+            </button>
+
             {/* Database Selector Dropdown */}
             <div className="relative">
               <select
@@ -562,7 +619,7 @@ export function App() {
                             key={sq.id}
                             type="button"
                             onClick={() => {
-                              setQueryText(sq.query);
+                              setQueryInput(sq.query);
                               handleEvaluate(sq.query, language);
                               setIsSamplesOpen(false);
                             }}
@@ -583,8 +640,8 @@ export function App() {
                 <textarea
                   ref={editorRef}
                   rows={3}
-                  value={queryText}
-                  onChange={(e) => setQueryText(e.target.value)}
+                  value={queryInput}
+                  onChange={(e) => setQueryInput(e.target.value)}
                   onKeyDown={(e) => {
                     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                       e.preventDefault();
@@ -946,7 +1003,7 @@ export function App() {
                             type="button"
                             onClick={() => {
                               setLanguage(item.language);
-                              setQueryText(item.query);
+                              setQueryInput(item.query);
                               handleEvaluate(item.query, item.language);
                               setResultTab('table');
                             }}
@@ -973,8 +1030,16 @@ export function App() {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="border-t border-neutral-200 dark:border-neutral-800 py-3 text-center text-xs text-neutral-500 dark:text-neutral-500">
-        <p>ChameleonSQL · SetQuery · Código Abierto (MIT) · Desplegable en Vercel</p>
+      <footer className="border-t border-neutral-200 dark:border-neutral-800 py-3 text-center text-xs text-neutral-500 dark:text-neutral-500 flex flex-wrap items-center justify-center gap-3">
+        <span>ChameleonSQL · Laboratorio Relacional · Licencia MIT</span>
+        <span>·</span>
+        <button
+          type="button"
+          onClick={navigateToLanding}
+          className="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold"
+        >
+          Ver Landing Page y Teoría
+        </button>
       </footer>
 
       {/* Export .mkd Modal */}

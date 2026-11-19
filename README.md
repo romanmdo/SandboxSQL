@@ -18,11 +18,17 @@
 
 ## 🦎 Identidad Visual y Diseño Minimalista
 
-- **Isotipo Exclusivo ChameleonSQL:** Un camaleón minimalista posado sobre el clásico tambor/cilindro de tres niveles de bases de datos relacionales, con su característica cola prensil en espiral, cresta dorsal y pupila verde esmeralda.
+- **Isotipo Oficial ChameleonSQL:** El camaleón verde sobre el cilindro/tambor clásico de base de datos relacional de tres niveles, con detalles en azul y esmeralda.
+- **Landing Page Moderna:** Página de bienvenida interactiva de última generación con estética *glow* minimalista, inspirada en plataformas modernas de producto:
+  - Hero interactivo con previsualización en vivo de consultas relacionales.
+  - Pestañas interactivas para explorar los 5 paradigmas (RA, TRC, DRC, SQL DML, SQL DDL).
+  - Resumen exhaustivo de los apuntes teóricos de cátedra (Teóricos 3, 4 y 5 de la UNRC).
+  - Sección bibliográfica destacada con el libro oficial *Fundamentos de Bases de Datos* (6.ª Edición) de Silberschatz, Korth y Sudarshan.
+  - Perfil del autor: Roman M. D. O. (desarrollador y estudiante de Computación en la UNRC).
 - **Paleta de Colores de Alto Rendimiento:**
   - **Modo Oscuro (*Pure Black*):** Fondo negro absoluto (`#000000`) sin tintes azulados ni violetas, garantizando el máximo contraste, elegancia y ahorro energético en pantallas OLED.
   - **Modo Claro:** Fondo blanco neutro pulcro con botones, acentos y detalles interactivos en verde camaleón (`#10b981` / `emerald-600`).
-- **Simplicidad de Uso:** Barra de símbolos con inserción a un clic, editor con atajos de teclado (`Ctrl + Enter`), selector de base de datos categorizado y visualizador de tuplas interactivo.
+- **Simplicidad de Uso:** Transición fluida entre la Landing Page y el Laboratorio Interactivo SetQuery con un solo clic.
 
 ---
 
