@@ -119,7 +119,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-semibold text-xs shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/30 transition transform active:scale-95"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Abrir Laboratorio</span>
+              <span>Abrir Sandbox</span>
             </button>
           </div>
         </div>
@@ -133,7 +133,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <ScrollReveal direction="down" delayMs={50}>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold backdrop-blur-sm">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Laboratorio Relacional Interactivo de Código Abierto</span>
+                <span>Sandbox Relacional Interactivo de Código Abierto</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               </div>
             </ScrollReveal>
@@ -163,7 +163,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onOpenStudio}
                   className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform hover:-translate-y-0.5 active:scale-95"
                 >
-                  <span>Probar Laboratorio Ahora</span>
+                  <span>Probar Sandbox Ahora</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -229,7 +229,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       onClick={onOpenStudio}
                       className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline inline-flex items-center gap-1"
                     >
-                      <span>Abrir en el Laboratorio</span>
+                      <span>Abrir en el Sandbox</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -441,7 +441,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onOpenStudio}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
                 >
-                  <span>Probar Álgebra Relacional en el Laboratorio</span>
+                  <span>Probar Álgebra Relacional en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -472,7 +472,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onOpenStudio}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
                 >
-                  <span>Probar Cálculo de Tuplas en el Laboratorio</span>
+                  <span>Probar Cálculo de Tuplas en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -503,7 +503,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onOpenStudio}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
                 >
-                  <span>Probar Cálculo de Dominios en el Laboratorio</span>
+                  <span>Probar Cálculo de Dominios en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -538,7 +538,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onOpenStudio}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
                 >
-                  <span>Probar SQL DML en el Laboratorio</span>
+                  <span>Probar SQL DML en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -568,7 +568,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onOpenStudio}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
                 >
-                  <span>Probar SQL DDL en el Laboratorio</span>
+                  <span>Probar SQL DDL en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -981,7 +981,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 onClick={onOpenStudio}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-semibold transition"
               >
-                <span>Ir al Laboratorio de Prácticas</span>
+                <span>Ir al Sandbox de Prácticas</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -1007,7 +1007,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform active:scale-95 hover:scale-105"
           >
             <Play className="w-4 h-4 fill-current" />
-            <span>Abrir ChameleonSQL Studio</span>
+            <span>Abrir Sandbox de ChameleonSQL</span>
           </button>
         </ScrollReveal>
       </section>
@@ -1018,7 +1018,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex items-center gap-2">
             <ChameleonLogo className="w-5 h-5" />
             <span className="font-bold text-neutral-800 dark:text-neutral-200">ChameleonSQL</span>
-            <span>· Laboratorio Relacional</span>
+            <span>· Sandbox Relacional</span>
           </div>
           <p>
             Creado por Román Maldonado · Bases de Datos · Licencia MIT

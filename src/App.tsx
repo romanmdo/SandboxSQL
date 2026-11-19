@@ -1550,7 +1550,7 @@ export default function App() {
 
       {/* Minimal Footer */}
       <footer className="border-t border-neutral-200 dark:border-neutral-800 py-3 text-center text-xs text-neutral-500 dark:text-neutral-500 flex flex-wrap items-center justify-center gap-3">
-        <span>ChameleonSQL · Laboratorio Relacional · Licencia MIT</span>
+        <span>ChameleonSQL · Sandbox Relacional · Licencia MIT</span>
         <span>·</span>
         <button
           type="button"

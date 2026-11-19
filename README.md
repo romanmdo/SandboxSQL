@@ -1,5 +1,5 @@
 # ChameleonSQL
-### *Laboratorio Web de Consultas y Modelos Relacionales*
+### *Sandbox Web de Consultas y Modelos Relacionales*
 
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-10b981.svg)](LICENSE)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black.svg?logo=vercel)](https://vercel.com)
@@ -28,7 +28,7 @@
 - **Paleta de Colores de Alto Rendimiento:**
   - **Modo Oscuro (*Pure Black*):** Fondo negro absoluto (`#000000`) sin tintes azulados ni violetas, garantizando el máximo contraste, elegancia y ahorro energético en pantallas OLED.
   - **Modo Claro:** Fondo blanco neutro pulcro con botones, acentos y detalles interactivos en verde camaleón (`#10b981` / `emerald-600`).
-- **Simplicidad de Uso:** Transición fluida entre la Landing Page y el Laboratorio Interactivo con un solo clic.
+- **Simplicidad de Uso:** Transición fluida entre la Landing Page y el Sandbox Interactivo con un solo clic.
 
 ---
 
@@ -42,7 +42,7 @@
 - **Sintaxis de Operadores Limpia y Elegante:** Se eliminó el guion bajo `_` obligatorio. Los operadores se escriben de forma natural: `σ(condicion)(Tabla)`, `π(col1, col2)(Tabla)`, `ρ(NuevoNombre)(Tabla)`, `R ⋈ S`, `R ⋈(a = b) S`.
 - **Traza de Ejecución y Pasos Intermedios:** Muestra paso a paso el árbol de ejecución de cada consulta con sus cardinalidades y tipos resultantes.
 - **Traductor de Equivalencias de Codd:** Traduce automáticamente consultas en Álgebra Relacional a sus equivalentes formales en TRC, DRC y SQL.
-- **Exportación a `.mkd` (*Markdown Query Document*):** Descarga consultas individuales o cuadernos de laboratorio completos listos para entregar en informes académicos o documentación técnica.
+- **Exportación a `.mkd` (*Markdown Query Document*):** Descarga consultas individuales o cuadernos del Sandbox completos listos para entregar en informes académicos o documentación técnica.
 
 ---
 

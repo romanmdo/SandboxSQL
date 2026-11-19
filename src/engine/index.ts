@@ -150,7 +150,7 @@ export const LANGUAGE_METADATA: Record<
     badgeColor: 'from-rose-500 to-pink-600',
     formulaSymbol: 'CREATE · DDL',
     placeholder:
-      'CREATE TABLE Laboratorio (id_lab INTEGER PRIMARY KEY, nombre_lab VARCHAR NOT NULL, capacidad INTEGER DEFAULT 25);',
+      'CREATE TABLE Sala (id_sala INTEGER PRIMARY KEY, nombre_sala VARCHAR NOT NULL, capacidad INTEGER DEFAULT 25);',
     description:
       'Lenguaje de Definición de Datos SQL: creación, modificación estructural, truncado y eliminación de tablas del esquema en memoria.',
     quickSymbols: [

@@ -1198,7 +1198,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
         description: 'Dosis y plataformas vacunales.',
         columns: [
           { name: 'cod_vacuna', type: 'INTEGER', primaryKey: true, nullable: false, description: 'Código de la vacuna' },
-          { name: 'nombre', type: 'VARCHAR', nullable: false, description: 'Nombre del laboratorio o fármaco' },
+          { name: 'nombre', type: 'VARCHAR', nullable: false, description: 'Nombre del fabricante o fármaco' },
         ],
         rows: [
           { cod_vacuna: 1, nombre: 'Sputnik V' },

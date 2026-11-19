@@ -1139,7 +1139,7 @@ function executeCreateTable(
   );
   if (!match) {
     throw new Error(
-      'Sintaxis CREATE TABLE inválida. Ejemplo: CREATE TABLE Laboratorio (id_lab INTEGER PRIMARY KEY, nombre VARCHAR NOT NULL, capacidad INTEGER DEFAULT 25);'
+      'Sintaxis CREATE TABLE inválida. Ejemplo: CREATE TABLE Sala (id INTEGER PRIMARY KEY, nombre VARCHAR NOT NULL, capacidad INTEGER DEFAULT 25);'
     );
   }
 
@@ -1429,7 +1429,7 @@ function executeDropTable(
 ): QueryEvaluationResult {
   const match = query.match(/^DROP\s+TABLE\s+(IF\s+EXISTS\s+)?([a-zA-Z_][a-zA-Z0-9_]*)$/i);
   if (!match) {
-    throw new Error('Sintaxis DROP TABLE inválida. Ejemplo: DROP TABLE Laboratorio;');
+    throw new Error('Sintaxis DROP TABLE inválida. Ejemplo: DROP TABLE Sala;');
   }
 
   const ifExists = Boolean(match[1]);
