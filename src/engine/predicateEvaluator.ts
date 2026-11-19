@@ -58,13 +58,41 @@ export function resolveTerm(raw: string, ctx: EvalContext): CellValue {
     }
   }
 
+  // Bracket notation lookup: t[cod_auto], t['cod_auto'], t["cod_auto"], t[cod_auto)
+  const bracketMatch = expr.match(
+    /^([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\[\s*['"]?([^\s[\]()"'"]+)['"]?\s*[\]\)]$/
+  );
+  const keys = Object.keys(ctx.row);
+  if (bracketMatch) {
+    const varName = bracketMatch[1];
+    const colName = bracketMatch[2];
+    const scopedKey = `${varName}.${colName}`;
+    if (scopedKey in ctx.row) {
+      return ctx.row[scopedKey];
+    }
+    const ciKey = keys.find((k) => k.toLowerCase() === scopedKey.toLowerCase());
+    if (ciKey !== undefined) {
+      return ctx.row[ciKey];
+    }
+    if (colName in ctx.row) {
+      return ctx.row[colName];
+    }
+    const ciCol = keys.find((k) => k.toLowerCase() === colName.toLowerCase());
+    if (ciCol !== undefined) {
+      return ctx.row[ciCol];
+    }
+    const suffix = keys.find((k) => k.toLowerCase().endsWith(`.${colName.toLowerCase()}`));
+    if (suffix !== undefined) {
+      return ctx.row[suffix];
+    }
+  }
+
   // Direct lookup in row
   if (expr in ctx.row) {
     return ctx.row[expr];
   }
 
   // Case-insensitive lookup in row
-  const keys = Object.keys(ctx.row);
   const exactCi = keys.find((k) => k.toLowerCase() === lower);
   if (exactCi !== undefined) {
     return ctx.row[exactCi];
@@ -99,8 +127,8 @@ export function isBalancedParens(s: string): boolean {
     if (ch === "'" && !inDouble) inSingle = !inSingle;
     else if (ch === '"' && !inSingle) inDouble = !inDouble;
     else if (!inSingle && !inDouble) {
-      if (ch === '(') depth++;
-      else if (ch === ')') {
+      if (ch === '(' || ch === '[') depth++;
+      else if (ch === ')' || ch === ']') {
         depth--;
         if (depth < 0) return false;
       }

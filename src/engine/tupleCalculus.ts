@@ -132,13 +132,21 @@ export function evaluateTupleCalculus(
 
     for (const spec of targetSpecs) {
       const cleanSpec = spec.replace(/^[<(]|[>)]$/g, '').trim();
-      const asMatch = cleanSpec.match(/^(.+?)\s+(?:AS|->|→)\s+([a-zA-Z_][a-zA-Z0-9_]*)$/i);
+      const asMatch = cleanSpec.match(/^(.+?)\s+(?:AS|->|→)\s+([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)$/i);
       const exprPart = asMatch ? asMatch[1].trim() : cleanSpec;
       const explicitAlias = asMatch ? asMatch[2].trim() : null;
 
+      // Check if exprPart is in bracket format like t[cod_auto] or t[cod_auto)
+      const bracketTarget = exprPart.match(
+        /^([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\[\s*['"]?([^\s[\]()"'"]+)['"]?[\]\)]?$/
+      );
+      const normalizedExpr = bracketTarget
+        ? `${bracketTarget[1]}.${bracketTarget[2]}`
+        : exprPart;
+
       // Check if exprPart is a bare tuple variable name (e.g. "t")
       const wholeBinding = bindings.find(
-        (b) => b.varName.toLowerCase() === exprPart.toLowerCase()
+        (b) => b.varName.toLowerCase() === normalizedExpr.toLowerCase()
       );
 
       if (wholeBinding && !explicitAlias) {
@@ -155,7 +163,7 @@ export function evaluateTupleCalculus(
           });
         }
       } else {
-        const dotParts = exprPart.split('.');
+        const dotParts = normalizedExpr.split('.');
         let colMeta: ColumnSchema | undefined;
         if (dotParts.length === 2) {
           const b = bindings.find(
@@ -178,7 +186,7 @@ export function evaluateTupleCalculus(
         } else {
           for (const b of bindings) {
             const found = b.table.columns.find(
-              (c) => c.name.toLowerCase() === exprPart.toLowerCase()
+              (c) => c.name.toLowerCase() === normalizedExpr.toLowerCase()
             );
             if (found) {
               colMeta = found;
@@ -188,7 +196,7 @@ export function evaluateTupleCalculus(
         }
 
         const baseOutName =
-          explicitAlias ?? (dotParts.length === 2 ? dotParts[1] : exprPart);
+          explicitAlias ?? (dotParts.length === 2 ? dotParts[1] : normalizedExpr);
         const outColName = usedColNames.has(baseOutName) ? exprPart : baseOutName;
         usedColNames.add(outColName);
 
@@ -304,9 +312,9 @@ function extractFreeVariableBindings(
         : c.trim();
 
     // Pattern 1: Relacion(t)
-    const relCallMatch = clean.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)$/);
+    const relCallMatch = clean.match(/^([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\s*\(\s*([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\s*\)$/);
     // Pattern 2: t ∈ Relacion or t in Relacion
-    const inRelMatch = clean.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s+(?:∈|in)\s+([a-zA-Z_][a-zA-Z0-9_]*)$/i);
+    const inRelMatch = clean.match(/^([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\s+(?:∈|\bin\b)\s+([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)$/i);
 
     if (relCallMatch) {
       const relName = relCallMatch[1];
@@ -379,17 +387,16 @@ function evaluateTRCFormula(
   }
 
   // 5. Quantifiers:
-  // Form A: ∃v (Formula) or exists v (Formula) or ∀v (Formula) or forall v (Formula)
-  // Form B: (∃v ∈ Rel)(Formula) or ∃v ∈ Rel (Formula)
+  // Form A: (∃v ∈ Rel)(Formula) or ∃v ∈ Rel (Formula) or ∃v ∈ Rel [Formula] or ∃v ∈ Rel : Formula
   const quantBoundMatch = expr.match(
-    /^(?:(∃|∀|\bexists\b|\bforall\b)\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*(?:∈|\bin\b)\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\(([\s\S]+)\)|\((∃|∀|\bexists\b|\bforall\b)\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*(?:∈|\bin\b)\s*([a-zA-Z_][a-zA-Z0-9_]*)\)\s*\(([\s\S]+)\))$/i
+    /^(?:(∃|∀|\bexists\b|\bforall\b)\s*([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\s*(?:∈|\bin\b)\s*([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\s*(?:\(([\s\S]+?)\)?|\[([\s\S]+?)\]|:\s*([\s\S]+))|\((∃|∀|\bexists\b|\bforall\b)\s*([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\s*(?:∈|\bin\b)\s*([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\)\s*(?:\(([\s\S]+?)\)?|\[([\s\S]+?)\]))$/i
   );
   if (quantBoundMatch) {
-    const qSym = (quantBoundMatch[1] ?? quantBoundMatch[5]).toLowerCase();
+    const qSym = (quantBoundMatch[1] ?? quantBoundMatch[7]).toLowerCase();
     const isExistential = qSym === '∃' || qSym === 'exists';
-    const varName = quantBoundMatch[2] ?? quantBoundMatch[6];
-    const relName = quantBoundMatch[3] ?? quantBoundMatch[7];
-    const body = quantBoundMatch[4] ?? quantBoundMatch[8];
+    const varName = quantBoundMatch[2] ?? quantBoundMatch[8];
+    const relName = quantBoundMatch[3] ?? quantBoundMatch[9];
+    const body = (quantBoundMatch[4] ?? quantBoundMatch[5] ?? quantBoundMatch[6] ?? quantBoundMatch[10] ?? quantBoundMatch[11]).trim();
 
     const table = tables.find((t) => t.name.toLowerCase() === relName.toLowerCase());
     if (!table) {
@@ -464,14 +471,19 @@ function buildEquivalentFromTRC(
   const sqlWhere = remainingFormula
     .replace(/∧/g, 'AND')
     .replace(/∨/g, 'OR')
-    .replace(/¬/g, 'NOT ');
+    .replace(/¬/g, 'NOT ')
+    .replace(/([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\[\s*['"]?([^\s[\]()"'"]+)['"]?[\]\)]/g, '$1.$2');
 
+  const normalizedRaFormula = remainingFormula.replace(
+    /([a-zA-Z0-9_áéíóúÁÉÍÓÚñÑ]+)\[\s*['"]?([^\s[\]()"'"]+)['"]?[\]\)]/g,
+    '$1.$2'
+  );
   const raJoin = relNames.join(' × ');
-  const raBase = remainingFormula ? `σ_{${remainingFormula}}(${raJoin})` : raJoin;
+  const raBase = normalizedRaFormula ? `σ(${normalizedRaFormula})(${raJoin})` : raJoin;
 
   return {
     trc: query,
-    ra: `π_{${outCols.join(', ')}}(${raBase})`,
+    ra: `π(${outCols.join(', ')})(${raBase})`,
     drc: `{ <${outCols.join(', ')}> | ${bindings
       .map((b) => `${b.tableName}(...)`)
       .join(' ∧ ')}${remainingFormula ? ` ∧ ${remainingFormula}` : ''} }`,

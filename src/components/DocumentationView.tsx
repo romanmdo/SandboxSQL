@@ -229,23 +229,28 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
         {activeSection === 'trc' && (
           <div className="space-y-4">
             <h2 className="text-base font-bold text-neutral-900 dark:text-white">
-              2. Cálculo Relacional de Tuplas (TRC)
+              2. Cálculo Relacional de Tuplas (CRT / TRC)
             </h2>
             <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-              Estructura: <code className="font-mono text-neutral-900 dark:text-neutral-100">{'{ t.col1, t.col2 | Relacion(t) ∧ condición }'}</code>.
-              Soporta conectivos lógicos (<code className="font-mono">∧, ∨, ¬, →</code>) y cuantificadores (<code className="font-mono">∃, ∀</code>).
+              Estructura canónica: <code className="font-mono text-neutral-900 dark:text-neutral-100">{'{ t | t ∈ Relacion ∧ t[atributo] = valor }'}</code> o con proyección <code className="font-mono text-neutral-900 dark:text-neutral-100">{'{ t[col1], t[col2] | t ∈ Relacion ∧ ... }'}</code>.
+              Soporta conectivos lógicos (<code className="font-mono">∧, ∨, ¬, →</code>) y cuantificadores acotados (<code className="font-mono">∃p ∈ R (...), ∀p ∈ R (...)</code>).
             </p>
 
             <div className="space-y-2 pt-1">
               {[
                 {
-                  title: 'Selección con condición simple (P2 Ej 1)',
-                  query: "{t | Articulo(t) ∧ t.Mes_Ult_Movim = 'AGOSTO'}",
+                  title: 'Consulta con cuantificador acotado ∃ (P2 Ej 4 Autos y Producción)',
+                  query: '{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto] ∧ p[año_produccion] = 2026 ∧ p[mes_produccion] = "Julio") }',
+                  presetId: 'p2_ej4_autos',
+                },
+                {
+                  title: 'Selección con condición simple t[col] (P2 Ej 1 Stock)',
+                  query: "{ t | t ∈ Articulo ∧ t[Mes_Ult_Movim] = 'AGOSTO' }",
                   presetId: 'p2_ej1_stock',
                 },
                 {
-                  title: 'Cuantificador Existencial ∃ (P2 Ej 2)',
-                  query: "{ t.dni | Realiza(t) ∧ t.Nombre_Curso = 'BASES DE DATOS' }",
+                  title: 'Proyección por corchetes t[dni] (P2 Ej 2 Cursos)',
+                  query: "{ t[dni] | t ∈ Realiza ∧ t[Nombre_Curso] = 'BASES DE DATOS' }",
                   presetId: 'p2_ej2_cursos',
                 },
               ].map((ex, i) => (

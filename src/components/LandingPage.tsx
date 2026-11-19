@@ -459,12 +459,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  Es un lenguaje <strong>no procedimental</strong> donde se describe qué tuplas se desean obtener mediante una fórmula de predicados de primer orden: <code>{`{ t | P(t) }`}</code>. Utiliza cuantificadores existenciales (<code>∃</code>) y universales (<code>∀</code>).
+                  Es un lenguaje <strong>no procedimental</strong> donde se describe qué tuplas se desean obtener mediante una fórmula de predicados de primer orden: <code>{`{ t | t ∈ Relacion ∧ P(t) }`}</code>. Utiliza indexación por corchetes <code>t[atributo]</code> y cuantificadores acotados (<code>∃p ∈ Relacion (...)</code>, <code>∀p ∈ Relacion (...)</code>).
                 </p>
                 <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
-                  <p className="text-neutral-400">// DNI de alumnos que realizan el curso de BASES DE DATOS</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                    {`{ t.dni | Realiza(t) ∧ t.Nombre_Curso = 'BASES DE DATOS' }`}
+                  <p className="text-neutral-400">// Autos fabricados en Julio de 2026 (Práctico 2 Ejercicio 4)</p>
+                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold break-all">
+                    {`{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto] ∧ p[año_produccion] = 2026 ∧ p[mes_produccion] = "Julio") }`}
                   </p>
                 </div>
                 <button
@@ -705,9 +705,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p>Donde <code>t</code> es una variable de tupla libre y <code>P(t)</code> es una fórmula de primer orden compuesta por:</p>
                 <ul className="list-disc pl-5 space-y-1">
                   <li><strong>Átomos de pertenencia:</strong> <code>t ∈ R</code> (la tupla <code>t</code> pertenece a la relación <code>R</code>).</li>
-                  <li><strong>Átomos de comparación:</strong> <code>t[A] θ u[B]</code> o <code>t[A] θ constante</code> (con <code>θ ∈ {'{<, >, =, !=, <=, >=}'}</code>).</li>
-                  <li><strong>Cuantificadores:</strong> <code>∃ s ∈ R (Q(s))</code> (existe al menos una tupla en R) y <code>∀ s ∈ R (Q(s))</code> (para toda tupla en R).</li>
+                  <li><strong>Átomos de comparación:</strong> <code>t[A] = u[B]</code> o <code>t[A] = constante</code> (con comparadores <code>=, !=, &lt;, &gt;, &lt;=, &gt;=</code>).</li>
+                  <li><strong>Cuantificadores acotados:</strong> <code>∃p ∈ R (Q(p))</code> (existe al menos una tupla en R) y <code>∀p ∈ R (Q(p))</code> (para toda tupla en R).</li>
                 </ul>
+
+                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
+                  <p className="text-neutral-400">// Ejemplo canónico adaptado al práctico:</p>
+                  <p className="text-emerald-600 dark:text-emerald-400 break-all font-semibold">
+                    {`{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto] ∧ p[año_produccion] = 2026 ∧ p[mes_produccion] = "Julio") }`}
+                  </p>
+                </div>
 
                 <div className="mt-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-neutral-800 dark:text-neutral-200 space-y-1">
                   <p className="font-bold text-amber-700 dark:text-amber-400">Seguridad de Expresiones (Safe TRC Expressions):</p>
