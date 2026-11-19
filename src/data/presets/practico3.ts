@@ -8,7 +8,7 @@ export const PRACTICO3_PRESETS: DatabasePreset[] = [
     category: 'Práctico 3 (SQL)',
     badge: 'P3 Ej 1 · 4 Tablas',
     description:
-      'Sistema comercial de facturación: clientes, catálogo de productos con precios, cabeceras de facturas e ítems con cantidades vendidas (UNRC Bases de Datos 3384).',
+      'Sistema comercial de facturación: clientes, catálogo de productos con precios, cabeceras de facturas e ítems con cantidades vendidas.',
     tables: [
       {
         name: 'Cliente_Facturacion',
@@ -149,7 +149,7 @@ export const PRACTICO3_PRESETS: DatabasePreset[] = [
     category: 'Práctico 3 (SQL)',
     badge: 'P3 Ej 3 · 3 Tablas',
     description:
-      'Capacitación y formación técnica: alumnos, talleres extracurriculares con duración en horas y actas de participación (UNRC Bases de Datos 3384).',
+      'Capacitación y formación técnica: alumnos, talleres extracurriculares con duración en horas y actas de participación.',
     tables: [
       {
         name: 'Alumno_Taller',

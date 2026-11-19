@@ -80,7 +80,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
           <div className="space-y-5">
             <div>
               <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 mb-2">
-                ChameleonSQL v1.0 · Open Source
+                ChameleonSQL · Open Source
               </span>
               <h2 className="text-lg font-bold text-neutral-900 dark:text-white">
                 ChameleonSQL: Motor de Evaluación Relacional Multi-Paradigma

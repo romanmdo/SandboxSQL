@@ -41,7 +41,7 @@ export function generateSingleQueryMkd(
   const lines: string[] = [
     `# ${customTitle || 'Reporte de Consulta — ChameleonSQL'}`,
     '',
-    `- **Sistema:** ChameleonSQL v1.0.0 (Open Source · Zero-Auth)`,
+    `- **Sistema:** ChameleonSQL (Open Source · Zero-Auth)`,
     `- **Esquema de Datos:** ${presetName}`,
     `- **Paradigma / Lenguaje:** ${langMeta.label} (\`${result.language}\`)`,
     `- **Fecha de Evaluación:** ${dateStr}`,
@@ -200,7 +200,7 @@ export function generateNotebookMkd(
 export function downloadMkdFile(content: string, filename: string): void {
   const cleanName = filename.trim().endsWith('.mkd')
     ? filename.trim()
-    : `${filename.trim() || 'setquery-export'}.mkd`;
+    : `${filename.trim() || 'chameleonsql-export'}.mkd`;
 
   const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);

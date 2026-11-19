@@ -1,15 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
   BookmarkPlus,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
+  Copy,
   Download,
+  Eraser,
+  FileText,
   Home,
+  Key,
   Moon,
   Play,
   RotateCcw,
+  Search,
+  Sparkles,
   Sun,
   Table2,
   Trash2,
@@ -20,7 +31,11 @@ import { ChameleonLogo } from './components/ChameleonLogo.tsx';
 import { LandingPage } from './components/LandingPage.tsx';
 import { DocumentationView } from './components/DocumentationView.tsx';
 import { MkdExportModal } from './components/MkdExportModal.tsx';
-import { downloadMkdFile, generateSingleQueryMkd } from './utils/mkdExporter.ts';
+import {
+  downloadMkdFile,
+  generateNotebookMkd,
+  generateSingleQueryMkd,
+} from './utils/mkdExporter.ts';
 import type {
   QueryEvaluationResult,
   QueryLanguage,
@@ -28,12 +43,12 @@ import type {
   SavedQueryEntry,
 } from './types/database.ts';
 
-const LANGUAGES: Array<{ id: QueryLanguage; label: string; short: string }> = [
-  { id: 'RA', label: 'Álgebra Relacional', short: 'Álgebra Rel.' },
-  { id: 'TRC', label: 'Cálculo de Tuplas', short: 'Cálc. Tuplas' },
-  { id: 'DRC', label: 'Cálculo de Dominios', short: 'Cálc. Dominios' },
-  { id: 'SQL_DML', label: 'SQL DML', short: 'SQL DML' },
-  { id: 'SQL_DDL', label: 'SQL DDL', short: 'SQL DDL' },
+const LANGUAGES: Array<{ id: QueryLanguage; label: string; short: string; badge: string }> = [
+  { id: 'RA', label: 'Álgebra Relacional', short: 'Álgebra Rel.', badge: 'σ · π · ⋈' },
+  { id: 'TRC', label: 'Cálculo de Tuplas', short: 'Cálc. Tuplas', badge: '{ t | P(t) }' },
+  { id: 'DRC', label: 'Cálculo de Dominios', short: 'Cálc. Dominios', badge: '{ ⟨x⟩ | P(x) }' },
+  { id: 'SQL_DML', label: 'SQL DML', short: 'SQL DML', badge: 'SELECT' },
+  { id: 'SQL_DDL', label: 'SQL DDL', short: 'SQL DDL', badge: 'CREATE / ALTER' },
 ];
 
 function clonePresetTables(presetId: string): RelationTable[] {
@@ -48,10 +63,10 @@ function clonePresetTables(presetId: string): RelationTable[] {
   }));
 }
 
-export function App() {
+export default function App() {
   // Theme: Light or Dark (Pure black in dark mode)
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('chameleonsql_theme') || localStorage.getItem('algebradb_theme');
+    const saved = localStorage.getItem('chameleonsql_theme');
     if (saved === 'dark' || saved === 'light') return saved;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
@@ -110,7 +125,7 @@ export function App() {
 
   // Query and Engine State
   const [language, setLanguage] = useState<QueryLanguage>('RA');
-  const [queryInput, setQueryInput] = useState<string>(
+  const [activeQuery, setActiveQuery] = useState<string>(
     "σ(Mes_Ult_Movim = 'AGOSTO')(Articulo)"
   );
   const [result, setResult] = useState<QueryEvaluationResult | null>(null);
@@ -142,6 +157,18 @@ export function App() {
     },
   ]);
 
+  // Sidebar interactive states
+  const [tableSearch, setTableSearch] = useState<string>('');
+  const [expandedTables, setExpandedTables] = useState<Record<string, boolean>>({});
+
+  // Result table interactive states
+  const [resultSearch, setResultSearch] = useState<string>('');
+  const [sortColumn, setSortColumn] = useState<string | null>(null);
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+
+  // Feedback states
+  const [copiedQuery, setCopiedQuery] = useState(false);
+
   // Modals & UI Toggles
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [isDocsOpen, setIsDocsOpen] = useState(false);
@@ -163,7 +190,7 @@ export function App() {
 
   // Evaluate initial query on mount
   useEffect(() => {
-    const initialRes = evaluateChameleonQuery(queryInput, language, tables);
+    const initialRes = evaluateChameleonQuery(activeQuery, language, tables);
     setResult(initialRes);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -190,7 +217,7 @@ export function App() {
     const firstSample = preset.sampleQueries.find((sq) => sq.language === language) ?? preset.sampleQueries[0];
     if (firstSample) {
       setLanguage(firstSample.language);
-      setQueryInput(firstSample.query);
+      setActiveQuery(firstSample.query);
       const res = evaluateChameleonQuery(firstSample.query, firstSample.language, cloned);
       setResult(res);
     }
@@ -210,19 +237,19 @@ export function App() {
     setLanguage(nextLang);
     const sample = currentPreset.sampleQueries.find((s) => s.language === nextLang);
     if (sample) {
-      setQueryInput(sample.query);
+      setActiveQuery(sample.query);
       const res = evaluateChameleonQuery(sample.query, nextLang, tables);
       setResult(res);
       if (res.mutatedDatabase) {
         setTables(res.mutatedDatabase);
       }
     } else {
-      setQueryInput(LANGUAGE_METADATA[nextLang].placeholder);
+      setActiveQuery(LANGUAGE_METADATA[nextLang].placeholder);
     }
   };
 
   const handleEvaluate = (customQuery?: string, customLang?: QueryLanguage) => {
-    const q = customQuery ?? queryInput;
+    const q = customQuery ?? activeQuery;
     const l = customLang ?? language;
     const evalRes = evaluateChameleonQuery(q, l, tables);
     setResult(evalRes);
@@ -247,13 +274,13 @@ export function App() {
   const handleInsertText = (snippet: string) => {
     const el = editorRef.current;
     if (!el) {
-      setQueryInput((prev) => `${prev}${snippet}`);
+      setActiveQuery((prev) => `${prev}${snippet}`);
       return;
     }
-    const start = el.selectionStart ?? queryInput.length;
-    const end = el.selectionEnd ?? queryInput.length;
-    const next = queryInput.slice(0, start) + snippet + queryInput.slice(end);
-    setQueryInput(next);
+    const start = el.selectionStart ?? activeQuery.length;
+    const end = el.selectionEnd ?? activeQuery.length;
+    const next = activeQuery.slice(0, start) + snippet + activeQuery.slice(end);
+    setActiveQuery(next);
     setTimeout(() => {
       el.focus();
       const cursor =
@@ -283,19 +310,19 @@ export function App() {
       generated = `ALTER TABLE ${table.name} ADD COLUMN observacion VARCHAR DEFAULT 'Verificado';`;
     }
 
-    setQueryInput(generated);
+    setActiveQuery(generated);
     handleEvaluate(generated, language);
     setResultTab('table');
   };
 
   const handleSaveToNotebook = () => {
-    if (!queryInput.trim()) return;
-    const currentEval = result ?? evaluateChameleonQuery(queryInput, language, tables);
+    if (!activeQuery.trim()) return;
+    const currentEval = result ?? evaluateChameleonQuery(activeQuery, language, tables);
     const newEntry: SavedQueryEntry = {
       id: `sq-${Date.now()}`,
       title: `${LANGUAGE_METADATA[language].shortLabel} · ${selectedTableName || currentPreset.name}`,
       language,
-      query: queryInput,
+      query: activeQuery,
       notes: `Esquema: ${currentPreset.name}`,
       presetId,
       createdAt: new Date().toISOString(),
@@ -313,8 +340,31 @@ export function App() {
     showToast('Consulta guardada en cuaderno');
   };
 
+  const handleCopyQuery = () => {
+    navigator.clipboard.writeText(activeQuery);
+    setCopiedQuery(true);
+    setTimeout(() => setCopiedQuery(false), 2000);
+    showToast('Consulta copiada al portapapeles');
+  };
+
+  const handleClearQuery = () => {
+    setActiveQuery('');
+    if (editorRef.current) editorRef.current.focus();
+  };
+
+  const handleRestoreSampleCode = () => {
+    const sample = currentPreset.sampleQueries.find((s) => s.language === language);
+    if (sample) {
+      setActiveQuery(sample.query);
+      handleEvaluate(sample.query, language);
+    } else {
+      setActiveQuery(LANGUAGE_METADATA[language].placeholder);
+    }
+    showToast('Ejemplo restaurado');
+  };
+
   const handleQuickDownloadMkd = () => {
-    const activeResult = result ?? evaluateChameleonQuery(queryInput, language, tables);
+    const activeResult = result ?? evaluateChameleonQuery(activeQuery, language, tables);
     const content = generateSingleQueryMkd(
       activeResult,
       currentPreset.name,
@@ -325,9 +375,110 @@ export function App() {
     showToast('Archivo .mkd descargado');
   };
 
+  const handleDownloadNotebookMkd = () => {
+    if (savedQueries.length === 0) {
+      showToast('El cuaderno está vacío');
+      return;
+    }
+    const content = generateNotebookMkd(savedQueries, currentPreset.name, tables);
+    downloadMkdFile(content, `cuaderno-${currentPreset.id}.mkd`);
+    showToast('Cuaderno completo descargado en .mkd');
+  };
+
+  const handleCopyAsCsv = () => {
+    if (!result?.resultRelation || result.resultRelation.rows.length === 0) {
+      showToast('No hay datos para copiar');
+      return;
+    }
+    const { columns, rows } = result.resultRelation;
+    const header = columns.map((c) => `"${c.name}"`).join(',');
+    const body = rows
+      .map((r) => columns.map((c) => `"${String(r[c.name] ?? '')}"`).join(','))
+      .join('\n');
+    navigator.clipboard.writeText(`${header}\n${body}`);
+    showToast('Tabla copiada como CSV al portapapeles');
+  };
+
+  const handleCopyAsMarkdown = () => {
+    if (!result?.resultRelation || result.resultRelation.rows.length === 0) {
+      showToast('No hay datos para copiar');
+      return;
+    }
+    const { columns, rows } = result.resultRelation;
+    const header = `| ${columns.map((c) => c.name).join(' | ')} |`;
+    const separator = `| ${columns.map(() => '---').join(' | ')} |`;
+    const body = rows
+      .map((r) => `| ${columns.map((c) => String(r[c.name] ?? '')).join(' | ')} |`)
+      .join('\n');
+    navigator.clipboard.writeText(`${header}\n${separator}\n${body}`);
+    showToast('Tabla copiada como Markdown al portapapeles');
+  };
+
+  const toggleExpandTable = (name: string) => {
+    setExpandedTables((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
+
   const langMeta = LANGUAGE_METADATA[language];
   const samplesForCurrentLang = currentPreset.sampleQueries.filter((s) => s.language === language);
 
+  // Filtered tables for left sidebar
+  const filteredTables = useMemo(() => {
+    if (!tableSearch.trim()) return tables;
+    const term = tableSearch.toLowerCase().trim();
+    return tables.filter(
+      (t) =>
+        t.name.toLowerCase().includes(term) ||
+        t.columns.some((c) => c.name.toLowerCase().includes(term))
+    );
+  }, [tables, tableSearch]);
+
+  // Total database tuples
+  const totalDbTuples = useMemo(() => {
+    return tables.reduce((acc, t) => acc + t.rows.length, 0);
+  }, [tables]);
+
+  // Filtered and sorted rows for result table
+  const filteredResultRows = useMemo(() => {
+    if (!result?.resultRelation) return [];
+    let rows = [...result.resultRelation.rows];
+
+    if (resultSearch.trim()) {
+      const term = resultSearch.toLowerCase().trim();
+      rows = rows.filter((r) =>
+        result.resultRelation!.columns.some((c) =>
+          String(r[c.name] ?? '').toLowerCase().includes(term)
+        )
+      );
+    }
+
+    if (sortColumn) {
+      rows.sort((a, b) => {
+        const valA = a[sortColumn];
+        const valB = b[sortColumn];
+        if (valA === valB) return 0;
+        if (valA === null || valA === undefined) return 1;
+        if (valB === null || valB === undefined) return -1;
+        if (typeof valA === 'number' && typeof valB === 'number') {
+          return sortDirection === 'asc' ? valA - valB : valB - valA;
+        }
+        const strA = String(valA);
+        const strB = String(valB);
+        return sortDirection === 'asc'
+          ? strA.localeCompare(strB, undefined, { numeric: true })
+          : strB.localeCompare(strA, undefined, { numeric: true });
+      });
+    }
+
+    return rows;
+  }, [result?.resultRelation, resultSearch, sortColumn, sortDirection]);
+
+  // Editor line numbers
+  const editorLines = useMemo(() => {
+    const count = activeQuery.split('\n').length;
+    return Math.max(count, 3);
+  }, [activeQuery]);
+
+  // VIEW ROUTER: LANDING OR STUDIO
   if (view === 'landing') {
     return (
       <LandingPage
@@ -342,34 +493,40 @@ export function App() {
     <div className="min-h-screen bg-neutral-50 dark:bg-black text-neutral-900 dark:text-neutral-100 flex flex-col font-sans transition-colors duration-150">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-xs font-medium shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-150 border border-emerald-500/30">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-black px-4 py-2.5 rounded-xl shadow-2xl border border-neutral-700 dark:border-neutral-300 text-xs font-semibold animate-in fade-in slide-in-from-bottom-3 duration-200">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Minimal Header */}
-      <header className="sticky top-0 z-30 border-b border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-black/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          {/* Logo & Brand: Chameleon perched on SQL database drum */}
-          <button
-            type="button"
-            onClick={navigateToLanding}
-            className="flex items-center gap-2.5 text-left group cursor-pointer"
-            title="Ir a la página principal / Landing"
-          >
-            <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shadow-xs p-1">
-              <ChameleonLogo className="w-full h-full" />
-            </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-bold text-sm tracking-tight text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
-                ChameleonSQL
-              </span>
-            </div>
-          </button>
+      {/* Modern High-End Studio Header */}
+      <header className="sticky top-0 z-30 border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-black/95 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+          {/* Brand & Home */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={navigateToLanding}
+              className="flex items-center gap-2.5 group cursor-pointer"
+              title="Volver a la página principal y apuntes teóricos"
+            >
+              <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center p-1 shadow-xs group-hover:border-emerald-500/50 transition">
+                <ChameleonLogo className="w-full h-full" />
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-sm tracking-tight text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
+                  ChameleonSQL
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>En memoria</span>
+                </span>
+              </div>
+            </button>
+          </div>
 
-          {/* Minimalist Segmented Language Switcher */}
-          <nav className="hidden md:flex items-center p-1 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg text-xs">
+          {/* Segmented Language Switcher (Desktop) */}
+          <nav className="hidden md:flex items-center p-1 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs gap-1">
             {LANGUAGES.map((l) => {
               const isSelected = language === l.id;
               return (
@@ -377,38 +534,27 @@ export function App() {
                   key={l.id}
                   type="button"
                   onClick={() => handleLanguageChange(l.id)}
-                  className={`px-3 py-1 rounded-md transition font-medium ${
+                  className={`px-3 py-1 rounded-lg transition font-medium flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black shadow-xs font-semibold'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
                   }`}
                 >
-                  {l.short}
+                  <span>{l.short}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Controls */}
+          {/* Right Controls & Preset Selector */}
           <div className="flex items-center gap-2">
-            {/* Home / Landing navigation button */}
-            <button
-              type="button"
-              onClick={navigateToLanding}
-              title="Volver a la página principal y apuntes"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 text-xs font-medium transition"
-            >
-              <Home className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
-              <span className="hidden sm:inline">Inicio</span>
-            </button>
-
             {/* Database Selector Dropdown */}
             <div className="relative">
               <select
                 aria-label="Seleccionar base de datos de actividades prácticas"
                 value={presetId}
                 onChange={(e) => handlePresetChange(e.target.value)}
-                className="appearance-none pl-2.5 pr-7 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 focus:outline-none focus:border-emerald-500 cursor-pointer transition"
+                className="appearance-none pl-2.5 pr-7 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 focus:outline-none focus:border-emerald-500 cursor-pointer transition max-w-[150px] sm:max-w-[210px] truncate"
               >
                 {Array.from(new Set(DATABASE_PRESETS.map((p) => p.category ?? 'General'))).map((category) => (
                   <optgroup
@@ -431,11 +577,22 @@ export function App() {
               <ChevronDown className="w-3.5 h-3.5 text-neutral-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
             </div>
 
+            {/* Home / Landing navigation button */}
+            <button
+              type="button"
+              onClick={navigateToLanding}
+              title="Volver a la página principal y apuntes"
+              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 text-xs font-medium transition inline-flex items-center gap-1.5"
+            >
+              <Home className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
+              <span className="hidden sm:inline">Inicio</span>
+            </button>
+
             {/* Documentation Modal Toggle */}
             <button
               type="button"
               onClick={() => setIsDocsOpen(true)}
-              title="Manual de sintaxis y teoría"
+              title="Manual de sintaxis y teoría de operadores"
               className="p-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 transition"
             >
               <BookOpen className="w-4 h-4" />
@@ -449,7 +606,7 @@ export function App() {
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 transition"
             >
               <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>.mkd</span>
+              <span className="hidden sm:inline">.mkd</span>
             </button>
 
             {/* Light / Dark Mode Toggle */}
@@ -487,19 +644,25 @@ export function App() {
       </header>
 
       {/* Main Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT: Clean Tables Sidebar */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* LEFT: Schema & Tables Explorer Sidebar */}
           <aside className="lg:col-span-3 space-y-3">
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-xl p-3.5 shadow-xs">
-              <div className="flex items-center justify-between mb-2.5 px-0.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                  Tablas ({tables.length})
-                </span>
+            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-3.5 shadow-xs">
+              {/* Header with table and tuple counts */}
+              <div className="flex items-center justify-between mb-2 px-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
+                    Tablas ({tables.length})
+                  </span>
+                  <span className="text-[10px] font-mono text-neutral-400 dark:text-neutral-500">
+                    · {totalDbTuples} tuplas
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={handleResetDatabase}
-                  title="Restaurar datos iniciales"
+                  title="Restaurar datos originales de la base de datos"
                   className="inline-flex items-center gap-1 text-[11px] text-neutral-500 hover:text-emerald-600 dark:text-neutral-400 dark:hover:text-emerald-400 transition"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -507,85 +670,147 @@ export function App() {
                 </button>
               </div>
 
-              <div className="space-y-1">
-                {tables.map((t) => {
-                  const isSelected = t.name === selectedTableName;
-                  return (
-                    <div
-                      key={t.name}
-                      className={`group rounded-lg transition border ${
-                        isSelected
-                          ? 'bg-emerald-50/60 dark:bg-neutral-900 border-emerald-500/40 dark:border-emerald-500/50 text-neutral-900 dark:text-neutral-100'
-                          : 'bg-transparent border-transparent hover:bg-neutral-100 dark:hover:bg-neutral-900/60 text-neutral-700 dark:text-neutral-300'
-                      }`}
-                    >
-                      <div className="px-2.5 py-2 flex items-center justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedTableName(t.name);
-                            setResultTab('inspect');
-                          }}
-                          className="flex items-center gap-2 text-left truncate flex-1"
-                        >
-                          <Table2 className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-400'}`} />
-                          <span className="text-xs font-mono font-medium truncate">{t.name}</span>
-                          <span className="text-[11px] text-neutral-400 font-sans">({t.rows.length})</span>
-                        </button>
+              {/* Table Search Filter */}
+              <div className="relative mb-2.5">
+                <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder="Buscar tabla o atributo..."
+                  value={tableSearch}
+                  onChange={(e) => setTableSearch(e.target.value)}
+                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-emerald-500 transition"
+                />
+                {tableSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setTableSearch('')}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 text-xs px-1"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
 
-                        <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100">
+              {/* Table List */}
+              <div className="space-y-1.5 max-h-[calc(100vh-280px)] overflow-y-auto pr-0.5">
+                {filteredTables.length === 0 ? (
+                  <p className="text-center text-neutral-400 text-xs py-4">
+                    No se encontraron tablas que coincidan con "{tableSearch}".
+                  </p>
+                ) : (
+                  filteredTables.map((t) => {
+                    const isSelected = t.name === selectedTableName;
+                    const isExpanded = !!expandedTables[t.name] || isSelected;
+
+                    return (
+                      <div
+                        key={t.name}
+                        className={`rounded-xl transition border ${
+                          isSelected
+                            ? 'bg-emerald-50/50 dark:bg-neutral-900/80 border-emerald-500/40 dark:border-emerald-500/50'
+                            : 'bg-neutral-50/50 dark:bg-neutral-900/30 border-neutral-200/60 dark:border-neutral-800/60 hover:border-neutral-300 dark:hover:border-neutral-700'
+                        }`}
+                      >
+                        <div className="px-2.5 py-2 flex items-center justify-between gap-1.5">
                           <button
                             type="button"
-                            onClick={() => handleInsertText(t.name)}
-                            title={`Insertar '${t.name}'`}
-                            className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 transition"
+                            onClick={() => toggleExpandTable(t.name)}
+                            className="p-0.5 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition"
+                            title={isExpanded ? 'Ocultar columnas' : 'Ver columnas'}
                           >
-                            +
+                            {isExpanded ? (
+                              <ChevronDown className="w-3.5 h-3.5" />
+                            ) : (
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            )}
                           </button>
+
                           <button
                             type="button"
-                            onClick={() => handleQuickExperimentTable(t)}
-                            title={`Experimentar sobre '${t.name}'`}
-                            className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black transition"
+                            onClick={() => {
+                              setSelectedTableName(t.name);
+                              setResultTab('inspect');
+                            }}
+                            className="flex items-center gap-2 text-left truncate flex-1 min-w-0"
+                            title={`Inspeccionar tabla ${t.name}`}
                           >
-                            Probar
+                            <Table2
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                isSelected
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-neutral-400'
+                              }`}
+                            />
+                            <span className="text-xs font-mono font-medium truncate text-neutral-900 dark:text-neutral-100">
+                              {t.name}
+                            </span>
+                            <span className="text-[10px] font-mono text-neutral-400">
+                              ({t.rows.length})
+                            </span>
                           </button>
-                        </div>
-                      </div>
 
-                      {/* Attribute Pills preview if selected */}
-                      {isSelected && (
-                        <div className="px-2.5 pb-2 pt-0.5 flex flex-wrap gap-1 border-t border-emerald-200/50 dark:border-neutral-800 mt-1">
-                          {t.columns.map((c) => (
+                          <div className="flex items-center gap-1 shrink-0">
                             <button
-                              key={c.name}
                               type="button"
-                              onClick={() => handleInsertText(c.name)}
-                              title={`Insertar '${c.name}' (${c.type})`}
-                              className="px-1.5 py-0.5 rounded bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 text-[10px] font-mono text-neutral-600 dark:text-neutral-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500 dark:hover:border-emerald-500 transition"
+                              onClick={() => handleInsertText(t.name)}
+                              title={`Insertar '${t.name}' en editor`}
+                              className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 transition"
                             >
-                              {c.name}
+                              +
                             </button>
-                          ))}
+                            <button
+                              type="button"
+                              onClick={() => handleQuickExperimentTable(t)}
+                              title={`Experimentar sobre '${t.name}' en ${langMeta.shortLabel}`}
+                              className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black transition"
+                            >
+                              Probar
+                            </button>
+                          </div>
                         </div>
-                      )}
-                    </div>
-                  );
-                })}
+
+                        {/* Expandable Columns / Attributes */}
+                        {isExpanded && (
+                          <div className="px-2.5 pb-2.5 pt-1 border-t border-neutral-200/60 dark:border-neutral-800/80 space-y-1">
+                            <div className="flex flex-wrap gap-1">
+                              {t.columns.map((c) => (
+                                <button
+                                  key={c.name}
+                                  type="button"
+                                  onClick={() => handleInsertText(c.name)}
+                                  title={`Insertar columna '${c.name}' (${c.type})`}
+                                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 text-[10px] font-mono text-neutral-700 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/50 transition group"
+                                >
+                                  {c.primaryKey && (
+                                    <Key className="w-2.5 h-2.5 text-amber-500 shrink-0" />
+                                  )}
+                                  <span>{c.name}</span>
+                                  <span className="text-[9px] text-neutral-400 opacity-70">
+                                    {c.type.slice(0, 3)}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           </aside>
 
-          {/* RIGHT: Minimalist Query Editor & Results Area */}
+          {/* RIGHT: Studio Query Editor & Results Area */}
           <section className="lg:col-span-9 space-y-4">
-            {/* Minimalist Editor Card */}
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-xl p-4 shadow-xs space-y-3">
-              {/* Editor Top Bar: Symbols + Examples Dropdown */}
+            {/* Elevated Code Editor Card */}
+            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-4 shadow-xs space-y-3">
+              {/* Editor Top Bar: Symbols, Utilities & Examples */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-150 dark:border-neutral-850 pb-2.5">
                 {/* Horizontal Symbols Chips */}
                 <div className="flex items-center gap-1 overflow-x-auto max-w-full py-0.5">
-                  <span className="text-[10px] font-medium uppercase tracking-wider text-neutral-400 mr-1 shrink-0">
-                    Símbolos:
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mr-1 shrink-0">
+                    Operadores:
                   </span>
                   {langMeta.quickSymbols.map((s, idx) => (
                     <button
@@ -593,78 +818,152 @@ export function App() {
                       type="button"
                       onClick={() => handleInsertText(s.insert)}
                       title={s.title}
-                      className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-emerald-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 border border-transparent font-mono text-xs font-semibold shrink-0 transition"
+                      className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-emerald-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 border border-transparent font-mono text-xs font-semibold shrink-0 transition"
                     >
                       {s.symbol}
                     </button>
                   ))}
                 </div>
 
-                {/* Examples dropdown */}
-                {samplesForCurrentLang.length > 0 && (
-                  <div className="relative" ref={samplesRef}>
-                    <button
-                      type="button"
-                      onClick={() => setIsSamplesOpen((prev) => !prev)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition"
-                    >
-                      <span>Cargar ejemplo</span>
-                      <ChevronDown className="w-3 h-3 text-neutral-400" />
-                    </button>
-
-                    {isSamplesOpen && (
-                      <div className="absolute right-0 top-full mt-1 w-80 bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-xl z-40 p-1.5 space-y-1">
-                        {samplesForCurrentLang.map((sq) => (
-                          <button
-                            key={sq.id}
-                            type="button"
-                            onClick={() => {
-                              setQueryInput(sq.query);
-                              handleEvaluate(sq.query, language);
-                              setIsSamplesOpen(false);
-                            }}
-                            className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-emerald-50/50 dark:hover:bg-neutral-900 text-xs text-neutral-700 dark:text-neutral-300 transition"
-                          >
-                            <p className="font-medium text-neutral-900 dark:text-white">{sq.title}</p>
-                            <p className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 truncate mt-0.5">{sq.query}</p>
-                          </button>
-                        ))}
-                      </div>
+                {/* Right Utilities & Samples Dropdown */}
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {/* Copy Query */}
+                  <button
+                    type="button"
+                    onClick={handleCopyQuery}
+                    title="Copiar consulta al portapapeles"
+                    className="p-1 rounded-md text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition"
+                  >
+                    {copiedQuery ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
                     )}
-                  </div>
-                )}
+                  </button>
+
+                  {/* Clear Query */}
+                  <button
+                    type="button"
+                    onClick={handleClearQuery}
+                    title="Limpiar editor"
+                    className="p-1 rounded-md text-neutral-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition"
+                  >
+                    <Eraser className="w-3.5 h-3.5" />
+                  </button>
+
+                  {/* Reset to Preset Sample */}
+                  <button
+                    type="button"
+                    onClick={handleRestoreSampleCode}
+                    title="Restaurar consulta de ejemplo"
+                    className="p-1 rounded-md text-neutral-500 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+
+                  {/* Examples dropdown */}
+                  {samplesForCurrentLang.length > 0 && (
+                    <div className="relative" ref={samplesRef}>
+                      <button
+                        type="button"
+                        onClick={() => setIsSamplesOpen((prev) => !prev)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition"
+                      >
+                        <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                        <span>Ejemplos</span>
+                        <ChevronDown className="w-3 h-3 text-neutral-400" />
+                      </button>
+
+                      {isSamplesOpen && (
+                        <div className="absolute right-0 top-full mt-1.5 w-80 bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-2xl z-40 p-1.5 space-y-1">
+                          <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 border-b border-neutral-100 dark:border-neutral-850">
+                            Consultas de Ejemplo ({langMeta.shortLabel})
+                          </div>
+                          {samplesForCurrentLang.map((sq) => (
+                            <button
+                              key={sq.id}
+                              type="button"
+                              onClick={() => {
+                                setActiveQuery(sq.query);
+                                handleEvaluate(sq.query, language);
+                                setIsSamplesOpen(false);
+                              }}
+                              className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-emerald-50/60 dark:hover:bg-neutral-900 text-xs text-neutral-700 dark:text-neutral-300 transition"
+                            >
+                              <p className="font-semibold text-neutral-900 dark:text-white">
+                                {sq.title}
+                              </p>
+                              <p className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 truncate mt-0.5">
+                                {sq.query}
+                              </p>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
 
-              {/* Code Textarea */}
-              <div className="relative">
+              {/* Code Textarea with Line Numbers Gutter */}
+              <div className="flex border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-neutral-50 dark:bg-black focus-within:border-emerald-500 dark:focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500/20 transition">
+                {/* Line numbers gutter */}
+                <div
+                  aria-hidden="true"
+                  className="py-3 px-2 bg-neutral-100/70 dark:bg-neutral-900/60 select-none text-right font-mono text-xs text-neutral-400 dark:text-neutral-600 border-r border-neutral-200 dark:border-neutral-800 shrink-0 min-w-[2.25rem] leading-relaxed"
+                >
+                  {Array.from({ length: editorLines }).map((_, i) => (
+                    <div key={i}>{i + 1}</div>
+                  ))}
+                </div>
+
+                {/* Editor Textarea */}
                 <textarea
                   ref={editorRef}
-                  rows={3}
-                  value={queryInput}
-                  onChange={(e) => setQueryInput(e.target.value)}
+                  rows={editorLines}
+                  value={activeQuery}
+                  onChange={(e) => setActiveQuery(e.target.value)}
                   onKeyDown={(e) => {
                     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                       e.preventDefault();
                       handleEvaluate();
+                    } else if (e.key === 'Tab') {
+                      e.preventDefault();
+                      const start = e.currentTarget.selectionStart;
+                      const end = e.currentTarget.selectionEnd;
+                      const val = e.currentTarget.value;
+                      const next = val.substring(0, start) + '  ' + val.substring(end);
+                      setActiveQuery(next);
+                      setTimeout(() => {
+                        if (editorRef.current) {
+                          editorRef.current.selectionStart = editorRef.current.selectionEnd = start + 2;
+                        }
+                      }, 0);
                     }
                   }}
                   placeholder={langMeta.placeholder}
-                  className="w-full rounded-lg bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 focus:border-emerald-500 dark:focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:focus:ring-emerald-500 focus:outline-none p-3.5 font-mono text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-600 leading-relaxed resize-y transition"
+                  className="w-full bg-transparent p-3 font-mono text-xs sm:text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-600 leading-relaxed resize-y focus:outline-none"
                 />
               </div>
 
               {/* Action Bar */}
               <div className="flex items-center justify-between gap-3 pt-0.5">
-                <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
-                  Ctrl + Enter para evaluar
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500">
+                    Ctrl + Enter para evaluar
+                  </span>
+                  <span className="text-neutral-300 dark:text-neutral-700">·</span>
+                  <span className="text-[11px] text-neutral-400 font-mono">
+                    Tab para sangría
+                  </span>
+                </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleSaveToNotebook}
-                    title="Guardar en cuaderno"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-900 text-neutral-700 dark:text-neutral-300 text-xs font-medium transition"
+                    title="Guardar consulta en cuaderno de apuntes"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-900 text-neutral-700 dark:text-neutral-300 text-xs font-medium transition"
                   >
                     <BookmarkPlus className="w-3.5 h-3.5" />
                     <span>Guardar</span>
@@ -673,7 +972,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => handleEvaluate()}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-xs font-semibold shadow-xs transition"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-xs font-bold shadow-md shadow-emerald-500/20 transition transform active:scale-95"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Evaluar</span>
@@ -683,14 +982,14 @@ export function App() {
             </div>
 
             {/* Results & Inspection Section */}
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl overflow-hidden shadow-xs">
               {/* Tab Header */}
               <div className="px-4 py-2 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-black/60 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1 text-xs">
                   <button
                     type="button"
                     onClick={() => setResultTab('table')}
-                    className={`px-3 py-1.5 rounded-md font-medium transition ${
+                    className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'table'
                         ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -702,7 +1001,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setResultTab('steps')}
-                    className={`px-3 py-1.5 rounded-md font-medium transition ${
+                    className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'steps'
                         ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -714,7 +1013,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setResultTab('equivalences')}
-                    className={`px-3 py-1.5 rounded-md font-medium transition ${
+                    className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'equivalences'
                         ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -726,7 +1025,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setResultTab('inspect')}
-                    className={`px-3 py-1.5 rounded-md font-medium transition ${
+                    className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'inspect'
                         ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -738,7 +1037,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setResultTab('notebook')}
-                    className={`px-3 py-1.5 rounded-md font-medium transition ${
+                    className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'notebook'
                         ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -750,7 +1049,13 @@ export function App() {
 
                 {result && (
                   <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
-                    <span className={result.success ? 'text-emerald-600 dark:text-emerald-400 font-sans font-medium' : 'text-rose-600 dark:text-rose-400 font-sans font-medium'}>
+                    <span
+                      className={
+                        result.success
+                          ? 'text-emerald-600 dark:text-emerald-400 font-sans font-semibold'
+                          : 'text-rose-600 dark:text-rose-400 font-sans font-semibold'
+                      }
+                    >
                       {result.success ? '✓ Éxito' : '✗ Error'}
                     </span>
                     <span>·</span>
@@ -773,14 +1078,14 @@ export function App() {
               <div className="p-4 text-xs">
                 {/* 1. Results Table Tab */}
                 {resultTab === 'table' && (
-                  <div>
+                  <div className="space-y-3">
                     {!result ? (
-                      <p className="text-neutral-400 py-6 text-center">
+                      <p className="text-neutral-400 py-8 text-center font-sans">
                         Evalúa una expresión para visualizar la relación resultante.
                       </p>
                     ) : !result.success && result.error ? (
-                      <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 rounded-lg p-3.5 space-y-1.5">
-                        <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-semibold text-xs">
+                      <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 rounded-xl p-4 space-y-2">
+                        <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-xs">
                           <AlertTriangle className="w-4 h-4 shrink-0" />
                           <span>{result.error.title}</span>
                         </div>
@@ -788,46 +1093,136 @@ export function App() {
                           {result.error.detail}
                         </p>
                         {result.error.hint && (
-                          <p className="text-neutral-600 dark:text-neutral-400 text-[11px] pt-1 border-t border-rose-100 dark:border-rose-900/40">
+                          <p className="text-neutral-600 dark:text-neutral-400 text-[11px] pt-1.5 border-t border-rose-100 dark:border-rose-900/40">
                             <strong>Sugerencia:</strong> {result.error.hint}
                           </p>
                         )}
                       </div>
                     ) : (
                       <div className="space-y-3">
+                        {/* Results Toolbar: Filter + Copy CSV / Markdown */}
+                        {result.resultRelation && (
+                          <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                            {/* In-results Search */}
+                            <div className="relative">
+                              <Search className="w-3 h-3 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                              <input
+                                type="text"
+                                placeholder="Filtrar tuplas en resultado..."
+                                value={resultSearch}
+                                onChange={(e) => setResultSearch(e.target.value)}
+                                className="pl-7 pr-6 py-1 text-xs rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-emerald-500 w-48 sm:w-56 transition"
+                              />
+                              {resultSearch && (
+                                <button
+                                  type="button"
+                                  onClick={() => setResultSearch('')}
+                                  className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 text-xs px-0.5"
+                                >
+                                  ×
+                                </button>
+                              )}
+                            </div>
+
+                            {/* Export / Copy Options */}
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={handleCopyAsCsv}
+                                title="Copiar resultados como CSV"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 text-[11px] font-medium transition"
+                              >
+                                <Copy className="w-3 h-3" />
+                                <span>CSV</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleCopyAsMarkdown}
+                                title="Copiar resultados como tabla Markdown"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 text-[11px] font-medium transition"
+                              >
+                                <FileText className="w-3 h-3" />
+                                <span>Markdown</span>
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
                         {result.message && (
                           <p className="text-neutral-600 dark:text-neutral-400 text-[11px]">
                             {result.message}
                           </p>
                         )}
 
+                        {/* Interactive Table with Column Sorting */}
                         {result.resultRelation && (
-                          <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-lg">
+                          <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
                                 <tr className="bg-neutral-50 dark:bg-black border-b border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 font-mono">
-                                  <th className="px-3 py-2 text-neutral-400 dark:text-neutral-600 w-10">#</th>
+                                  <th className="px-3 py-2 text-neutral-400 dark:text-neutral-600 w-10">
+                                    #
+                                  </th>
                                   {result.resultRelation.columns.map((c) => (
-                                    <th key={c.name} className="px-3.5 py-2 font-medium whitespace-nowrap">
-                                      {c.name} <span className="text-[10px] text-neutral-400 font-normal">({c.type})</span>
+                                    <th
+                                      key={c.name}
+                                      onClick={() => {
+                                        if (sortColumn === c.name) {
+                                          if (sortDirection === 'asc') setSortDirection('desc');
+                                          else {
+                                            setSortColumn(null);
+                                            setSortDirection('asc');
+                                          }
+                                        } else {
+                                          setSortColumn(c.name);
+                                          setSortDirection('asc');
+                                        }
+                                      }}
+                                      className="px-3.5 py-2 font-medium whitespace-nowrap cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-900 transition select-none group"
+                                      title={`Ordenar por ${c.name}`}
+                                    >
+                                      <div className="flex items-center gap-1.5">
+                                        <span>{c.name}</span>
+                                        <span className="text-[10px] text-neutral-400 font-normal">
+                                          ({c.type})
+                                        </span>
+                                        <span className="text-neutral-400 group-hover:text-emerald-500 transition">
+                                          {sortColumn === c.name ? (
+                                            sortDirection === 'asc' ? (
+                                              <ArrowUp className="w-3 h-3 text-emerald-500" />
+                                            ) : (
+                                              <ArrowDown className="w-3 h-3 text-emerald-500" />
+                                            )
+                                          ) : (
+                                            <ArrowUpDown className="w-2.5 h-2.5 opacity-40 group-hover:opacity-100" />
+                                          )}
+                                        </span>
+                                      </div>
                                     </th>
                                   ))}
                                 </tr>
                               </thead>
                               <tbody className="divide-y divide-neutral-150 dark:divide-neutral-850 font-mono text-neutral-800 dark:text-neutral-200">
-                                {result.resultRelation.rows.length === 0 ? (
+                                {filteredResultRows.length === 0 ? (
                                   <tr>
                                     <td
                                       colSpan={result.resultRelation.columns.length + 1}
                                       className="px-4 py-8 text-center text-neutral-400 font-sans"
                                     >
-                                      Conjunto vacío (0 tuplas).
+                                      {resultSearch
+                                        ? `No hay tuplas que coincidan con "${resultSearch}".`
+                                        : 'Conjunto vacío (0 tuplas devueltas).'}
                                     </td>
                                   </tr>
                                 ) : (
-                                  result.resultRelation.rows.map((row, rIdx) => (
-                                    <tr key={rIdx} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition">
-                                      <td className="px-3 py-2 text-neutral-400 dark:text-neutral-600">{rIdx + 1}</td>
+                                  filteredResultRows.map((row, rIdx) => (
+                                    <tr
+                                      key={rIdx}
+                                      className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition"
+                                    >
+                                      <td className="px-3 py-2 text-neutral-400 dark:text-neutral-600">
+                                        {rIdx + 1}
+                                      </td>
                                       {result.resultRelation!.columns.map((c) => {
                                         const val = row[c.name];
                                         return (
@@ -864,30 +1259,36 @@ export function App() {
 
                 {/* 2. Execution Steps Tab */}
                 {resultTab === 'steps' && (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {!result || result.steps.length === 0 ? (
-                      <p className="text-neutral-400 text-center py-6">
-                        No hay traza registrada para la consulta actual.
+                      <p className="text-neutral-400 text-center py-8">
+                        No hay pasos de traza registrados para la consulta actual.
                       </p>
                     ) : (
                       result.steps.map((step, idx) => (
                         <div
                           key={step.id}
-                          className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-lg p-3 text-xs space-y-1"
+                          className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 text-xs space-y-1.5 hover:border-emerald-500/30 transition"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                               <span className="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold flex items-center justify-center">
                                 {idx + 1}
                               </span>
-                              <span className="font-semibold text-neutral-900 dark:text-white">{step.operation}</span>
-                              <code className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                              <span className="font-bold text-neutral-900 dark:text-white">
+                                {step.operation}
+                              </span>
+                              <code className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-white dark:bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-200 dark:border-neutral-800">
                                 {step.expression}
                               </code>
                             </div>
-                            <span className="text-[10px] font-mono text-neutral-400">{step.rowCount} tuplas</span>
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-900 text-neutral-500">
+                              {step.rowCount} tuplas
+                            </span>
                           </div>
-                          <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-7">{step.description}</p>
+                          <p className="text-[11px] text-neutral-500 dark:text-neutral-400 pl-7">
+                            {step.description}
+                          </p>
                         </div>
                       ))
                     )}
@@ -896,30 +1297,64 @@ export function App() {
 
                 {/* 3. Equivalences Tab */}
                 {resultTab === 'equivalences' && (
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     {result?.equivalentTranslations ? (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                         {[
-                          { label: 'Álgebra Relacional (RA)', val: result.equivalentTranslations.ra },
-                          { label: 'Cálculo de Tuplas (TRC)', val: result.equivalentTranslations.trc },
-                          { label: 'Cálculo de Dominios (DRC)', val: result.equivalentTranslations.drc },
-                          { label: 'SQL DML Equivalente', val: result.equivalentTranslations.sql },
-                        ].map((item, i) => (
+                          {
+                            key: 'RA' as QueryLanguage,
+                            label: 'Álgebra Relacional (RA)',
+                            val: result.equivalentTranslations.ra,
+                          },
+                          {
+                            key: 'TRC' as QueryLanguage,
+                            label: 'Cálculo de Tuplas (TRC)',
+                            val: result.equivalentTranslations.trc,
+                          },
+                          {
+                            key: 'DRC' as QueryLanguage,
+                            label: 'Cálculo de Dominios (DRC)',
+                            val: result.equivalentTranslations.drc,
+                          },
+                          {
+                            key: 'SQL_DML' as QueryLanguage,
+                            label: 'SQL DML Equivalente',
+                            val: result.equivalentTranslations.sql,
+                          },
+                        ].map((item) => (
                           <div
-                            key={i}
-                            className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-lg p-3 space-y-1.5"
+                            key={item.key}
+                            className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 space-y-2 flex flex-col justify-between"
                           >
-                            <span className="font-semibold text-emerald-600 dark:text-emerald-400 text-xs">
-                              {item.label}
-                            </span>
-                            <pre className="font-mono text-neutral-800 dark:text-neutral-200 bg-white dark:bg-neutral-950 p-2.5 rounded border border-neutral-200 dark:border-neutral-800 overflow-x-auto text-[11px]">
-                              {item.val ?? 'N/A'}
-                            </pre>
+                            <div className="space-y-1.5">
+                              <span className="font-bold text-emerald-600 dark:text-emerald-400 text-xs">
+                                {item.label}
+                              </span>
+                              <pre className="font-mono text-neutral-800 dark:text-neutral-200 bg-white dark:bg-neutral-950 p-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-x-auto text-[11px] leading-relaxed">
+                                {item.val ?? 'N/A'}
+                              </pre>
+                            </div>
+                            {item.val && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setLanguage(item.key);
+                                  setActiveQuery(item.val!);
+                                  handleEvaluate(item.val!, item.key);
+                                  setResultTab('table');
+                                  showToast(`Cargada versión en ${item.label}`);
+                                }}
+                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-[11px] font-semibold transition self-start"
+                              >
+                                <Play className="w-3 h-3 fill-current text-emerald-600 dark:text-emerald-400" />
+                                <span>Cargar en editor y probar</span>
+                              </button>
+                            )}
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-neutral-400 text-center py-6">
+                      <p className="text-neutral-400 text-center py-8">
                         Evalúa una consulta para ver las traducciones formales automáticas de Codd.
                       </p>
                     )}
@@ -928,42 +1363,87 @@ export function App() {
 
                 {/* 4. Table Inspector Tab */}
                 {resultTab === 'inspect' && inspectedTable && (
-                  <div className="space-y-3">
+                  <div className="space-y-3.5">
+                    {/* Table switcher selector pills */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                      {tables.map((tbl) => (
+                        <button
+                          key={tbl.name}
+                          type="button"
+                          onClick={() => setSelectedTableName(tbl.name)}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-mono transition ${
+                            tbl.name === inspectedTable.name
+                              ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black font-semibold'
+                              : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
+                          }`}
+                        >
+                          {tbl.name} ({tbl.rows.length})
+                        </button>
+                      ))}
+                    </div>
+
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="font-bold text-neutral-900 dark:text-white font-mono text-xs">
+                        <span className="font-bold text-neutral-900 dark:text-white font-mono text-sm">
                           {inspectedTable.name}
                         </span>
-                        <span className="text-neutral-400 text-xs ml-2">({inspectedTable.rows.length} tuplas)</span>
-                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">{inspectedTable.description}</p>
+                        <span className="text-neutral-400 text-xs ml-2">
+                          ({inspectedTable.rows.length} tuplas · {inspectedTable.columns.length} columnas)
+                        </span>
+                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
+                          {inspectedTable.description}
+                        </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleQuickExperimentTable(inspectedTable)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black text-xs font-semibold transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black text-xs font-semibold transition"
                       >
-                        <Play className="w-3 h-3" />
+                        <Play className="w-3 h-3 fill-current" />
                         <span>Experimentar</span>
                       </button>
                     </div>
 
-                    <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-lg">
+                    <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
                       <table className="w-full text-left border-collapse font-mono text-xs">
                         <thead>
                           <tr className="bg-neutral-50 dark:bg-black border-b border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
                             {inspectedTable.columns.map((c) => (
-                              <th key={c.name} className="px-3 py-2 font-medium whitespace-nowrap">
-                                {c.name} <span className="text-[10px] text-neutral-400 font-normal">({c.type})</span>
+                              <th key={c.name} className="px-3.5 py-2 font-medium whitespace-nowrap">
+                                <div className="flex items-center gap-1">
+                                  {c.primaryKey && <Key className="w-2.5 h-2.5 text-amber-500" />}
+                                  <span>{c.name}</span>
+                                  <span className="text-[10px] text-neutral-400 font-normal">
+                                    ({c.type})
+                                  </span>
+                                </div>
                               </th>
                             ))}
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-neutral-150 dark:divide-neutral-850 text-neutral-800 dark:text-neutral-200">
                           {inspectedTable.rows.map((row, idx) => (
-                            <tr key={idx} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50">
+                            <tr
+                              key={idx}
+                              className="hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition"
+                            >
                               {inspectedTable.columns.map((c) => (
-                                <td key={c.name} className="px-3 py-1.5 whitespace-nowrap">
-                                  {String(row[c.name] ?? 'NULL')}
+                                <td key={c.name} className="px-3.5 py-2 whitespace-nowrap">
+                                  {row[c.name] === null || row[c.name] === undefined ? (
+                                    <span className="text-neutral-400 italic">NULL</span>
+                                  ) : typeof row[c.name] === 'boolean' ? (
+                                    <span
+                                      className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                                        row[c.name]
+                                          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400'
+                                      }`}
+                                    >
+                                      {String(row[c.name])}
+                                    </span>
+                                  ) : (
+                                    String(row[c.name])
+                                  )}
                                 </td>
                               ))}
                             </tr>
@@ -976,51 +1456,90 @@ export function App() {
 
                 {/* 5. Notebook Tab */}
                 {resultTab === 'notebook' && (
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between pb-1">
-                      <span className="text-neutral-500 text-xs">Consultas guardadas para exportar en .mkd:</span>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3">
+                      <div>
+                        <h4 className="font-bold text-sm text-neutral-900 dark:text-white">
+                          Cuaderno de Consultas Guardadas
+                        </h4>
+                        <p className="text-neutral-500 text-[11px]">
+                          {savedQueries.length} consultas almacenadas en la sesión actual.
+                        </p>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => setIsExportModalOpen(true)}
-                        className="text-emerald-600 dark:text-emerald-400 font-semibold text-xs hover:underline"
+                        onClick={handleDownloadNotebookMkd}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition"
                       >
-                        Descargar cuaderno completo (.mkd)
+                        <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <span>Exportar Cuaderno (.mkd)</span>
                       </button>
                     </div>
-                    {savedQueries.map((item) => (
-                      <div
-                        key={item.id}
-                        className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
-                      >
-                        <div className="overflow-hidden">
-                          <span className="font-semibold text-neutral-800 dark:text-neutral-200 mr-2">{item.title}</span>
-                          <code className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 truncate block mt-0.5">
-                            {item.query}
-                          </code>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setLanguage(item.language);
-                              setQueryInput(item.query);
-                              handleEvaluate(item.query, item.language);
-                              setResultTab('table');
-                            }}
-                            className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black text-[11px] font-semibold transition"
+
+                    {savedQueries.length === 0 ? (
+                      <p className="text-neutral-400 text-center py-8">
+                        No tienes consultas guardadas aún. Utiliza el botón "Guardar" en el editor.
+                      </p>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {savedQueries.map((item) => (
+                          <div
+                            key={item.id}
+                            className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-emerald-500/40 transition"
                           >
-                            Cargar
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setSavedQueries((prev) => prev.filter((q) => q.id !== item.id))}
-                            className="p-1 rounded text-neutral-400 hover:text-rose-500 transition"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
+                            <div className="space-y-1 flex-1 min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                  {item.language}
+                                </span>
+                                <h5 className="font-semibold text-xs text-neutral-900 dark:text-white truncate">
+                                  {item.title}
+                                </h5>
+                                <span className="text-[10px] text-neutral-400 font-mono">
+                                  {new Date(item.createdAt).toLocaleTimeString([], {
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                  })}
+                                </span>
+                              </div>
+                              <p className="font-mono text-emerald-600 dark:text-emerald-400 text-[11px] truncate">
+                                {item.query}
+                              </p>
+                              {item.notes && (
+                                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+                                  {item.notes}
+                                </p>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setLanguage(item.language);
+                                  setActiveQuery(item.query);
+                                  handleEvaluate(item.query, item.language);
+                                  setResultTab('table');
+                                  showToast('Consulta cargada en editor');
+                                }}
+                                className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black text-xs font-semibold transition"
+                              >
+                                Cargar
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setSavedQueries((prev) => prev.filter((q) => q.id !== item.id))
+                                }
+                                title="Eliminar del cuaderno"
+                                className="p-1 rounded-lg text-neutral-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    )}
                   </div>
                 )}
               </div>
@@ -1059,7 +1578,9 @@ export function App() {
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black">
               <div className="flex items-center gap-2">
                 <ChameleonLogo className="w-5 h-5 text-neutral-900 dark:text-white" />
-                <h3 className="font-semibold text-sm text-neutral-900 dark:text-white">Documentación y Sintaxis ChameleonSQL</h3>
+                <h3 className="font-semibold text-sm text-neutral-900 dark:text-white">
+                  Documentación y Sintaxis ChameleonSQL
+                </h3>
               </div>
               <button
                 type="button"
@@ -1077,11 +1598,11 @@ export function App() {
                     setPresetId(targetPreset);
                     setTables(fresh);
                     setLanguage(lang);
-                    setQueryText(q);
-                    setResult(evaluateSetQuery(q, lang, fresh));
+                    setActiveQuery(q);
+                    setResult(evaluateChameleonQuery(q, lang, fresh));
                   } else {
                     setLanguage(lang);
-                    setQueryText(q);
+                    setActiveQuery(q);
                     handleEvaluate(q, lang);
                   }
                   setIsDocsOpen(false);
@@ -1094,5 +1615,3 @@ export function App() {
     </div>
   );
 }
-
-export default App;

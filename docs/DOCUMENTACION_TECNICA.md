@@ -1,8 +1,8 @@
-# Documentación Técnica y Arquitectura de Ingeniería — ChameleonSQL (SetQuery)
+# Documentación Técnica y Arquitectura de Ingeniería — ChameleonSQL
 
 ## 1. Visión General del Sistema
 
-**ChameleonSQL** es un sistema integral de evaluación relacional en memoria (*Client-Side Relational Evaluation Engine*) cuya interfaz de laboratorio interactivo lleva por nombre **SetQuery**. Su propósito es proporcionar un entorno de experimentación libre, transparente y de código abierto (*Open Source*, Licencia MIT), sin autenticación requerida (*Zero-Auth Sandbox*), donde estudiantes, docentes y desarrolladores puedan escribir, ejecutar, comparar y verificar consultas sobre los cinco formalismos cardinales de bases de datos relacionales:
+**ChameleonSQL** es un sistema integral de evaluación relacional en memoria (*Client-Side Relational Evaluation Engine*). Su propósito es proporcionar un entorno de experimentación libre, transparente y de código abierto (*Open Source*, Licencia MIT), sin autenticación requerida (*Zero-Auth Sandbox*), donde estudiantes, docentes y desarrolladores puedan escribir, ejecutar, comparar y verificar consultas sobre los cinco formalismos cardinales de bases de datos relacionales:
 
 1. **Álgebra Relacional (`RA`)**
 2. **Cálculo Relacional de Tuplas (`TRC`)**
@@ -121,9 +121,9 @@ $$\{ \langle x_1, x_2, \dots, x_n \rangle \mid P(x_1, x_2, \dots, x_n) \}$$
 
 ---
 
-## 4. Esquemas Relacionales Oficiales (UNRC Bases de Datos 3384)
+## 4. Esquemas Relacionales de Trabajos Prácticos
 
-El sistema incorpora las 22 bases de datos de las guías prácticas oficiales de la Universidad Nacional de Río Cuarto:
+El sistema incorpora las 22 bases de datos completas de las guías de trabajos prácticos de la materia de Bases de Datos:
 
 ### 4.1 Práctico Nº 2 (7 Presets)
 1. **P2 Ej 1: Control de Stock:** `Articulo` (#art, descripción, precio, cantidad, Stock_Min, Stock_Max, Mes_Ult_Movim, Fecha_Vto).

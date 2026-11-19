@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ChameleonLogo } from './ChameleonLogo.tsx';
+import { ScrollReveal, AnimatedCounter } from './ScrollReveal.tsx';
 
 interface LandingPageProps {
   onOpenStudio: () => void;
@@ -29,14 +30,41 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'ra' | 'trc' | 'drc' | 'dml' | 'ddl'>('ra');
   const [activeTheorySection, setActiveTheorySection] = useState<'ra' | 'crt' | 'crd' | 'dml' | 'ddl'>('ra');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollTop;
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrollPercent = windowHeight > 0 ? (totalScroll / windowHeight) * 100 : 0;
+      setScrollProgress(scrollPercent);
+      setIsScrolled(totalScroll > 20);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-neutral-50 dark:bg-black text-neutral-900 dark:text-neutral-100 flex flex-col font-sans transition-colors duration-150 selection:bg-emerald-500 selection:text-white">
+      {/* Scroll Progress Bar at very top */}
+      <div
+        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-300 z-50 transition-all duration-75"
+        style={{ width: `${scrollProgress}%` }}
+      />
+
       {/* Glow Ambient Top Light Effect (Inspiración en maquetas modernas) */}
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[360px] bg-emerald-500/10 dark:bg-emerald-500/15 blur-[120px] rounded-full pointer-events-none -z-10" />
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[360px] bg-emerald-500/10 dark:bg-emerald-500/15 blur-[120px] rounded-full pointer-events-none -z-10 animate-pulse-glow" />
 
       {/* Modern Sticky Navigation */}
-      <header className="sticky top-0 z-40 border-b border-neutral-200/80 dark:border-neutral-850/80 bg-white/80 dark:bg-black/80 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 transition-all duration-300 ${
+          isScrolled
+            ? 'border-b border-neutral-200/90 dark:border-neutral-850/90 bg-white/90 dark:bg-black/90 shadow-sm backdrop-blur-md py-0'
+            : 'border-b border-transparent bg-transparent py-1'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3">
@@ -102,49 +130,57 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-3xl mx-auto space-y-6">
             {/* Pill Announcement Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold backdrop-blur-sm animate-in fade-in slide-in-from-top-3 duration-500">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Laboratorio Relacional Interactivo de Código Abierto</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            </div>
+            <ScrollReveal direction="down" delayMs={50}>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold backdrop-blur-sm">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Laboratorio Relacional Interactivo de Código Abierto</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              </div>
+            </ScrollReveal>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
-              Domina los fundamentos del <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 dark:from-emerald-400 dark:via-emerald-300 dark:to-teal-200">
-                Modelo Relacional y SQL
-              </span>
-            </h1>
+            <ScrollReveal direction="up" delayMs={100}>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
+                Domina los fundamentos del <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 dark:from-emerald-400 dark:via-emerald-300 dark:to-teal-200">
+                  Modelo Relacional y SQL
+                </span>
+              </h1>
+            </ScrollReveal>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-              Evalúa interactivamente expresiones de <strong>Álgebra Relacional</strong>, <strong>Cálculo de Tuplas</strong>, <strong>Cálculo de Dominios</strong>, <strong>SQL DML</strong> y <strong>SQL DDL</strong> sobre 22 bases de datos de actividades prácticas reales. Sin registro, en tu navegador y con exportación formal en <code>.mkd</code>.
-            </p>
+            <ScrollReveal direction="up" delayMs={180}>
+              <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                Evalúa interactivamente expresiones de <strong>Álgebra Relacional</strong>, <strong>Cálculo de Tuplas</strong>, <strong>Cálculo de Dominios</strong>, <strong>SQL DML</strong> y <strong>SQL DDL</strong> sobre 22 bases de datos de actividades prácticas reales. Sin registro, en tu navegador y con exportación formal en <code>.mkd</code>.
+              </p>
+            </ScrollReveal>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={onOpenStudio}
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform active:scale-95"
-              >
-                <span>Probar Laboratorio Ahora</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            <ScrollReveal direction="up" delayMs={240}>
+              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                <button
+                  type="button"
+                  onClick={onOpenStudio}
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform hover:-translate-y-0.5 active:scale-95"
+                >
+                  <span>Probar Laboratorio Ahora</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-              <a
-                href="#teoria"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 font-semibold text-sm transition"
-              >
-                <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>Explorar Teoría y Apuntes</span>
-              </a>
-            </div>
+                <a
+                  href="#teoria"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 font-semibold text-sm transition hover:-translate-y-0.5"
+                >
+                  <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>Explorar Teoría y Apuntes</span>
+                </a>
+              </div>
+            </ScrollReveal>
           </div>
 
           {/* Interactive Floating Hero Mockup (Inspiración en fotos modernas de producto) */}
-          <div className="mt-14 max-w-5xl mx-auto relative">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-emerald-500/20 blur-xl opacity-75 dark:opacity-60" />
+          <ScrollReveal direction="scale" delayMs={300} className="mt-14 max-w-5xl mx-auto relative">
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-emerald-500/20 blur-xl opacity-75 dark:opacity-60 animate-pulse-glow" />
 
             <div className="relative rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
               {/* Window Header */}
@@ -244,41 +280,47 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* KEY METRICS BAR */}
+      {/* KEY METRICS BAR CON ANIMACIÓN NUMÉRICA */}
       <section className="border-y border-neutral-200 dark:border-neutral-850 bg-white/50 dark:bg-neutral-950/40 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div className="space-y-1">
-              <p className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">5</p>
+            <ScrollReveal delayMs={0} className="space-y-1">
+              <p className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+                <AnimatedCounter target={5} />
+              </p>
               <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Paradigmas Relacionales</p>
               <p className="text-[11px] text-neutral-500">RA, TRC, DRC, SQL DML, DDL</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white font-mono">22</p>
+            </ScrollReveal>
+            <ScrollReveal delayMs={100} className="space-y-1">
+              <p className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white font-mono">
+                <AnimatedCounter target={22} />
+              </p>
               <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Bases de Datos Prácticas</p>
               <p className="text-[11px] text-neutral-500">Ejercicios prácticos reales</p>
-            </div>
-            <div className="space-y-1">
-              <p className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">0</p>
-              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Barreras de Entrada</p>
-              <p className="text-[11px] text-neutral-500">Sin login, 100% en memoria</p>
-            </div>
-            <div className="space-y-1">
+            </ScrollReveal>
+            <ScrollReveal delayMs={200} className="space-y-1">
+              <p className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+                &lt; 1 ms
+              </p>
+              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Latencia de Evaluación</p>
+              <p className="text-[11px] text-neutral-500">100% en memoria del navegador</p>
+            </ScrollReveal>
+            <ScrollReveal delayMs={300} className="space-y-1">
               <p className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white font-mono">.mkd</p>
               <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Exportación Markdown</p>
               <p className="text-[11px] text-neutral-500">Descarga de informes y trazas</p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* SECCIÓN 1: EL SISTEMA CHAMELEONSQL */}
       <section id="sistema" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             Arquitectura de Software
           </span>
@@ -288,45 +330,51 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
             ChameleonSQL es un motor relacional en memoria construido con TypeScript y React 19. Como un camaleón que se adapta a su entorno, el sistema muta entre 5 paradigmas de consulta diferentes mientras preserva rigurosamente las propiedades matemáticas del álgebra de Codd.
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <Cpu className="w-5 h-5" />
+          <ScrollReveal delayMs={100}>
+            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition duration-300">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <Cpu className="w-5 h-5" />
+              </div>
+              <h3 className="font-bold text-base text-neutral-900 dark:text-white">Evaluación Directa en Cliente</h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No requiere servidores lentos ni conexiones a bases de datos remotas. Todo el parseo sintáctico, la unificación posicional de dominios y la evaluación de cuantificadores corre en el navegador en menos de 1 milisegundo.
+              </p>
             </div>
-            <h3 className="font-bold text-base text-neutral-900 dark:text-white">Evaluación Directa en Cliente</h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              No requiere servidores lentos ni conexiones a bases de datos remotas. Todo el parseo sintáctico, la unificación posicional de dominios y la evaluación de cuantificadores corre en el navegador en menos de 1 milisegundo.
-            </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <Layers className="w-5 h-5" />
+          <ScrollReveal delayMs={200}>
+            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition duration-300">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <Layers className="w-5 h-5" />
+              </div>
+              <h3 className="font-bold text-base text-neutral-900 dark:text-white">Teorema de Equivalencia de Codd</h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Dada una consulta en Álgebra Relacional, el sistema traduce automáticamente la expresión a sus formas equivalentes en Cálculo de Tuplas, Cálculo de Dominios y SQL estándar.
+              </p>
             </div>
-            <h3 className="font-bold text-base text-neutral-900 dark:text-white">Teorema de Equivalencia de Codd</h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Dada una consulta en Álgebra Relacional, el sistema traduce automáticamente la expresión a sus formas equivalentes en Cálculo de Tuplas, Cálculo de Dominios y SQL estándar.
-            </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-              <Terminal className="w-5 h-5" />
+          <ScrollReveal delayMs={300}>
+            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition duration-300">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <Terminal className="w-5 h-5" />
+              </div>
+              <h3 className="font-bold text-base text-neutral-900 dark:text-white">Traza Paso a Paso</h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Visualiza cada operación atómica: selección de tuplas, proyecciones intermedias, productos cartesianos y joins con sus correspondientes cardinalidades y esquemas de salida.
+              </p>
             </div>
-            <h3 className="font-bold text-base text-neutral-900 dark:text-white">Traza Paso a Paso</h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Visualiza cada operación atómica: selección de tuplas, proyecciones intermedias, productos cartesianos y joins con sus correspondientes cardinalidades y esquemas de salida.
-            </p>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* SECCIÓN 2: LOS 5 LENGUAJES RELACIONALES (INTERACTIVO) */}
       <section id="lenguajes" className="py-20 border-t border-neutral-200 dark:border-neutral-850 bg-neutral-100/50 dark:bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
+          <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
               5 Paradigmas en un solo lugar
             </span>
@@ -336,10 +384,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
               Selecciona una pestaña para ver la sintaxis limpia, su propósito y un ejemplo real funcional.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Language Selector Tabs */}
-          <div className="flex items-center justify-center gap-1.5 flex-wrap">
+          <ScrollReveal direction="up" delayMs={100} className="flex items-center justify-center gap-1.5 flex-wrap">
             {[
               { id: 'ra', label: '1. Álgebra Relacional (RA)' },
               { id: 'trc', label: '2. Cálculo de Tuplas (TRC)' },
@@ -359,10 +407,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 {tab.label}
               </button>
             ))}
-          </div>
+          </ScrollReveal>
 
           {/* Active Tab Panel */}
-          <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <ScrollReveal direction="scale" delayMs={180}>
+            <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-sm">
             {activeTab === 'ra' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -524,13 +573,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </button>
               </div>
             )}
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* SECCIÓN 3: APUNTES TEÓRICOS DE LA MATERIA (TEÓRICOS 3, 4 y 5) */}
       <section id="teoria" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             Contenido Académico Oficial
           </span>
@@ -540,10 +590,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
             Resumen riguroso extraído directamente de los apuntes teóricos oficiales de la asignatura Bases de Datos.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Section Navigation Pills */}
-        <div className="flex items-center justify-center gap-2 flex-wrap">
+        <ScrollReveal direction="up" delayMs={100} className="flex items-center justify-center gap-2 flex-wrap">
           {[
             { id: 'ra', label: 'Teórico 3: Álgebra Relacional' },
             { id: 'crt', label: 'Teórico 3: Cálculo Tuplas (CRT)' },
@@ -563,10 +613,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {sec.label}
             </button>
           ))}
-        </div>
+        </ScrollReveal>
 
         {/* Deep Theory Content Panels */}
-        <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 sm:p-10 shadow-xs space-y-8">
+        <ScrollReveal direction="scale" delayMs={150}>
+          <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 sm:p-10 shadow-xs space-y-8">
           {activeTheorySection === 'ra' && (
             <div className="space-y-6">
               <div className="border-b border-neutral-200 dark:border-neutral-800 pb-4">
@@ -803,13 +854,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             </div>
           )}
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* SECCIÓN 4: BIBLIOGRAFÍA OFICIAL (CON LA IMAGEN DE SILBERSCHATZ) */}
       <section id="bibliografia" className="py-20 border-t border-neutral-200 dark:border-neutral-850 bg-neutral-100/40 dark:bg-black">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
+          <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
               Soporte Bibliográfico
             </span>
@@ -819,60 +871,62 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
               La teoría, semántica formal y diseño de los operadores de ChameleonSQL siguen los estándares del texto canónico de la materia.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
-            {/* Book Cover Image */}
-            <div className="w-48 sm:w-56 shrink-0 relative group">
-              <div className="absolute -inset-1 rounded-xl bg-emerald-500/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-300" />
-              <img
-                src="/silberschatz_book.jpg"
-                alt="Fundamentos de Bases de Datos - Silberschatz, Korth, Sudarshan"
-                className="relative rounded-lg shadow-xl border border-neutral-200 dark:border-neutral-800 w-full object-cover"
-              />
-            </div>
+          <ScrollReveal direction="scale" delayMs={150}>
+            <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
+              {/* Book Cover Image */}
+              <div className="w-48 sm:w-56 shrink-0 relative group">
+                <div className="absolute -inset-1 rounded-xl bg-emerald-500/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-300" />
+                <img
+                  src="/silberschatz_book.jpg"
+                  alt="Fundamentos de Bases de Datos - Silberschatz, Korth, Sudarshan"
+                  className="relative rounded-lg shadow-xl border border-neutral-200 dark:border-neutral-800 w-full object-cover transition transform duration-300 group-hover:scale-105"
+                />
+              </div>
 
-            {/* Book Details */}
-            <div className="space-y-4 flex-1 text-xs sm:text-sm">
-              <div className="space-y-1">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                  Bibliografía Principal de Cátedra
-                </span>
-                <h3 className="text-xl font-extrabold text-neutral-900 dark:text-white">
-                  Fundamentos de Bases de Datos (6.ª Edición)
-                </h3>
-                <p className="text-neutral-600 dark:text-neutral-400 font-medium">
-                  Abraham Silberschatz (Yale) · Henry F. Korth (Lehigh) · S. Sudarshan (IIT Bombay)
+              {/* Book Details */}
+              <div className="space-y-4 flex-1 text-xs sm:text-sm">
+                <div className="space-y-1">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                    Bibliografía Principal de Cátedra
+                  </span>
+                  <h3 className="text-xl font-extrabold text-neutral-900 dark:text-white">
+                    Fundamentos de Bases de Datos (6.ª Edición)
+                  </h3>
+                  <p className="text-neutral-600 dark:text-neutral-400 font-medium">
+                    Abraham Silberschatz (Yale) · Henry F. Korth (Lehigh) · S. Sudarshan (IIT Bombay)
+                  </p>
+                  <p className="text-neutral-400 text-xs">Editorial McGraw-Hill Education</p>
+                </div>
+
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed text-xs">
+                  Este texto clásico establece los fundamentos teóricos y las demostraciones formales de completitud relacional implementadas en el motor de ChameleonSQL:
                 </p>
-                <p className="text-neutral-400 text-xs">Editorial McGraw-Hill Education</p>
-              </div>
 
-              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed text-xs">
-                Este texto clásico establece los fundamentos teóricos y las demostraciones formales de completitud relacional implementadas en el motor de ChameleonSQL:
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-                <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 2:</span> El Modelo Relacional
-                </div>
-                <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 3:</span> Introducción a SQL
-                </div>
-                <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 4:</span> SQL Intermedio y Avanzado
-                </div>
-                <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 6:</span> Álgebra y Cálculos Relacionales
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 2:</span> El Modelo Relacional
+                  </div>
+                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 3:</span> Introducción a SQL
+                  </div>
+                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 4:</span> SQL Intermedio y Avanzado
+                  </div>
+                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 6:</span> Álgebra y Cálculos Relacionales
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* SECCIÓN 5: SOBRE EL AUTOR / CREADOR ("SOBRE MÍ") */}
       <section id="sobre-mi" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
+        <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             Perfil del Proyecto
           </span>
@@ -882,53 +936,55 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
             Desarrollado con dedicación para la comunidad académica de Ciencias de la Computación.
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="max-w-3xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-              <User className="w-7 h-7" />
+        <ScrollReveal direction="scale" delayMs={150}>
+          <div className="max-w-3xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                <User className="w-7 h-7" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Román Maldonado</h3>
+                <p className="text-xs text-neutral-500 font-medium">
+                  Desarrollador de Software · Estudiante de la Licenciatura en Ciencias de la Computación
+                </p>
+                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                  Ciencias de la Computación / Sistemas
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Román Maldonado</h3>
-              <p className="text-xs text-neutral-500 font-medium">
-                Desarrollador de Software · Estudiante de la Licenciatura en Ciencias de la Computación
+
+            <div className="space-y-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              <p>
+                Hola, soy <strong>Román</strong>. Creé <strong>ChameleonSQL</strong> motivado por una necesidad concreta que enfrentamos los estudiantes al cursar Bases de Datos: la dificultad de experimentar y verificar consultas formales de <em>Álgebra Relacional</em>, <em>Cálculo Relacional de Tuplas</em> y <em>Cálculo de Dominios</em> de manera inmediata, visual e interactiva, comparándolas en tiempo real con sus equivalentes en <em>SQL</em>.
               </p>
-              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
-                Ciencias de la Computación / Sistemas
+              <p>
+                En lugar de depender de herramientas desactualizadas o complejas configuraciones de servidores, diseñé este sistema como una aplicación web de código abierto, moderna, ultra-minimalista y sin fricción de inicio de sesión (*Zero-Auth*), integrando <strong>todas las tablas y datos de las actividades prácticas de la materia</strong>.
               </p>
             </div>
-          </div>
 
-          <div className="space-y-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            <p>
-              Hola, soy <strong>Román</strong>. Creé <strong>ChameleonSQL</strong> motivado por una necesidad concreta que enfrentamos los estudiantes al cursar Bases de Datos: la dificultad de experimentar y verificar consultas formales de <em>Álgebra Relacional</em>, <em>Cálculo Relacional de Tuplas</em> y <em>Cálculo de Dominios</em> de manera inmediata, visual e interactiva, comparándolas en tiempo real con sus equivalentes en <em>SQL</em>.
-            </p>
-            <p>
-              En lugar de depender de herramientas desactualizadas o complejas configuraciones de servidores, diseñé este sistema como una aplicación web de código abierto, moderna, ultra-minimalista y sin fricción de inicio de sesión (*Zero-Auth*), integrando <strong>todas las tablas y datos de las actividades prácticas de la materia</strong>.
-            </p>
-          </div>
-
-          <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="font-mono text-neutral-500">Licencia MIT · 100% Código Abierto</span>
+            <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="font-mono text-neutral-500">Licencia MIT · 100% Código Abierto</span>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenStudio}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-semibold transition"
+              >
+                <span>Ir al Laboratorio de Prácticas</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onOpenStudio}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-semibold transition"
-            >
-              <span>Ir al Laboratorio de Prácticas</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* CALL TO ACTION FINAL */}
       <section className="py-16 border-t border-neutral-200 dark:border-neutral-850 bg-gradient-to-b from-transparent to-emerald-500/5">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+        <ScrollReveal direction="scale" delayMs={100} className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
           <div className="w-16 h-16 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-2 mx-auto shadow-md">
             <ChameleonLogo className="w-full h-full" />
           </div>
@@ -941,12 +997,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <button
             type="button"
             onClick={onOpenStudio}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform active:scale-95"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform active:scale-95 hover:scale-105"
           >
             <Play className="w-4 h-4 fill-current" />
             <span>Abrir ChameleonSQL Studio</span>
           </button>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* FOOTER */}

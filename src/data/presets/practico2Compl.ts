@@ -8,7 +8,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 1 · 4 Tablas',
     description:
-      'Competencias deportivas internacionales, atletas de delegaciones, puestos obtenidos y medallero histórico (UNRC Bases de Datos 3384).',
+      'Competencias deportivas internacionales, atletas de delegaciones, puestos obtenidos y medallero histórico.',
     tables: [
       {
         name: 'deporte',
@@ -117,7 +117,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 2 · 3 Tablas',
     description:
-      'Clubes deportivos, categorías de torneos, presupuestos institucionales y posiciones logradas (UNRC Bases de Datos 3384).',
+      'Clubes deportivos, categorías de torneos, presupuestos institucionales y posiciones logradas.',
     tables: [
       {
         name: 'Competencia_Club',
@@ -218,7 +218,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 3 · 4 Tablas',
     description:
-      'Industria vitivinícola: variedades de uva (Malbec, Cabernet, Bonarda), bodegas, etiquetas y cosechas por año (UNRC Bases de Datos 3384).',
+      'Industria vitivinícola: variedades de uva (Malbec, Cabernet, Bonarda), bodegas, etiquetas y cosechas por año.',
     tables: [
       {
         name: 'tipo_uva',
@@ -319,7 +319,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 4 · 5 Tablas',
     description:
-      'Atención médica de animales domésticos, veterinarios matriculados, consultas clínicas, diagnósticos y prescripciones (UNRC Bases de Datos 3384).',
+      'Atención médica de animales domésticos, veterinarios matriculados, consultas clínicas, diagnósticos y prescripciones.',
     tables: [
       {
         name: 'Mascota',
@@ -442,7 +442,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 5 · 4 Tablas',
     description:
-      'Facturación de servicios públicos y telecomunicaciones (Nextel, Ecogas, Epec), boletas con dos vencimientos y comprobantes de pago (UNRC Bases de Datos 3384).',
+      'Facturación de servicios públicos y telecomunicaciones (Nextel, Ecogas, Epec), boletas con dos vencimientos y comprobantes de pago.',
     tables: [
       {
         name: 'proveedor',
@@ -549,7 +549,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 6 · 3 Tablas',
     description:
-      'Comercio exterior: maquinaria industrial importada, países de procedencia, pertenencia al Mercosur y lotes ingresados (UNRC Bases de Datos 3384).',
+      'Comercio exterior: maquinaria industrial importada, países de procedencia, pertenencia al Mercosur y lotes ingresados.',
     tables: [
       {
         name: 'paises',
@@ -637,7 +637,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 7 · 3 Tablas',
     description:
-      'Industria relojera: marcas prestigiosas, modelos, tipos de batería y origen de fabricación nacional (hecho_en_argentina="S") (UNRC Bases de Datos 3384).',
+      'Industria relojera: marcas prestigiosas, modelos, tipos de batería y origen de fabricación nacional (hecho_en_argentina="S").',
     tables: [
       {
         name: 'pilas',
@@ -725,7 +725,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 8 · 3 Tablas',
     description:
-      'Servicio técnico informático: computadoras bajo mantenimiento, tipos de fallas y arreglos, costos y fechas de servicio (UNRC Bases de Datos 3384).',
+      'Servicio técnico informático: computadoras bajo mantenimiento, tipos de fallas y arreglos, costos y fechas de servicio.',
     tables: [
       {
         name: 'pcs',
@@ -811,7 +811,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 9 · 5 Tablas',
     description:
-      'Repuestos de automoción: lámparas de óptica delantera y faros traseros, comercios minoristas, fabricantes (Osram, Philips), stock y precios (UNRC Bases de Datos 3384).',
+      'Repuestos de automoción: lámparas de óptica delantera y faros traseros, comercios minoristas, fabricantes (Osram, Philips), stock y precios.',
     tables: [
       {
         name: 'Lampara',
@@ -928,7 +928,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 10 · 6 Tablas',
     description:
-      'Sistema de emergencias prehospitalarias: afiliados, ambulancias, médicos, paramédicos, turnos (mañana, tarde, noche) y prestaciones (UNRC Bases de Datos 3384).',
+      'Sistema de emergencias prehospitalarias: afiliados, ambulancias, médicos, paramédicos, turnos (mañana, tarde, noche) y prestaciones.',
     tables: [
       {
         name: 'Afiliado',
@@ -1062,7 +1062,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 11 · 5 Tablas',
     description:
-      'Policía Caminera y control de tránsito: propietarios, actas de multas, código de infracciones, carnet por puntos y vehículos (UNRC Bases de Datos 3384).',
+      'Policía Caminera y control de tránsito: propietarios, actas de multas, código de infracciones, carnet por puntos y vehículos.',
     tables: [
       {
         name: 'Vehiculo',
@@ -1177,7 +1177,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 12 · 5 Tablas',
     description:
-      'Vigilancia epidemiológica: municipios, provincias, esquema de vacunación, ciudadanos contagiados y cepas virales (UNRC Bases de Datos 3384).',
+      'Vigilancia epidemiológica: municipios, provincias, esquema de vacunación, ciudadanos contagiados y cepas virales.',
     tables: [
       {
         name: 'municipios',
@@ -1292,7 +1292,7 @@ export const PRACTICO2_COMPL_PRESETS: DatabasePreset[] = [
     category: 'Práctico 2 Compl.',
     badge: 'P2C Ej 13 · 3 Tablas',
     description:
-      'Sumarios judiciales y comisarías: tipificación penal de delitos, denunciantes, damnificados y actas radicadas (UNRC Bases de Datos 3384).',
+      'Sumarios judiciales y comisarías: tipificación penal de delitos, denunciantes, damnificados y actas radicadas.',
     tables: [
       {
         name: 'delitos',

@@ -8,7 +8,7 @@ export const PRACTICO2_PRESETS: DatabasePreset[] = [
     category: 'Práctico Nº 2',
     badge: 'P2 Ej 1 · 1 Tabla',
     description:
-      'Control de stock de un almacén comercial con artículos, cantidades, umbrales de reposición, fecha de vencimiento y último mes de movimiento (UNRC Bases de Datos 3384).',
+      'Control de stock de un almacén comercial con artículos, cantidades, umbrales de reposición, fecha de vencimiento y último mes de movimiento.',
     tables: [
       {
         name: 'Articulo',
@@ -94,7 +94,7 @@ export const PRACTICO2_PRESETS: DatabasePreset[] = [
     category: 'Práctico Nº 2',
     badge: 'P2 Ej 2 · 3 Tablas',
     description:
-      'Gestión académica con cursos, cupos máximos, alumnos y actas de calificaciones de materias realizadas (UNRC Bases de Datos 3384).',
+      'Gestión académica con cursos, cupos máximos, alumnos y actas de calificaciones de materias realizadas.',
     tables: [
       {
         name: 'Curso',
@@ -197,7 +197,7 @@ export const PRACTICO2_PRESETS: DatabasePreset[] = [
     category: 'Práctico Nº 2',
     badge: 'P2 Ej 4 · 3 Tablas',
     description:
-      'Control industrial de modelos de automóviles, cartas de colores y registros mensuales de fabricación por año (UNRC Bases de Datos 3384).',
+      'Control industrial de modelos de automóviles, cartas de colores y registros mensuales de fabricación por año.',
     tables: [
       {
         name: 'auto',
@@ -296,7 +296,7 @@ export const PRACTICO2_PRESETS: DatabasePreset[] = [
     category: 'Práctico Nº 2',
     badge: 'P2 Ej 5 · 3 Tablas',
     description:
-      'Sistema de reservas turísticas en complejos vacacionales de las sierras con turistas, alojamientos y fechas (UNRC Bases de Datos 3384).',
+      'Sistema de reservas turísticas en complejos vacacionales de las sierras con turistas, alojamientos y fechas.',
     tables: [
       {
         name: 'complejos',
@@ -386,7 +386,7 @@ export const PRACTICO2_PRESETS: DatabasePreset[] = [
     category: 'Práctico Nº 2',
     badge: 'P2 Ej 6 · 3 Tablas',
     description:
-      'Habilidades de desarrollo de software: programadores, lenguajes de programación conocidos y fechas de aprendizaje (UNRC Bases de Datos 3384).',
+      'Habilidades de desarrollo de software: programadores, lenguajes de programación conocidos y fechas de aprendizaje.',
     tables: [
       {
         name: 'Programador',
@@ -486,7 +486,7 @@ export const PRACTICO2_PRESETS: DatabasePreset[] = [
     category: 'Práctico Nº 2',
     badge: 'P2 Ej 7 · 1 Tabla',
     description:
-      'Red de vuelos aerocomerciales, itinerarios directos, conexiones y horarios de salida y llegada (UNRC Bases de Datos 3384).',
+      'Red de vuelos aerocomerciales, itinerarios directos, conexiones y horarios de salida y llegada.',
     tables: [
       {
         name: 'Vuelo',
@@ -551,7 +551,7 @@ export const PRACTICO2_PRESETS: DatabasePreset[] = [
     category: 'Práctico Nº 2',
     badge: 'P2 Ej 8 · 4 Tablas',
     description:
-      'Administración hotelera con categorías de habitaciones (Single, Doble Deluxe, Suite), huéspedes y reservas temporales (UNRC Bases de Datos 3384).',
+      'Administración hotelera con categorías de habitaciones (Single, Doble Deluxe, Suite), huéspedes y reservas temporales.',
     tables: [
       {
         name: 'tipo',

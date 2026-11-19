@@ -1,12 +1,12 @@
-# ChameleonSQL 
-### *SetQuery — Laboratorio Web de Consultas y Modelos Relacionales*
+# ChameleonSQL
+### *Laboratorio Web de Consultas y Modelos Relacionales*
 
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-10b981.svg)](LICENSE)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black.svg?logo=vercel)](https://vercel.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-10b981.svg?logo=typescript)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19.3-10b981.svg?logo=react)](https://react.dev/)
 
-**ChameleonSQL** (a través de su entorno de trabajo **SetQuery**) es una plataforma web interactiva de código abierto (*Open Source*, Licencia MIT) diseñada para evaluar, experimentar y aprender los fundamentos del modelo relacional. Permite ejecutar de forma unificada expresiones formales en **5 lenguajes relacionales** sobre bases de datos con datos ficticios reales:
+**ChameleonSQL** es una plataforma web interactiva de código abierto (*Open Source*, Licencia MIT) diseñada para evaluar, experimentar y aprender los fundamentos del modelo relacional. Permite ejecutar de forma unificada expresiones formales en **5 lenguajes relacionales** sobre bases de datos con datos ficticios reales:
 
 1. **Álgebra Relacional (`RA`)** — $\sigma, \pi, \rho, \bowtie, \bowtie(\theta), \cup, \cap, -, \times, \div, ⟕, ⟖, ⟗$ (con sintaxis limpia sin guiones bajos: `σ(...)`, `π(...)`, `ρ(...)`).
 2. **Cálculo Relacional de Tuplas (`TRC`)** — $\{ t \mid P(t) \}$ con cuantificadores existenciales y universales ($\exists, \forall$).
@@ -22,20 +22,20 @@
 - **Landing Page Moderna:** Página de bienvenida interactiva de última generación con estética *glow* minimalista, inspirada en plataformas modernas de producto:
   - Hero interactivo con previsualización en vivo de consultas relacionales.
   - Pestañas interactivas para explorar los 5 paradigmas (RA, TRC, DRC, SQL DML, SQL DDL).
-  - Resumen exhaustivo de los apuntes teóricos de cátedra (Teóricos 3, 4 y 5 de la UNRC).
+  - Resumen exhaustivo de los apuntes teóricos de cátedra (Teóricos 3, 4 y 5: Álgebra Relacional, SQL DML y SQL DDL).
   - Sección bibliográfica destacada con el libro oficial *Fundamentos de Bases de Datos* (6.ª Edición) de Silberschatz, Korth y Sudarshan.
-  - Perfil del autor: Roman M. D. O. (desarrollador y estudiante de Computación en la UNRC).
+  - Perfil del autor: Román Maldonado (desarrollador de software y estudiante de Ciencias de la Computación).
 - **Paleta de Colores de Alto Rendimiento:**
   - **Modo Oscuro (*Pure Black*):** Fondo negro absoluto (`#000000`) sin tintes azulados ni violetas, garantizando el máximo contraste, elegancia y ahorro energético en pantallas OLED.
   - **Modo Claro:** Fondo blanco neutro pulcro con botones, acentos y detalles interactivos en verde camaleón (`#10b981` / `emerald-600`).
-- **Simplicidad de Uso:** Transición fluida entre la Landing Page y el Laboratorio Interactivo SetQuery con un solo clic.
+- **Simplicidad de Uso:** Transición fluida entre la Landing Page y el Laboratorio Interactivo con un solo clic.
 
 ---
 
 ## ✨ Características Principales
 
 - **Acceso Inmediato Sin Registro (*Zero-Auth Sandbox*):** Utilización directa en el navegador sin login ni bases de datos remotas.
-- **22 Bases de Datos Oficiales de Trabajos Prácticos (UNRC 3384):**
+- **22 Bases de Datos de Trabajos Prácticos:**
   - **Práctico Nº 2 (7 Presets):** Stock de Almacén (`Articulo`), Cursos y Alumnos (`Curso`, `Alumno`, `Realiza`), Producción Automotriz (`auto`, `color`, `produccion`), Turismo y Complejos (`complejos`, `turistas`, `reservas`), Programadores y Lenguajes (`Programador`, `Lenguaje`, `Programa`), Vuelos y Conexiones (`Vuelo`), Hotel y Habitaciones (`tipo`, `cliente`, `habitaciones`, `reserva`).
   - **Práctico Nº 2 Complementario (13 Presets):** Deportes Olímpicos, Clubes y Competencias, Bodegas y Vinos, Clínica Veterinaria, Boletas de Servicios, Máquinas e Importaciones, Relojes y Pilas, Reparación de PCs, Lámparas y Autos, Emergencias Médicas, Tránsito e Infracciones, Salud y Vacunación, Seguridad y Delitos.
   - **Práctico Nº 3 – SQL Primera Parte (2 Presets):** Facturación y Ventas (`Cliente_Facturacion`, `Producto_Facturacion`, `Factura`, `ItemFactura`), Alumnos y Talleres (`Alumno_Taller`, `Taller`, `Realiza_Taller`).

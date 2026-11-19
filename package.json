@@ -2,7 +2,7 @@
   "name": "algebradb",
   "private": false,
   "version": "1.0.0",
-  "description": "AlgebraDB (SetQuery) - Open-Source Interactive Relational Algebra, Tuple & Domain Relational Calculus, SQL DML & DDL Evaluation Engine",
+  "description": "ChameleonSQL - Open-Source Interactive Relational Algebra, Tuple & Domain Relational Calculus, SQL DML & DDL Evaluation Engine",
   "license": "MIT",
   "type": "module",
   "scripts": {
