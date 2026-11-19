@@ -1,4 +1,4 @@
-# ChameleonSQL (`v1.0.0`)
+# ChameleonSQL 
 ### *SetQuery — Laboratorio Web de Consultas y Modelos Relacionales*
 
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-10b981.svg)](LICENSE)
