@@ -36,7 +36,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Sidebar Nav */}
       <aside className="lg:col-span-3 space-y-3">
-        <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
+        <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
           <div className="flex items-center gap-2 text-neutral-900 dark:text-white font-semibold text-xs mb-2.5 px-1">
             <BookOpen className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" />
             <span>Guía SandboxSQL</span>
@@ -63,7 +63,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
           </nav>
         </div>
 
-        <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 text-xs text-neutral-600 dark:text-neutral-400 space-y-1.5 shadow-sm">
+        <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 text-xs text-neutral-600 dark:text-neutral-400 space-y-1.5 shadow-sm">
           <p className="font-semibold text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-sky-500 inline-block" />
             Sin registro ni servidor
@@ -75,7 +75,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
       </aside>
 
       {/* Main Content */}
-      <div className="lg:col-span-9 bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-5">
+      <div className="lg:col-span-9 bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-5">
         {activeSection === 'overview' && (
           <div className="space-y-5">
             <div>
@@ -92,7 +92,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-3.5">
+              <div className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-3.5">
                 <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   Álgebra Relacional
                 </h3>
@@ -101,7 +101,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   <code>σ, π, ρ, ⋈, ∪, ∩, −, ×, ÷</code>) sin necesidad de guiones bajos.
                 </p>
               </div>
-              <div className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-3.5">
+              <div className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-3.5">
                 <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   Cálculo Relacional
                 </h3>
@@ -110,7 +110,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   <code>TRC</code> y <code>DRC</code>).
                 </p>
               </div>
-              <div className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-3.5">
+              <div className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-3.5">
                 <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   SQL Estándar (DML / DDL)
                 </h3>
@@ -120,7 +120,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50/40 dark:bg-[#0b162c]/70 space-y-2">
+            <div className="p-4 rounded-xl border border-[#E2DDD0] dark:border-slate-800 bg-[#F3EFE6]/80 dark:bg-[#0b162c]/70 space-y-2">
               <h4 className="font-semibold text-xs text-neutral-900 dark:text-white">
                 Teorema de Completitud de Codd
               </h4>
@@ -144,7 +144,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden">
-                <thead className="bg-sky-50/70 dark:bg-[#0b162c] font-semibold text-neutral-800 dark:text-neutral-200">
+                <thead className="bg-[#EFECE3] dark:bg-[#0b162c] font-semibold text-neutral-800 dark:text-neutral-200">
                   <tr>
                     <th className="p-2 border-b border-neutral-200 dark:border-neutral-800">Operador</th>
                     <th className="p-2 border-b border-neutral-200 dark:border-neutral-800">Sintaxis Limpia</th>
@@ -207,7 +207,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -256,7 +256,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -300,7 +300,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -344,7 +344,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -388,7 +388,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -424,7 +424,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
             <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               7. Bibliografía Oficial de Cátedra
             </h2>
-            <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800">
               <img
                 src="/silberschatz_book.jpg"
                 alt="Fundamentos de Bases de Datos"

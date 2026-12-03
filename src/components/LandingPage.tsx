@@ -47,7 +47,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   }, []);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150 selection:bg-sky-500 selection:text-white">
+    <div className="min-h-screen bg-[#F5F2EB] dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150 selection:bg-sky-500 selection:text-white">
       {/* Scroll Progress Bar at very top */}
       <div
         className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-300 z-50 transition-all duration-75"
@@ -61,14 +61,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'border-b border-sky-100 dark:border-slate-800/90 bg-white/90 dark:bg-[#020617]/90 shadow-sm backdrop-blur-md py-0'
+            ? 'border-b border-[#E2DDD0] dark:border-slate-800/90 bg-[#F5F2EB]/90 dark:bg-[#020617]/90 shadow-sm backdrop-blur-md py-0'
             : 'border-b border-transparent bg-transparent py-1'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 flex items-center justify-center shadow-xs p-1">
+            <div className="w-9 h-9 rounded-xl bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 flex items-center justify-center shadow-xs p-1">
               <SandboxLogo className="w-full h-full" />
             </div>
             <div>
@@ -171,7 +171,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                   <a
                     href="#teoria"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-[#0b162c] dark:hover:bg-[#112240] border border-sky-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#EFECE3] hover:bg-[#E6E1D5] dark:bg-[#0b162c] dark:hover:bg-[#112240] border border-[#DCD6C7] dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition hover:-translate-y-0.5"
                   >
                     <BookOpen className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     <span>Explorar Teoría y Apuntes</span>
@@ -201,9 +201,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <ScrollReveal direction="scale" delayMs={300} className="mt-14 max-w-5xl mx-auto relative">
             <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400/25 via-blue-500/20 to-cyan-400/25 blur-xl opacity-75 dark:opacity-60 animate-pulse-glow" />
 
-            <div className="relative rounded-2xl bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div className="relative rounded-2xl bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 shadow-2xl overflow-hidden">
               {/* Window Header */}
-              <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-sky-50/80 dark:bg-[#040c1a] flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-[#EFECE3] dark:bg-[#040c1c] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-rose-500/80" />
                   <div className="w-3 h-3 rounded-full bg-amber-500/80" />
@@ -222,7 +222,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-5 space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 p-1.5 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 p-1.5 flex items-center justify-center shrink-0">
                       <SandboxLogo className="w-full h-full" />
                     </div>
                     <div>
@@ -231,7 +231,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-1">
+                  <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-1">
                     <p className="text-neutral-400 text-[11px]">// Consulta Inciso a) Práctico Nº 2</p>
                     <p className="text-sky-600 dark:text-sky-400 font-semibold">
                       σ(Mes_Ult_Movim = 'AGOSTO')(Articulo)
@@ -304,7 +304,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* KEY METRICS BAR CON ANIMACIÓN NUMÉRICA */}
-      <section className="border-y border-sky-100 dark:border-slate-800/80 bg-sky-50/40 dark:bg-[#071022]/60 py-10">
+      <section className="border-y border-[#E2DDD0] dark:border-slate-800/80 bg-[#EFECE3]/70 dark:bg-[#071022]/60 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <ScrollReveal delayMs={0} className="space-y-1">
@@ -353,7 +353,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <ScrollReveal delayMs={100}>
-            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
+            <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
               <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                 <Cpu className="w-5 h-5" />
               </div>
@@ -365,7 +365,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </ScrollReveal>
 
           <ScrollReveal delayMs={200}>
-            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
+            <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
               <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                 <Layers className="w-5 h-5" />
               </div>
@@ -377,7 +377,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </ScrollReveal>
 
           <ScrollReveal delayMs={300}>
-            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
+            <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
               <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                 <Terminal className="w-5 h-5" />
               </div>
@@ -391,7 +391,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* SECCIÓN 2: LOS 5 LENGUAJES RELACIONALES (INTERACTIVO) */}
-      <section id="lenguajes" className="py-20 border-t border-sky-100 dark:border-slate-800/80 bg-sky-50/40 dark:bg-[#030916]">
+      <section id="lenguajes" className="py-20 border-t border-[#E2DDD0] dark:border-slate-800/80 bg-[#EFECE3]/70 dark:bg-[#030916]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
@@ -430,7 +430,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Active Tab Panel */}
           <ScrollReveal direction="scale" delayMs={180}>
-            <div className="max-w-4xl mx-auto bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="max-w-4xl mx-auto bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
             {activeTab === 'ra' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -445,7 +445,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Es un lenguaje de consulta <strong>procedimental</strong> donde el usuario especifica paso a paso las operaciones matemáticas para producir el resultado. En SandboxSQL escribes los operadores directamente como <code>σ(condición)(Tabla)</code> y <code>π(columnas)(Tabla)</code>.
                 </p>
-                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-neutral-400">// Ejemplo: Selección y Proyección encadenada</p>
                   <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     π(nombre, precio)(σ(precio &gt; 2.0 ∧ cantidad &gt; 10)(Articulo))
@@ -480,7 +480,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Es un lenguaje <strong>no procedimental</strong> donde se describe qué tuplas se desean obtener mediante una fórmula de predicados de primer orden: <code>{`{ t | t ∈ Relacion ∧ P(t) }`}</code>. Utiliza indexación por corchetes <code>t[atributo]</code> y cuantificadores acotados (<code>∃p ∈ Relacion (...)</code>, <code>∀p ∈ Relacion (...)</code>).
                 </p>
-                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-neutral-400">// Autos fabricados en Julio de 2026 (Práctico 2 Ejercicio 4)</p>
                   <p className="text-sky-600 dark:text-sky-400 font-semibold break-all">
                     {`{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto] ∧ p[año_produccion] = 2026 ∧ p[mes_produccion] = "Julio") }`}
@@ -511,7 +511,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   A diferencia del CRT que usa tuplas completas, el Cálculo de Dominios utiliza variables para cada atributo de la relación: <code>{`{ <x1, x2, ...> | P(x1, x2, ...) }`}</code>, realizando unificación posicional automática.
                 </p>
-                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-neutral-400">// Proyección de DNI ligando parámetros posicionales</p>
                   <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     {`{ <dni> | ∃c, n (Realiza(c, dni, n) ∧ c = 'BASES DE DATOS') }`}
@@ -542,7 +542,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   El estándar industrial por excelencia. SandboxSQL soporta cláusulas completas: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, funciones agregadas (<code>AVG</code>, <code>SUM</code>, <code>COUNT</code>, <code>MAX</code>, <code>MIN</code>), y operaciones <code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code>.
                 </p>
-                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     SELECT c.nombre_curso, COUNT(r.dni) AS total_alumnos, AVG(r.nota) AS promedio<br />
                     FROM Curso c<br />
@@ -577,7 +577,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Permite definir y alterar el catálogo de relaciones en vivo: agregar columnas con <code>ALTER TABLE</code>, definir restricciones <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code> con borrado en cascada, y crear nuevas relaciones.
                 </p>
-                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     ALTER TABLE Articulo ADD COLUMN observacion VARCHAR DEFAULT 'Verificado';
                   </p>
@@ -636,7 +636,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
         {/* Deep Theory Content Panels */}
         <ScrollReveal direction="scale" delayMs={150}>
-          <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 sm:p-10 shadow-xs space-y-8">
+          <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl p-6 sm:p-10 shadow-xs space-y-8">
           {activeTheorySection === 'ra' && (
             <div className="space-y-6">
               <div className="border-b border-neutral-200 dark:border-neutral-800 pb-4">
@@ -678,7 +678,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   Clasificación de Operadores de Codd
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-xl bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 space-y-2">
                     <p className="font-bold text-sky-600 dark:text-sky-400">Operadores Básicos</p>
                     <ul className="space-y-1 text-neutral-600 dark:text-neutral-400">
                       <li>• <strong>Selección:</strong> <code>σ(p)(R)</code> — Filtra filas según predicado.</li>
@@ -690,7 +690,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </ul>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 space-y-2">
                     <p className="font-bold text-sky-600 dark:text-sky-400">Operadores Derivados</p>
                     <ul className="space-y-1 text-neutral-600 dark:text-neutral-400">
                       <li>• <strong>Intersección:</strong> <code>R ∩ S = R − (R − S)</code></li>
@@ -718,7 +718,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p>
                   El Cálculo Relacional de Tuplas describe la información que se desea obtener sin detallar el algoritmo para recuperarla. Las consultas tienen la forma matemática:
                 </p>
-                <div className="p-3 rounded-lg bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 font-mono text-center text-sm font-bold text-sky-600 dark:text-sky-400">
+                <div className="p-3 rounded-lg bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 font-mono text-center text-sm font-bold text-sky-600 dark:text-sky-400">
                   {`{ t | P(t) }`}
                 </div>
                 <p>Donde <code>t</code> es una variable de tupla libre y <code>P(t)</code> es una fórmula de primer orden compuesta por:</p>
@@ -728,7 +728,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <li><strong>Cuantificadores acotados:</strong> <code>∃p ∈ R (Q(p))</code> (existe al menos una tupla en R) y <code>∀p ∈ R (Q(p))</code> (para toda tupla en R).</li>
                 </ul>
 
-                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
+                <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
                   <p className="text-neutral-400">// Ejemplo canónico adaptado al práctico:</p>
                   <p className="text-sky-600 dark:text-sky-400 break-all font-semibold">
                     {`{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto] ∧ p[año_produccion] = 2026 ∧ p[mes_produccion] = "Julio") }`}
@@ -758,13 +758,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p>
                   En lugar de vincular variables a tuplas enteras, el Cálculo de Dominios liga cada variable al dominio de un atributo específico:
                 </p>
-                <div className="p-3 rounded-lg bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 font-mono text-center text-sm font-bold text-sky-600 dark:text-sky-400">
+                <div className="p-3 rounded-lg bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 font-mono text-center text-sm font-bold text-sky-600 dark:text-sky-400">
                   {`{ <x₁, x₂, ..., xₙ> | P(x₁, x₂, ..., xₙ) }`}
                 </div>
                 <p>
                   Las fórmulas se componen de átomos relacionales de la forma <code>R(a₁, a₂, ..., aₘ)</code>, donde cada <code>aᵢ</code> puede ser una variable de dominio, una constante literal para filtrar, o el comodín <code>_</code>.
                 </p>
-                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
+                <div className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
                   <p className="text-neutral-400">// Ejemplo del apunte: Préstamos superiores a $200.000</p>
                   <p className="text-sky-600 dark:text-sky-400">
                     {`{ <np, ns, i, nc> | <np, ns, i, nc> ∈ prestamo ∧ i > 200000 }`}
@@ -810,23 +810,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="space-y-2 pt-2 border-t border-neutral-200 dark:border-neutral-800 text-xs">
                 <h4 className="font-bold text-sm text-neutral-900 dark:text-white">Funciones Agregadas y Mutaciones</h4>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono">
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <p className="font-bold text-sky-600 dark:text-sky-400">AVG()</p>
                     <p className="text-[10px] text-neutral-500">Promedio</p>
                   </div>
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <p className="font-bold text-sky-600 dark:text-sky-400">SUM()</p>
                     <p className="text-[10px] text-neutral-500">Suma total</p>
                   </div>
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <p className="font-bold text-sky-600 dark:text-sky-400">COUNT()</p>
                     <p className="text-[10px] text-neutral-500">Cantidad</p>
                   </div>
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <p className="font-bold text-sky-600 dark:text-sky-400">MAX()</p>
                     <p className="text-[10px] text-neutral-500">Valor máximo</p>
                   </div>
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <p className="font-bold text-sky-600 dark:text-sky-400">MIN()</p>
                     <p className="text-[10px] text-neutral-500">Valor mínimo</p>
                   </div>
@@ -885,7 +885,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* SECCIÓN 4: BIBLIOGRAFÍA OFICIAL (CON LA IMAGEN DE SILBERSCHATZ) */}
-      <section id="bibliografia" className="py-20 border-t border-sky-100 dark:border-slate-800/80 bg-sky-50/35 dark:bg-[#030916]">
+      <section id="bibliografia" className="py-20 border-t border-[#E2DDD0] dark:border-slate-800/80 bg-[#EFECE3]/60 dark:bg-[#030916]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
@@ -900,7 +900,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </ScrollReveal>
 
           <ScrollReveal direction="scale" delayMs={150}>
-            <div className="max-w-4xl mx-auto bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
+            <div className="max-w-4xl mx-auto bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
               {/* Book Cover Image */}
               <div className="w-48 sm:w-56 shrink-0 relative group">
                 <div className="absolute -inset-1 rounded-xl bg-sky-500/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-300" />
@@ -931,16 +931,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 2:</span> El Modelo Relacional
                   </div>
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 3:</span> Introducción a SQL
                   </div>
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 4:</span> SQL Intermedio y Avanzado
                   </div>
-                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                  <div className="p-2 rounded bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800">
                     <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 6:</span> Álgebra y Cálculos Relacionales
                   </div>
                 </div>
@@ -965,9 +965,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </ScrollReveal>
 
         <ScrollReveal direction="scale" delayMs={150}>
-          <div className="max-w-3xl mx-auto bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="max-w-3xl mx-auto bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
                 <User className="w-7 h-7" />
               </div>
               <div>
@@ -1011,7 +1011,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* CALL TO ACTION FINAL */}
       <section className="py-16 border-t border-neutral-200 dark:border-neutral-850 bg-gradient-to-b from-transparent to-sky-500/10 dark:to-blue-950/30">
         <ScrollReveal direction="scale" delayMs={100} className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 p-2 mx-auto shadow-md">
+          <div className="w-16 h-16 rounded-2xl bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 p-2 mx-auto shadow-md">
             <SandboxLogo className="w-full h-full" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white">
@@ -1032,7 +1032,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-sky-100 dark:border-slate-800/80 py-8 bg-white dark:bg-[#020617] text-xs text-neutral-500">
+      <footer className="border-t border-[#E2DDD0] dark:border-slate-800/80 py-8 bg-[#FAF8F3] dark:bg-[#020617] text-xs text-neutral-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <SandboxLogo className="w-5 h-5" />

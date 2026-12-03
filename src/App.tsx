@@ -490,7 +490,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150">
+    <div className="min-h-screen bg-[#F5F2EB] dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-black px-4 py-2.5 rounded-xl shadow-2xl border border-neutral-700 dark:border-neutral-300 text-xs font-semibold animate-in fade-in slide-in-from-bottom-3 duration-200">
@@ -500,7 +500,7 @@ export default function App() {
       )}
 
       {/* Modern High-End Studio Header */}
-      <header className="sticky top-0 z-30 border-b border-sky-100 dark:border-slate-800 bg-white/95 dark:bg-[#020617]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#E2DDD0] dark:border-slate-800 bg-[#FAF8F3]/95 dark:bg-[#020617]/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           {/* Brand & Home */}
           <div className="flex items-center gap-3">
@@ -510,7 +510,7 @@ export default function App() {
               className="flex items-center gap-2.5 group cursor-pointer"
               title="Volver a la página principal y apuntes teóricos"
             >
-              <div className="w-8 h-8 rounded-lg bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 flex items-center justify-center p-1 shadow-xs group-hover:border-sky-500/50 transition">
+              <div className="w-8 h-8 rounded-lg bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 flex items-center justify-center p-1 shadow-xs group-hover:border-sky-500/50 transition">
                 <SandboxLogo className="w-full h-full" />
               </div>
               <div className="flex items-center gap-2">
@@ -526,7 +526,7 @@ export default function App() {
           </div>
 
           {/* Segmented Language Switcher (Desktop) */}
-          <nav className="hidden md:flex items-center p-1 bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-xl text-xs gap-1">
+          <nav className="hidden md:flex items-center p-1 bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 rounded-xl text-xs gap-1">
             {LANGUAGES.map((l) => {
               const isSelected = language === l.id;
               return (
@@ -554,7 +554,7 @@ export default function App() {
                 aria-label="Seleccionar base de datos de actividades prácticas"
                 value={presetId}
                 onChange={(e) => handlePresetChange(e.target.value)}
-                className="appearance-none pl-2.5 pr-7 py-1.5 rounded-lg bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:border-sky-500/50 dark:hover:border-sky-500/50 focus:outline-none focus:border-sky-500 cursor-pointer transition max-w-[150px] sm:max-w-[210px] truncate"
+                className="appearance-none pl-2.5 pr-7 py-1.5 rounded-lg bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:border-sky-500/50 dark:hover:border-sky-500/50 focus:outline-none focus:border-sky-500 cursor-pointer transition max-w-[150px] sm:max-w-[210px] truncate"
               >
                 {Array.from(new Set(DATABASE_PRESETS.map((p) => p.category ?? 'General'))).map((category) => (
                   <optgroup
@@ -648,9 +648,22 @@ export default function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* LEFT: Schema & Tables Explorer Sidebar */}
           <aside className="lg:col-span-3 space-y-3">
-            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-3.5 shadow-xs">
+            <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl p-3.5 shadow-xs space-y-2.5">
+              {/* Active Practical Context */}
+              <div className="px-1 pb-2 border-b border-[#E2DDD0] dark:border-slate-800/80">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                  {currentPreset.category ?? 'Esquema Activo'}
+                </p>
+                <h2 className="text-xs font-bold text-slate-900 dark:text-white truncate mt-0.5">
+                  {currentPreset.name}
+                </h2>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                  Haz clic en una tabla o columna para insertarla en el editor.
+                </p>
+              </div>
+
               {/* Header with table and tuple counts */}
-              <div className="flex items-center justify-between mb-2 px-1">
+              <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-1.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">
                     Tablas ({tables.length})
@@ -678,7 +691,7 @@ export default function App() {
                   placeholder="Buscar tabla o atributo..."
                   value={tableSearch}
                   onChange={(e) => setTableSearch(e.target.value)}
-                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-xl bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-sky-500 transition"
+                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-xl bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-sky-500 transition"
                 />
                 {tableSearch && (
                   <button
@@ -803,8 +816,58 @@ export default function App() {
 
           {/* RIGHT: Studio Query Editor & Results Area */}
           <section className="lg:col-span-9 space-y-4">
+            {/* Didactic Learning Guide & Quick Examples Banner */}
+            <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl px-4 py-3.5 shadow-xs space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25">
+                    {langMeta.formulaSymbol}
+                  </span>
+                  <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                    {langMeta.label}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsDocsOpen(true)}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Ver guía de sintaxis</span>
+                </button>
+              </div>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                {langMeta.description}
+              </p>
+
+              {samplesForCurrentLang.length > 0 && (
+                <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-[#E8E3D7] dark:border-slate-800/80">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+                    Ejemplos rápidos:
+                  </span>
+                  {samplesForCurrentLang.slice(0, 4).map((sq) => (
+                    <button
+                      key={sq.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveQuery(sq.query);
+                        handleEvaluate(sq.query, language);
+                        setResultTab('table');
+                      }}
+                      title={sq.query}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFECE3] hover:bg-sky-500/15 dark:bg-[#0b162c] dark:hover:bg-sky-500/20 border border-[#DCD6C7] dark:border-slate-800 hover:border-sky-400/60 text-[11px] font-medium text-slate-700 dark:text-slate-200 transition max-w-[230px] truncate"
+                    >
+                      <Play className="w-2.5 h-2.5 fill-current text-sky-600 dark:text-sky-400 shrink-0" />
+                      <span className="truncate">{sq.title}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Elevated Code Editor Card */}
-            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs space-y-3">
+            <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl p-4 shadow-xs space-y-3">
               {/* Editor Top Bar: Symbols, Utilities & Examples */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-150 dark:border-neutral-850 pb-2.5">
                 {/* Horizontal Symbols Chips */}
@@ -875,7 +938,7 @@ export default function App() {
                       </button>
 
                       {isSamplesOpen && (
-                        <div className="absolute right-0 top-full mt-1.5 w-80 bg-white dark:bg-[#071022] border border-sky-200 dark:border-slate-800 rounded-xl shadow-2xl z-40 p-1.5 space-y-1">
+                        <div className="absolute right-0 top-full mt-1.5 w-80 bg-[#FAF8F3] dark:bg-[#071022] border border-[#DDD7C8] dark:border-slate-800 rounded-xl shadow-2xl z-40 p-1.5 space-y-1">
                           <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 border-b border-neutral-100 dark:border-neutral-850">
                             Consultas de Ejemplo ({langMeta.shortLabel})
                           </div>
@@ -906,11 +969,11 @@ export default function App() {
               </div>
 
               {/* Code Textarea with Line Numbers Gutter */}
-              <div className="flex border border-sky-200/80 dark:border-slate-800 rounded-xl overflow-hidden bg-sky-50/40 dark:bg-[#020617] focus-within:border-sky-500 dark:focus-within:border-sky-400 focus-within:ring-1 focus-within:ring-sky-500/25 transition">
+              <div className="flex border border-[#DCD6C7] dark:border-slate-800 rounded-xl overflow-hidden bg-[#F2EFE7] dark:bg-[#020617] focus-within:border-sky-500 dark:focus-within:border-sky-400 focus-within:ring-1 focus-within:ring-sky-500/25 transition">
                 {/* Line numbers gutter */}
                 <div
                   aria-hidden="true"
-                  className="py-3 px-2 bg-sky-100/50 dark:bg-[#081226] select-none text-right font-mono text-xs text-slate-400 dark:text-slate-600 border-r border-sky-200/70 dark:border-slate-800 shrink-0 min-w-[2.25rem] leading-relaxed"
+                  className="py-3 px-2 bg-[#E9E4D8] dark:bg-[#081226] select-none text-right font-mono text-xs text-slate-500 dark:text-slate-600 border-r border-[#DCD6C7] dark:border-slate-800 shrink-0 min-w-[2.25rem] leading-relaxed"
                 >
                   {Array.from({ length: editorLines }).map((_, i) => (
                     <div key={i}>{i + 1}</div>
@@ -982,9 +1045,9 @@ export default function App() {
             </div>
 
             {/* Results & Inspection Section */}
-            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl overflow-hidden shadow-xs">
+            <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800/90 rounded-2xl overflow-hidden shadow-xs">
               {/* Tab Header */}
-              <div className="px-4 py-2 border-b border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#040c1c] flex flex-wrap items-center justify-between gap-2">
+              <div className="px-4 py-2 border-b border-[#E2DDD0] dark:border-slate-800 bg-[#EFECE3]/80 dark:bg-[#040c1c] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1 text-xs">
                   <button
                     type="button"
@@ -1111,7 +1174,7 @@ export default function App() {
                                 placeholder="Filtrar tuplas en resultado..."
                                 value={resultSearch}
                                 onChange={(e) => setResultSearch(e.target.value)}
-                                className="pl-7 pr-6 py-1 text-xs rounded-lg bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-sky-500 w-48 sm:w-56 transition"
+                                className="pl-7 pr-6 py-1 text-xs rounded-lg bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-sky-500 w-48 sm:w-56 transition"
                               />
                               {resultSearch && (
                                 <button
@@ -1159,7 +1222,7 @@ export default function App() {
                           <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
-                                <tr className="bg-sky-50/70 dark:bg-[#040c1c] border-b border-sky-100 dark:border-slate-800 text-neutral-600 dark:text-neutral-400 font-mono">
+                                <tr className="bg-[#EFECE3] dark:bg-[#040c1c] border-b border-[#E2DDD0] dark:border-slate-800 text-neutral-600 dark:text-neutral-400 font-mono">
                                   <th className="px-3 py-2 text-neutral-400 dark:text-neutral-600 w-10">
                                     #
                                   </th>
@@ -1268,7 +1331,7 @@ export default function App() {
                       result.steps.map((step, idx) => (
                         <div
                           key={step.id}
-                          className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5 hover:border-sky-500/30 transition"
+                          className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5 hover:border-sky-500/30 transition"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
@@ -1324,7 +1387,7 @@ export default function App() {
                         ].map((item) => (
                           <div
                             key={item.key}
-                            className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 space-y-2 flex flex-col justify-between"
+                            className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 space-y-2 flex flex-col justify-between"
                           >
                             <div className="space-y-1.5">
                               <span className="font-bold text-sky-600 dark:text-sky-400 text-xs">
@@ -1407,7 +1470,7 @@ export default function App() {
                     <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
                       <table className="w-full text-left border-collapse font-mono text-xs">
                         <thead>
-                          <tr className="bg-sky-50/70 dark:bg-[#040c1c] border-b border-sky-100 dark:border-slate-800 text-neutral-600 dark:text-neutral-400">
+                          <tr className="bg-[#EFECE3] dark:bg-[#040c1c] border-b border-[#E2DDD0] dark:border-slate-800 text-neutral-600 dark:text-neutral-400">
                             {inspectedTable.columns.map((c) => (
                               <th key={c.name} className="px-3.5 py-2 font-medium whitespace-nowrap">
                                 <div className="flex items-center gap-1">
@@ -1485,7 +1548,7 @@ export default function App() {
                         {savedQueries.map((item) => (
                           <div
                             key={item.id}
-                            className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-sky-500/40 transition"
+                            className="bg-[#F2EFE7] dark:bg-[#030a17] border border-[#E2DDD0] dark:border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-sky-500/40 transition"
                           >
                             <div className="space-y-1 flex-1 min-w-0">
                               <div className="flex items-center gap-2">
@@ -1549,7 +1612,7 @@ export default function App() {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="border-t border-sky-100 dark:border-slate-800 py-3 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-center gap-3">
+      <footer className="border-t border-[#E2DDD0] dark:border-slate-800 py-3 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-center gap-3">
         <span>SandboxSQL · Sandbox Relacional · Licencia MIT</span>
         <span>·</span>
         <button
@@ -1574,8 +1637,8 @@ export default function App() {
       {/* Documentation Modal */}
       {isDocsOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#040c1c]">
+          <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E2DDD0] dark:border-slate-800 bg-[#EFECE3]/80 dark:bg-[#040c1c]">
               <div className="flex items-center gap-2">
                 <SandboxLogo className="w-5 h-5 text-neutral-900 dark:text-white" />
                 <h3 className="font-semibold text-sm text-neutral-900 dark:text-white">

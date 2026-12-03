@@ -1,136 +1,125 @@
-# SandboxSQL
-### *Sandbox Web de Consultas y Modelos Relacionales*
+<p align="center">
+  <img src="public/logo.png" alt="SandboxSQL Logo" width="140" />
+</p>
 
-[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-0ea5e9.svg)](LICENSE)
-[![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black.svg?logo=vercel)](https://vercel.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-0ea5e9.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![React 19](https://img.shields.io/badge/React-19.3-0ea5e9.svg?logo=react)](https://react.dev/)
+<h1 align="center">SandboxSQL</h1>
 
-**SandboxSQL** es una plataforma web interactiva de código abierto (*Open Source*, Licencia MIT) diseñada para evaluar, experimentar y aprender los fundamentos del modelo relacional. Permite ejecutar de forma unificada expresiones formales en **5 lenguajes relacionales** sobre bases de datos con datos ficticios reales:
+<p align="center">
+  <strong>Sandbox Web de Consultas y Modelos Relacionales</strong>
+</p>
 
-1. **Álgebra Relacional (`RA`)** — $\sigma, \pi, \rho, \bowtie, \bowtie(\theta), \cup, \cap, -, \times, \div, ⟕, ⟖, ⟗$ (con sintaxis limpia sin guiones bajos: `σ(...)`, `π(...)`, `ρ(...)`).
-2. **Cálculo Relacional de Tuplas (`TRC`)** — $\{ t \mid P(t) \}$ con cuantificadores existenciales y universales ($\exists, \forall$).
-3. **Cálculo Relacional de Dominios (`DRC`)** — $\{ \langle x_1, x_2, \dots \rangle \mid P(x_1, x_2, \dots) \}$.
-4. **Consultas SQL DML (`SQL_DML`)** — `SELECT`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `UNION/INTERSECT/EXCEPT`, `INSERT`, `UPDATE`, `DELETE`.
-5. **Consultas SQL DDL (`SQL_DDL`)** — `CREATE TABLE`, `ALTER TABLE`, `TRUNCATE TABLE`, `DROP TABLE`.
-
----
-
-## 📦 Identidad Visual y Diseño Minimalista
-
-- **Isotipo Oficial SandboxSQL:** Un arenero minimalista (*sandbox*) con el cilindro clásico de base de datos relacional en su interior, representando experimentación segura e inmediata.
-- **Landing Page Moderna:** Página de bienvenida interactiva de última generación con estética *glow* minimalista, inspirada en plataformas modernas de producto:
-  - Hero interactivo con previsualización en vivo de consultas relacionales.
-  - Pestañas interactivas para explorar los 5 paradigmas (RA, TRC, DRC, SQL DML, SQL DDL).
-  - Resumen exhaustivo de los apuntes teóricos de cátedra (Teóricos 3, 4 y 5: Álgebra Relacional, SQL DML y SQL DDL).
-  - Sección bibliográfica destacada con el libro oficial *Fundamentos de Bases de Datos* (6.ª Edición) de Silberschatz, Korth y Sudarshan.
-  - Perfil del autor: Román Maldonado (desarrollador de software y estudiante de Ciencias de la Computación).
-- **Paleta de Colores de Alto Rendimiento:**
-  - **Modo Oscuro (*Midnight Black & Deep Navy*):** Fondo negro profundo y azul oscuro (`#020617` / `#071022`) con acentos en azul cielo (`#38bdf8`), logrando contraste superior y estética técnica moderna.
-  - **Modo Claro (*White & Sky Blue*):** Fondo blanco pulcro con superficies y detalles interactivos en celeste (`#0ea5e9` / `sky-500`).
-- **Simplicidad de Uso:** Transición fluida entre la Landing Page y el Sandbox Interactivo con un solo clic.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-0ea5e9.svg" alt="Licencia MIT" /></a>
+  <a href="https://vercel.com"><img src="https://img.shields.io/badge/Deploy-Vercel-020617.svg?logo=vercel" alt="Deploy with Vercel" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.9-0ea5e9.svg?logo=typescript" alt="TypeScript" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.3-0ea5e9.svg?logo=react" alt="React 19" /></a>
+</p>
 
 ---
 
-## ✨ Características Principales
+## 1. Informacion del Sistema
 
-- **Acceso Inmediato Sin Registro (*Zero-Auth Sandbox*):** Utilización directa en el navegador sin login ni bases de datos remotas.
-- **22 Bases de Datos de Trabajos Prácticos:**
-  - **Práctico Nº 2 (7 Presets):** Stock de Almacén (`Articulo`), Cursos y Alumnos (`Curso`, `Alumno`, `Realiza`), Producción Automotriz (`auto`, `color`, `produccion`), Turismo y Complejos (`complejos`, `turistas`, `reservas`), Programadores y Lenguajes (`Programador`, `Lenguaje`, `Programa`), Vuelos y Conexiones (`Vuelo`), Hotel y Habitaciones (`tipo`, `cliente`, `habitaciones`, `reserva`).
-  - **Práctico Nº 2 Complementario (13 Presets):** Deportes Olímpicos, Clubes y Competencias, Bodegas y Vinos, Clínica Veterinaria, Boletas de Servicios, Máquinas e Importaciones, Relojes y Pilas, Reparación de PCs, Lámparas y Autos, Emergencias Médicas, Tránsito e Infracciones, Salud y Vacunación, Seguridad y Delitos.
-  - **Práctico Nº 3 – SQL Primera Parte (2 Presets):** Facturación y Ventas (`Cliente_Facturacion`, `Producto_Facturacion`, `Factura`, `ItemFactura`), Alumnos y Talleres (`Alumno_Taller`, `Taller`, `Realiza_Taller`).
-- **Sintaxis de Operadores Limpia y Elegante:** Se eliminó el guion bajo `_` obligatorio. Los operadores se escriben de forma natural: `σ(condicion)(Tabla)`, `π(col1, col2)(Tabla)`, `ρ(NuevoNombre)(Tabla)`, `R ⋈ S`, `R ⋈(a = b) S`.
-- **Traza de Ejecución y Pasos Intermedios:** Muestra paso a paso el árbol de ejecución de cada consulta con sus cardinalidades y tipos resultantes.
-- **Traductor de Equivalencias de Codd:** Traduce automáticamente consultas en Álgebra Relacional a sus equivalentes formales en TRC, DRC y SQL.
-- **Exportación a `.mkd` (*Markdown Query Document*):** Descarga consultas individuales o cuadernos del Sandbox completos listos para entregar en informes académicos o documentación técnica.
+**SandboxSQL** es una plataforma web interactiva de codigo abierto (*Open Source*, Licencia MIT) disenada para estudiar, experimentar y verificar consultas formales sobre bases de datos relacionales directamente desde el navegador, sin necesidad de instalar motores externos ni iniciar sesion (*Zero-Auth*).
+
+El motor de evaluacion corre integramente en memoria del lado del cliente, ofreciendo respuestas en menos de 1 milisegundo junto con trazas de ejecucion paso a paso, traduccion automatica de equivalencias segun el Teorema de Codd y exportacion documental en formato `.mkd` (*Markdown Query Document*).
 
 ---
 
-## 📚 Sintaxis de los 5 Lenguajes
+## 2. Que Incluye el Sistema
 
-### 1. Álgebra Relacional (`RA`)
+### 2.1 Cinco Lenguajes Relacionales Integrados
+1. **Algebra Relacional (`RA`):** seleccion (`σ`), proyeccion (`π`), renombramiento (`ρ`), reunion natural (`⋈`), reunion theta (`⋈(θ)`), union (`∪`), interseccion (`∩`), diferencia (`−`), producto cartesiano (`×`), division (`÷`) y outer joins (`⟕`, `⟖`, `⟗`), con sintaxis limpia sin guiones bajos.
+2. **Calculo Relacional de Tuplas (`TRC` / `CRT`):** expresiones declarativas con notacion de pertenencia e indexacion por corchetes (`{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto]) }`) y soporte para cuantificadores existenciales (`∃`) y universales (`∀`).
+3. **Calculo Relacional de Dominios (`DRC` / `CRD`):** variables asociadas a dominios de atributos individuales (`{ <x1, x2> | P(x1, x2) }`) con unificacion posicional y comodines (`_`).
+4. **SQL DML:** consultas `SELECT` (`JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`, `UNION`, `INTERSECT`, `EXCEPT`, funciones agregadas `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) y sentencias `INSERT INTO`, `UPDATE` y `DELETE FROM`.
+5. **SQL DDL:** creacion y modificacion del esquema en memoria mediante `CREATE TABLE`, `ALTER TABLE` (`ADD`, `DROP`, `RENAME COLUMN`), `TRUNCATE TABLE` y `DROP TABLE`.
 
-| Operación | Sintaxis Limpia | Sintaxis Alternativa | Ejemplo Funcional |
-| :--- | :--- | :--- | :--- |
-| **Selección** | `σ(condición)(R)` | `σ_{cond}(R)`, `sigma[cond](R)` | `σ(Mes_Ult_Movim = 'AGOSTO')(Articulo)` |
-| **Proyección** | `π(col1, col2)(R)` | `π_{cols}(R)`, `pi[cols](R)` | `π(Nombre_y_Apellido, nota)(Realiza)` |
-| **Renombramiento** | `ρ(Nuevo)(R)` | `ρ_{Nuevo}(R)`, `rho[Nuevo](R)` | `ρ(Alumnos)(Alumno)` |
-| **Reunión Natural** | `R ⋈ S` | `R join S` | `Curso ⋈ Realiza ⋈ Alumno` |
-| **Reunión Theta** | `R ⋈(cond) S` | `R ⋈_{cond} S`, `R join[cond] S` | `relojes ⋈(cod_pila = cod_pila) pilas` |
-| **Unión** | `R ∪ S` | `R union S` | `R ∪ S` |
-| **Intersección** | `R ∩ S` | `R intersect S` | `R ∩ S` |
-| **Diferencia** | `R − S` | `R diff S` | `π(dni)(turistas) − π(dni)(reservas)` |
-| **Producto Cartesiano**| `R × S` | `R cross S` | `auto × color` |
-| **División Relacional**| `R ÷ S` | `R div S` | `π(dni, cod_complejo)(reservas) ÷ complejos` |
-
-### 2. Cálculo Relacional de Tuplas (`TRC`)
-
-```text
-{ t.dni | Realiza(t) ∧ t.Nombre_Curso = 'BASES DE DATOS' }
-```
-
-Con cuantificador existencial ($\exists$):
-```text
-{ a.cod_auto, a.nombre_auto | auto(a) ∧ ∃p (produccion(p) ∧ p.cod_auto = a.cod_auto ∧ p.mes_produccion = 'JULIO' ∧ p.año_produccion = 2026) }
-```
-
-### 3. Cálculo Relacional de Dominios (`DRC`)
-
-```text
-{ <dni> | ∃c, n (Realiza(c, dni, n) ∧ c = 'BASES DE DATOS') }
-```
-
-### 4. Consultas SQL DML
-
-```sql
-SELECT c.nombre_curso, COUNT(r.dni) AS total_alumnos, AVG(r.nota) AS promedio
-FROM Curso c
-JOIN Realiza r ON c.nombre_curso = r.nombre_curso
-WHERE r.nota >= 4
-GROUP BY c.nombre_curso
-ORDER BY promedio DESC;
-```
-
-### 5. Consultas SQL DDL
-
-```sql
-ALTER TABLE Articulo ADD COLUMN observacion VARCHAR DEFAULT 'Verificado';
-```
+### 2.2 Contenido Academico y Herramientas
+- **22 Bases de Datos de Trabajos Practicos:** presets precargados con datos ficticios realistas correspondientes al Practico N. 2 (7 bases de datos), Practico N. 2 Complementario (13 bases de datos) y Practico N. 3 SQL Primera Parte (2 bases de datos).
+- **Interfaz Didactica del Sandbox:** panel contextual por lenguaje, ejemplos rapidos ejecutables en un clic, barra de insercion de operadores, explorador de tablas y columnas interactivo, ordenamiento/filtrado en resultados y cuaderno de consultas guardadas.
+- **Traza de Ejecucion y Equivalencias de Codd:** visualizacion paso a paso de cada operacion intermedia y traduccion automatica entre RA, TRC, DRC y SQL.
+- **Landing Page y Apuntes Teoricos:** seccion teorica con resumen de contenidos de catedra y referencia a la bibliografia oficial (*Fundamentos de Bases de Datos*, 6.a Edicion — Silberschatz, Korth y Sudarshan).
+- **Exportacion `.mkd`, CSV y Markdown:** descarga de reportes individuales o cuadernos completos listos para documentacion o entrega academica.
+- **Doble Tema Visual:**
+  - **Modo Oscuro:** gama negro y azul oscuro (`#020617` / `#071022`) con acentos en azul cielo (`#38bdf8`).
+  - **Modo Claro:** gama beige calido (`#F5F2EB` / `#FAF8F3`) de bajo brillo visual con detalles en celeste (`#0ea5e9`).
 
 ---
 
-## 🛠️ Tecnologías Empleadas
+## 3. Tecnologias Utilizadas
 
-- **Frontend:** [React 19](https://react.dev/), [TypeScript 5.9](https://www.typescriptlang.org/)
-- **Estilos:** [Tailwind CSS 4](https://tailwindcss.com/)
-- **Iconos:** [Lucide React](https://lucide.dev/) + Isotipo vectorial propio SVG
-- **Build Tool:** [Vite 8](https://vitejs.dev/)
-- **Hosting / Deploy:** [Vercel](https://vercel.com/) (configuración `vercel.json` incluida)
+| Categoria | Tecnologia | Uso en el Proyecto |
+| :--- | :--- | :--- |
+| **Framework UI** | React 19 (`react`, `react-dom`) | Construccion de la interfaz interactiva y gestion de estado |
+| **Lenguaje** | TypeScript 5.9 | Tipado estatico del motor relacional, AST y esquemas |
+| **Build Tool** | Vite 8 (`@vitejs/plugin-react`) | Servidor de desarrollo rapido y empaquetado de produccion |
+| **Estilos** | Tailwind CSS 3 (`postcss`, `autoprefixer`) | Sistema de diseno responsivo, modo claro beige y modo oscuro |
+| **Iconografia** | Lucide React | Conjunto de iconos vectoriales minimalistas |
+| **Despliegue** | Vercel (`vercel.json`) | Hosting estatico con soporte SPA y despliegues continuos |
 
 ---
 
-## 🚀 Instalación y Desarrollo Local
+## 4. Como Desplegarlo Localmente
+
+### Requisitos Previos
+- [Node.js](https://nodejs.org/) v18 o superior
+- `npm` (incluido con Node.js)
+
+### Pasos de Instalacion y Ejecucion
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/usuario/sandboxsql.git
-cd sandboxsql
+git clone https://github.com/romanmdo/setquery.git
+cd setquery
 
 # 2. Instalar dependencias
 npm install
 
 # 3. Iniciar el servidor de desarrollo local
 npm run dev
+```
 
-# 4. Compilar para producción
+Una vez iniciado, abri la URL que muestra la terminal (por defecto `http://localhost:5173`).
+
+### Compilacion para Produccion
+
+```bash
+# Generar el build optimizado en la carpeta dist/
 npm run build
 
-# 5. Vista previa de la build de producción
+# Previsualizar el build de produccion localmente
 npm run preview
 ```
 
 ---
 
-## 📄 Licencia
+## 5. Estructura del Proyecto
 
-Este proyecto está distribuido bajo la **Licencia MIT**. Eres libre de usarlo, modificarlo, redistribuirlo y desplegarlo para fines académicos o comerciales. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+```text
+.
+├── public/
+│   ├── logo.png                  # Logo oficial de SandboxSQL
+│   └── silberschatz_book.jpg     # Portada de la bibliografia de referencia
+├── src/
+│   ├── components/
+│   │   ├── LandingPage.tsx       # Pagina principal, teoria y bibliografia
+│   │   ├── DocumentationView.tsx # Guia interactiva de sintaxis
+│   │   ├── MkdExportModal.tsx    # Modal de exportacion .mkd
+│   │   ├── SandboxLogo.tsx       # Componente del logo del sistema
+│   │   └── ScrollReveal.tsx      # Animaciones de scroll
+│   ├── data/presets/             # 22 bases de datos de trabajos practicos
+│   ├── engine/                   # Motores RA, TRC, DRC, SQL DML y SQL DDL
+│   ├── types/                    # Definiciones de tipos TypeScript
+│   ├── utils/mkdExporter.ts      # Generador de archivos .mkd
+│   ├── App.tsx                   # Interfaz principal del Sandbox
+│   └── index.css                 # Estilos globales, temas y animaciones
+├── docs/DOCUMENTACION_TECNICA.md # Especificacion tecnica del motor
+├── vercel.json                   # Configuracion de despliegue en Vercel
+└── package.json
+```
+
+---
+
+## 6. Licencia
+
+Este proyecto se distribuye bajo la **Licencia MIT**. Consulta el archivo [LICENSE](LICENSE) para mas detalles.

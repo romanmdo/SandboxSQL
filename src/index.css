@@ -7,7 +7,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-slate-900 dark:bg-[#020617] dark:text-slate-100 antialiased selection:bg-sky-500 selection:text-white transition-colors duration-150;
+    @apply bg-[#F5F2EB] text-slate-900 dark:bg-[#020617] dark:text-slate-100 antialiased selection:bg-sky-500 selection:text-white transition-colors duration-150;
   }
 }
 
