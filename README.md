@@ -39,6 +39,7 @@ El motor de evaluacion corre integramente en memoria del lado del cliente, ofrec
 - **Interfaz Didactica del Sandbox:** panel contextual por lenguaje, ejemplos rapidos ejecutables en un clic, barra de insercion de operadores, explorador de tablas y columnas interactivo, ordenamiento/filtrado en resultados y cuaderno de consultas guardadas.
 - **Traza de Ejecucion y Equivalencias de Codd:** visualizacion paso a paso de cada operacion intermedia y traduccion automatica entre RA, TRC, DRC y SQL.
 - **Landing Page y Apuntes Teoricos:** seccion teorica con resumen de contenidos de catedra y referencia a la bibliografia oficial (*Fundamentos de Bases de Datos*, 6.a Edicion — Silberschatz, Korth y Sudarshan).
+- **Diagramador Entidad-Relacion (DER) Interactivo:** herramienta visual completa basada en el Teorico 2 con arrastrar y soltar sobre un lienzo gris, todos los objetos formales (Entidad, Entidad Debil, Relacion, Relacion Identificadora, Atributo Simple, Clave Primaria, Clave Parcial/Determinante, Multivaluado, Derivado, Compuesto, Generalizacion/Especializacion ISA, Agregacion y Anotaciones), conexiones libres entre cualquier par de objetos con puntas de flecha editables, cardinalidades (`0..1`, `1`, `0..N`, `1..N`, `N`, `M`), roles, edicion de fuentes y tamanos, ejemplos precargados del Teorico 2 y exportacion completa a **PDF**, **PNG**, **SVG** y **JSON**.
 - **Exportacion `.mkd`, CSV y Markdown:** descarga de reportes individuales o cuadernos completos listos para documentacion o entrega academica.
 - **Doble Tema Visual:**
   - **Modo Oscuro:** gama negro y azul oscuro (`#020617` / `#071022`) con acentos en azul cielo (`#38bdf8`).
@@ -102,15 +103,21 @@ npm run preview
 │   └── silberschatz_book.jpg     # Portada de la bibliografia de referencia
 ├── src/
 │   ├── components/
+│   │   ├── DerEditor.tsx         # Diagramador Entidad-Relacion (DER) con exportacion PDF
 │   │   ├── LandingPage.tsx       # Pagina principal, teoria y bibliografia
 │   │   ├── DocumentationView.tsx # Guia interactiva de sintaxis
 │   │   ├── MkdExportModal.tsx    # Modal de exportacion .mkd
 │   │   ├── SandboxLogo.tsx       # Componente del logo del sistema
 │   │   └── ScrollReveal.tsx      # Animaciones de scroll
-│   ├── data/presets/             # 22 bases de datos de trabajos practicos
+│   ├── data/
+│   │   ├── derTemplates.ts       # Catalogo DER y ejemplos del Teorico 2
+│   │   └── presets/              # 22 bases de datos de trabajos practicos
 │   ├── engine/                   # Motores RA, TRC, DRC, SQL DML y SQL DDL
-│   ├── types/                    # Definiciones de tipos TypeScript
-│   ├── utils/mkdExporter.ts      # Generador de archivos .mkd
+│   ├── types/                    # Definiciones de tipos TypeScript (BD y DER)
+│   ├── utils/
+│   │   ├── derGeometry.ts        # Geometria de puertos, curvas y bounding-box DER
+│   │   ├── derPdfExporter.ts     # Exportador PDF, SVG y PNG del diagrama completo
+│   │   └── mkdExporter.ts        # Generador de archivos .mkd
 │   ├── App.tsx                   # Interfaz principal del Sandbox
 │   └── index.css                 # Estilos globales, temas y animaciones
 ├── docs/DOCUMENTACION_TECNICA.md # Especificacion tecnica del motor
