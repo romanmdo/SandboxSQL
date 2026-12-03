@@ -1,8 +1,8 @@
-# Documentación Técnica y Arquitectura de Ingeniería — ChameleonSQL
+# Documentación Técnica y Arquitectura de Ingeniería — SandboxSQL
 
 ## 1. Visión General del Sistema
 
-**ChameleonSQL** es un sistema integral de evaluación relacional en memoria (*Client-Side Relational Evaluation Engine*). Su propósito es proporcionar un entorno de experimentación libre, transparente y de código abierto (*Open Source*, Licencia MIT), sin autenticación requerida (*Zero-Auth Sandbox*), donde estudiantes, docentes y desarrolladores puedan escribir, ejecutar, comparar y verificar consultas sobre los cinco formalismos cardinales de bases de datos relacionales:
+**SandboxSQL** es un sistema integral de evaluación relacional en memoria (*Client-Side Relational Evaluation Engine*). Su propósito es proporcionar un entorno de experimentación libre, transparente y de código abierto (*Open Source*, Licencia MIT), sin autenticación requerida (*Zero-Auth Sandbox*), donde estudiantes, docentes y desarrolladores puedan escribir, ejecutar, comparar y verificar consultas sobre los cinco formalismos cardinales de bases de datos relacionales:
 
 1. **Álgebra Relacional (`RA`)**
 2. **Cálculo Relacional de Tuplas (`TRC`)**
@@ -10,10 +10,10 @@
 4. **SQL DML (`Data Manipulation Language`)**
 5. **SQL DDL (`Data Definition Language`)**
 
-ChameleonSQL adopta una interfaz minimalista de alta usabilidad con una estética refinada:
-- **Modo Oscuro (*Pure Black*):** Fondo negro puro (`#000000`) sin tonalidades azuladas ni violetas, garantizando nitidez absoluta y máxima eficiencia energética.
-- **Modo Claro:** Fondo neutro con controles, acentos y botones interactivos en verde camaleón esmeralda (`#10b981` / `emerald-600`).
-- **Isotipo Oficial:** Camaleón estilizado perched sobre un tambor/cilindro clásico de base de datos relacional de tres niveles, con espiral caudal y pupila esmeralda.
+SandboxSQL adopta una interfaz minimalista de alta usabilidad con una estética refinada:
+- **Modo Oscuro (*Negro / Azul Oscuro*):** Fondo negro profundo y superficies azul oscuro (`#020617` / `#071022`) con acentos en azul cielo (`#38bdf8`), garantizando nitidez y estética técnica moderna.
+- **Modo Claro (*Blanco con Celeste*):** Fondo blanco limpio con controles, acentos y botones interactivos en celeste (`#0ea5e9` / `sky-500`).
+- **Isotipo Oficial:** Un arenero (*sandbox*) isométrico minimalista con el cilindro clásico de base de datos relacional en su interior.
 - **Sintaxis de Operadores Limpia:** Sin necesidad de guiones bajos (`_`), admitiendo `σ(condición)(R)`, `π(columnas)(R)`, `ρ(Nuevo)(R)`, `R ⋈ S` y `R ⋈(condición) S`, manteniendo compatibilidad con notaciones en llaves y corchetes.
 
 ---

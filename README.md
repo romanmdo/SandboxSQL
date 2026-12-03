@@ -1,12 +1,12 @@
-# ChameleonSQL
+# SandboxSQL
 ### *Sandbox Web de Consultas y Modelos Relacionales*
 
-[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-10b981.svg)](LICENSE)
+[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-0ea5e9.svg)](LICENSE)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black.svg?logo=vercel)](https://vercel.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-10b981.svg?logo=typescript)](https://www.typescriptlang.org/)
-[![React 19](https://img.shields.io/badge/React-19.3-10b981.svg?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-0ea5e9.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![React 19](https://img.shields.io/badge/React-19.3-0ea5e9.svg?logo=react)](https://react.dev/)
 
-**ChameleonSQL** es una plataforma web interactiva de código abierto (*Open Source*, Licencia MIT) diseñada para evaluar, experimentar y aprender los fundamentos del modelo relacional. Permite ejecutar de forma unificada expresiones formales en **5 lenguajes relacionales** sobre bases de datos con datos ficticios reales:
+**SandboxSQL** es una plataforma web interactiva de código abierto (*Open Source*, Licencia MIT) diseñada para evaluar, experimentar y aprender los fundamentos del modelo relacional. Permite ejecutar de forma unificada expresiones formales en **5 lenguajes relacionales** sobre bases de datos con datos ficticios reales:
 
 1. **Álgebra Relacional (`RA`)** — $\sigma, \pi, \rho, \bowtie, \bowtie(\theta), \cup, \cap, -, \times, \div, ⟕, ⟖, ⟗$ (con sintaxis limpia sin guiones bajos: `σ(...)`, `π(...)`, `ρ(...)`).
 2. **Cálculo Relacional de Tuplas (`TRC`)** — $\{ t \mid P(t) \}$ con cuantificadores existenciales y universales ($\exists, \forall$).
@@ -16,9 +16,9 @@
 
 ---
 
-## 🦎 Identidad Visual y Diseño Minimalista
+## 📦 Identidad Visual y Diseño Minimalista
 
-- **Isotipo Oficial ChameleonSQL:** El camaleón verde sobre el cilindro/tambor clásico de base de datos relacional de tres niveles, con detalles en azul y esmeralda.
+- **Isotipo Oficial SandboxSQL:** Un arenero minimalista (*sandbox*) con el cilindro clásico de base de datos relacional en su interior, representando experimentación segura e inmediata.
 - **Landing Page Moderna:** Página de bienvenida interactiva de última generación con estética *glow* minimalista, inspirada en plataformas modernas de producto:
   - Hero interactivo con previsualización en vivo de consultas relacionales.
   - Pestañas interactivas para explorar los 5 paradigmas (RA, TRC, DRC, SQL DML, SQL DDL).
@@ -26,8 +26,8 @@
   - Sección bibliográfica destacada con el libro oficial *Fundamentos de Bases de Datos* (6.ª Edición) de Silberschatz, Korth y Sudarshan.
   - Perfil del autor: Román Maldonado (desarrollador de software y estudiante de Ciencias de la Computación).
 - **Paleta de Colores de Alto Rendimiento:**
-  - **Modo Oscuro (*Pure Black*):** Fondo negro absoluto (`#000000`) sin tintes azulados ni violetas, garantizando el máximo contraste, elegancia y ahorro energético en pantallas OLED.
-  - **Modo Claro:** Fondo blanco neutro pulcro con botones, acentos y detalles interactivos en verde camaleón (`#10b981` / `emerald-600`).
+  - **Modo Oscuro (*Midnight Black & Deep Navy*):** Fondo negro profundo y azul oscuro (`#020617` / `#071022`) con acentos en azul cielo (`#38bdf8`), logrando contraste superior y estética técnica moderna.
+  - **Modo Claro (*White & Sky Blue*):** Fondo blanco pulcro con superficies y detalles interactivos en celeste (`#0ea5e9` / `sky-500`).
 - **Simplicidad de Uso:** Transición fluida entre la Landing Page y el Sandbox Interactivo con un solo clic.
 
 ---
@@ -113,8 +113,8 @@ ALTER TABLE Articulo ADD COLUMN observacion VARCHAR DEFAULT 'Verificado';
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/usuario/chameleonsql.git
-cd chameleonsql
+git clone https://github.com/usuario/sandboxsql.git
+cd sandboxsql
 
 # 2. Instalar dependencias
 npm install

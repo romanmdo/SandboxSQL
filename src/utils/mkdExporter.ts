@@ -39,9 +39,9 @@ export function generateSingleQueryMkd(
   const dateStr = new Date(result.timestamp).toLocaleString('es-AR');
 
   const lines: string[] = [
-    `# ${customTitle || 'Reporte de Consulta — ChameleonSQL'}`,
+    `# ${customTitle || 'Reporte de Consulta — SandboxSQL'}`,
     '',
-    `- **Sistema:** ChameleonSQL (Open Source · Zero-Auth)`,
+    `- **Sistema:** SandboxSQL (Open Source · Zero-Auth)`,
     `- **Esquema de Datos:** ${presetName}`,
     `- **Paradigma / Lenguaje:** ${langMeta.label} (\`${result.language}\`)`,
     `- **Fecha de Evaluación:** ${dateStr}`,
@@ -127,7 +127,7 @@ export function generateSingleQueryMkd(
     lines.push(`- **${t.name}** (${t.rows.length} tuplas): \`(${schemaCols})\``);
   }
 
-  lines.push('', '_Generado automáticamente por **ChameleonSQL** — Archivo `.mkd`._', '');
+  lines.push('', '_Generado automáticamente por **SandboxSQL** — Archivo `.mkd`._', '');
   return lines.join('\n');
 }
 
@@ -138,9 +138,9 @@ export function generateNotebookMkd(
 ): string {
   const nowStr = new Date().toLocaleString('es-AR');
   const lines: string[] = [
-    '# Cuaderno de Consultas Relacionales — ChameleonSQL',
+    '# Cuaderno de Consultas Relacionales — SandboxSQL',
     '',
-    `- **Generado por:** ChameleonSQL (Sin sesión requerida · Open Source)`,
+    `- **Generado por:** SandboxSQL (Sin sesión requerida · Open Source)`,
     `- **Esquema Base:** ${presetName}`,
     `- **Fecha de Exportación:** ${nowStr}`,
     `- **Total de Consultas Exportadas:** ${entries.length}`,
@@ -193,14 +193,14 @@ export function generateNotebookMkd(
     lines.push('---', '');
   });
 
-  lines.push('_Exportado en formato `.mkd` desde **ChameleonSQL** (Open Source)._', '');
+  lines.push('_Exportado en formato `.mkd` desde **SandboxSQL** (Open Source)._', '');
   return lines.join('\n');
 }
 
 export function downloadMkdFile(content: string, filename: string): void {
   const cleanName = filename.trim().endsWith('.mkd')
     ? filename.trim()
-    : `${filename.trim() || 'chameleonsql-export'}.mkd`;
+    : `${filename.trim() || 'sandboxsql-export'}.mkd`;
 
   const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);

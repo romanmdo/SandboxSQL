@@ -26,8 +26,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { DATABASE_PRESETS } from './data/presets.ts';
-import { evaluateChameleonQuery, LANGUAGE_METADATA } from './engine/index.ts';
-import { ChameleonLogo } from './components/ChameleonLogo.tsx';
+import { evaluateSandboxQuery, LANGUAGE_METADATA } from './engine/index.ts';
+import { SandboxLogo } from './components/SandboxLogo.tsx';
 import { LandingPage } from './components/LandingPage.tsx';
 import { DocumentationView } from './components/DocumentationView.tsx';
 import { MkdExportModal } from './components/MkdExportModal.tsx';
@@ -66,7 +66,7 @@ function clonePresetTables(presetId: string): RelationTable[] {
 export default function App() {
   // Theme: Light or Dark (Pure black in dark mode)
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('chameleonsql_theme');
+    const saved = localStorage.getItem('sandboxsql_theme');
     if (saved === 'dark' || saved === 'light') return saved;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
@@ -79,7 +79,7 @@ export default function App() {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('chameleonsql_theme', theme);
+    localStorage.setItem('sandboxsql_theme', theme);
   }, [theme]);
 
   const toggleTheme = () => {
@@ -190,7 +190,7 @@ export default function App() {
 
   // Evaluate initial query on mount
   useEffect(() => {
-    const initialRes = evaluateChameleonQuery(activeQuery, language, tables);
+    const initialRes = evaluateSandboxQuery(activeQuery, language, tables);
     setResult(initialRes);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -218,7 +218,7 @@ export default function App() {
     if (firstSample) {
       setLanguage(firstSample.language);
       setActiveQuery(firstSample.query);
-      const res = evaluateChameleonQuery(firstSample.query, firstSample.language, cloned);
+      const res = evaluateSandboxQuery(firstSample.query, firstSample.language, cloned);
       setResult(res);
     }
     showToast(`Base de datos: ${preset.name}`);
@@ -238,7 +238,7 @@ export default function App() {
     const sample = currentPreset.sampleQueries.find((s) => s.language === nextLang);
     if (sample) {
       setActiveQuery(sample.query);
-      const res = evaluateChameleonQuery(sample.query, nextLang, tables);
+      const res = evaluateSandboxQuery(sample.query, nextLang, tables);
       setResult(res);
       if (res.mutatedDatabase) {
         setTables(res.mutatedDatabase);
@@ -251,7 +251,7 @@ export default function App() {
   const handleEvaluate = (customQuery?: string, customLang?: QueryLanguage) => {
     const q = customQuery ?? activeQuery;
     const l = customLang ?? language;
-    const evalRes = evaluateChameleonQuery(q, l, tables);
+    const evalRes = evaluateSandboxQuery(q, l, tables);
     setResult(evalRes);
 
     if (evalRes.mutatedDatabase) {
@@ -317,7 +317,7 @@ export default function App() {
 
   const handleSaveToNotebook = () => {
     if (!activeQuery.trim()) return;
-    const currentEval = result ?? evaluateChameleonQuery(activeQuery, language, tables);
+    const currentEval = result ?? evaluateSandboxQuery(activeQuery, language, tables);
     const newEntry: SavedQueryEntry = {
       id: `sq-${Date.now()}`,
       title: `${LANGUAGE_METADATA[language].shortLabel} · ${selectedTableName || currentPreset.name}`,
@@ -364,14 +364,14 @@ export default function App() {
   };
 
   const handleQuickDownloadMkd = () => {
-    const activeResult = result ?? evaluateChameleonQuery(activeQuery, language, tables);
+    const activeResult = result ?? evaluateSandboxQuery(activeQuery, language, tables);
     const content = generateSingleQueryMkd(
       activeResult,
       currentPreset.name,
       tables,
-      `ChameleonSQL (${LANGUAGE_METADATA[language].label})`
+      `SandboxSQL (${LANGUAGE_METADATA[language].label})`
     );
-    downloadMkdFile(content, `chameleonsql-${language.toLowerCase()}.mkd`);
+    downloadMkdFile(content, `sandboxsql-${language.toLowerCase()}.mkd`);
     showToast('Archivo .mkd descargado');
   };
 
@@ -490,17 +490,17 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-black text-neutral-900 dark:text-neutral-100 flex flex-col font-sans transition-colors duration-150">
+    <div className="min-h-screen bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-black px-4 py-2.5 rounded-xl shadow-2xl border border-neutral-700 dark:border-neutral-300 text-xs font-semibold animate-in fade-in slide-in-from-bottom-3 duration-200">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+          <CheckCircle2 className="w-4 h-4 text-sky-400 dark:text-sky-600" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Modern High-End Studio Header */}
-      <header className="sticky top-0 z-30 border-b border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-black/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-sky-100 dark:border-slate-800 bg-white/95 dark:bg-[#020617]/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           {/* Brand & Home */}
           <div className="flex items-center gap-3">
@@ -510,15 +510,15 @@ export default function App() {
               className="flex items-center gap-2.5 group cursor-pointer"
               title="Volver a la página principal y apuntes teóricos"
             >
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center p-1 shadow-xs group-hover:border-emerald-500/50 transition">
-                <ChameleonLogo className="w-full h-full" />
+              <div className="w-8 h-8 rounded-lg bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 flex items-center justify-center p-1 shadow-xs group-hover:border-sky-500/50 transition">
+                <SandboxLogo className="w-full h-full" />
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-sm tracking-tight text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
-                  ChameleonSQL
+                <span className="font-extrabold text-sm tracking-tight text-neutral-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
+                  SandboxSQL
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
                   <span>En memoria</span>
                 </span>
               </div>
@@ -526,7 +526,7 @@ export default function App() {
           </div>
 
           {/* Segmented Language Switcher (Desktop) */}
-          <nav className="hidden md:flex items-center p-1 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs gap-1">
+          <nav className="hidden md:flex items-center p-1 bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-xl text-xs gap-1">
             {LANGUAGES.map((l) => {
               const isSelected = language === l.id;
               return (
@@ -536,7 +536,7 @@ export default function App() {
                   onClick={() => handleLanguageChange(l.id)}
                   className={`px-3 py-1 rounded-lg transition font-medium flex items-center gap-1.5 ${
                     isSelected
-                      ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black shadow-xs font-semibold'
+                      ? 'bg-sky-600 text-white dark:bg-sky-500 dark:text-black shadow-xs font-semibold'
                       : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
                   }`}
                 >
@@ -554,7 +554,7 @@ export default function App() {
                 aria-label="Seleccionar base de datos de actividades prácticas"
                 value={presetId}
                 onChange={(e) => handlePresetChange(e.target.value)}
-                className="appearance-none pl-2.5 pr-7 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 focus:outline-none focus:border-emerald-500 cursor-pointer transition max-w-[150px] sm:max-w-[210px] truncate"
+                className="appearance-none pl-2.5 pr-7 py-1.5 rounded-lg bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:border-sky-500/50 dark:hover:border-sky-500/50 focus:outline-none focus:border-sky-500 cursor-pointer transition max-w-[150px] sm:max-w-[210px] truncate"
               >
                 {Array.from(new Set(DATABASE_PRESETS.map((p) => p.category ?? 'General'))).map((category) => (
                   <optgroup
@@ -605,7 +605,7 @@ export default function App() {
               title="Exportar consultas a Markdown (.mkd)"
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 transition"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Download className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
               <span className="hidden sm:inline">.mkd</span>
             </button>
 
@@ -616,7 +616,7 @@ export default function App() {
               title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               className="p-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 transition"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-emerald-400" /> : <Moon className="w-4 h-4 text-neutral-700" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-sky-400" /> : <Moon className="w-4 h-4 text-neutral-700" />}
             </button>
           </div>
         </div>
@@ -632,7 +632,7 @@ export default function App() {
                 onClick={() => handleLanguageChange(l.id)}
                 className={`px-2.5 py-1 rounded-md whitespace-nowrap font-medium transition ${
                   isSelected
-                    ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black font-semibold'
+                    ? 'bg-sky-600 text-white dark:bg-sky-500 dark:text-black font-semibold'
                     : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400'
                 }`}
               >
@@ -648,7 +648,7 @@ export default function App() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* LEFT: Schema & Tables Explorer Sidebar */}
           <aside className="lg:col-span-3 space-y-3">
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-3.5 shadow-xs">
+            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-3.5 shadow-xs">
               {/* Header with table and tuple counts */}
               <div className="flex items-center justify-between mb-2 px-1">
                 <div className="flex items-center gap-1.5">
@@ -663,7 +663,7 @@ export default function App() {
                   type="button"
                   onClick={handleResetDatabase}
                   title="Restaurar datos originales de la base de datos"
-                  className="inline-flex items-center gap-1 text-[11px] text-neutral-500 hover:text-emerald-600 dark:text-neutral-400 dark:hover:text-emerald-400 transition"
+                  className="inline-flex items-center gap-1 text-[11px] text-neutral-500 hover:text-sky-600 dark:text-neutral-400 dark:hover:text-sky-400 transition"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Restaurar</span>
@@ -678,7 +678,7 @@ export default function App() {
                   placeholder="Buscar tabla o atributo..."
                   value={tableSearch}
                   onChange={(e) => setTableSearch(e.target.value)}
-                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-emerald-500 transition"
+                  className="w-full pl-8 pr-7 py-1.5 text-xs rounded-xl bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 text-neutral-800 dark:text-neutral-200 placeholder-neutral-400 focus:outline-none focus:border-sky-500 transition"
                 />
                 {tableSearch && (
                   <button
@@ -707,7 +707,7 @@ export default function App() {
                         key={t.name}
                         className={`rounded-xl transition border ${
                           isSelected
-                            ? 'bg-emerald-50/50 dark:bg-neutral-900/80 border-emerald-500/40 dark:border-emerald-500/50'
+                            ? 'bg-sky-50/50 dark:bg-neutral-900/80 border-sky-500/40 dark:border-sky-500/50'
                             : 'bg-neutral-50/50 dark:bg-neutral-900/30 border-neutral-200/60 dark:border-neutral-800/60 hover:border-neutral-300 dark:hover:border-neutral-700'
                         }`}
                       >
@@ -737,7 +737,7 @@ export default function App() {
                             <Table2
                               className={`w-3.5 h-3.5 shrink-0 ${
                                 isSelected
-                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  ? 'text-sky-600 dark:text-sky-400'
                                   : 'text-neutral-400'
                               }`}
                             />
@@ -762,7 +762,7 @@ export default function App() {
                               type="button"
                               onClick={() => handleQuickExperimentTable(t)}
                               title={`Experimentar sobre '${t.name}' en ${langMeta.shortLabel}`}
-                              className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black transition"
+                              className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-600 hover:bg-sky-700 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-black transition"
                             >
                               Probar
                             </button>
@@ -779,7 +779,7 @@ export default function App() {
                                   type="button"
                                   onClick={() => handleInsertText(c.name)}
                                   title={`Insertar columna '${c.name}' (${c.type})`}
-                                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 text-[10px] font-mono text-neutral-700 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/50 transition group"
+                                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 text-[10px] font-mono text-neutral-700 dark:text-neutral-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/50 transition group"
                                 >
                                   {c.primaryKey && (
                                     <Key className="w-2.5 h-2.5 text-amber-500 shrink-0" />
@@ -804,7 +804,7 @@ export default function App() {
           {/* RIGHT: Studio Query Editor & Results Area */}
           <section className="lg:col-span-9 space-y-4">
             {/* Elevated Code Editor Card */}
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-4 shadow-xs space-y-3">
+            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs space-y-3">
               {/* Editor Top Bar: Symbols, Utilities & Examples */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-150 dark:border-neutral-850 pb-2.5">
                 {/* Horizontal Symbols Chips */}
@@ -818,7 +818,7 @@ export default function App() {
                       type="button"
                       onClick={() => handleInsertText(s.insert)}
                       title={s.title}
-                      className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-emerald-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 border border-transparent font-mono text-xs font-semibold shrink-0 transition"
+                      className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-900 hover:bg-sky-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40 border border-transparent font-mono text-xs font-semibold shrink-0 transition"
                     >
                       {s.symbol}
                     </button>
@@ -835,7 +835,7 @@ export default function App() {
                     className="p-1 rounded-md text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition"
                   >
                     {copiedQuery ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                      <Check className="w-3.5 h-3.5 text-sky-500" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -856,7 +856,7 @@ export default function App() {
                     type="button"
                     onClick={handleRestoreSampleCode}
                     title="Restaurar consulta de ejemplo"
-                    className="p-1 rounded-md text-neutral-500 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition"
+                    className="p-1 rounded-md text-neutral-500 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-800 transition"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -869,13 +869,13 @@ export default function App() {
                         onClick={() => setIsSamplesOpen((prev) => !prev)}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition"
                       >
-                        <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                        <Sparkles className="w-3 h-3 text-sky-600 dark:text-sky-400" />
                         <span>Ejemplos</span>
                         <ChevronDown className="w-3 h-3 text-neutral-400" />
                       </button>
 
                       {isSamplesOpen && (
-                        <div className="absolute right-0 top-full mt-1.5 w-80 bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-2xl z-40 p-1.5 space-y-1">
+                        <div className="absolute right-0 top-full mt-1.5 w-80 bg-white dark:bg-[#071022] border border-sky-200 dark:border-slate-800 rounded-xl shadow-2xl z-40 p-1.5 space-y-1">
                           <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400 border-b border-neutral-100 dark:border-neutral-850">
                             Consultas de Ejemplo ({langMeta.shortLabel})
                           </div>
@@ -888,12 +888,12 @@ export default function App() {
                                 handleEvaluate(sq.query, language);
                                 setIsSamplesOpen(false);
                               }}
-                              className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-emerald-50/60 dark:hover:bg-neutral-900 text-xs text-neutral-700 dark:text-neutral-300 transition"
+                              className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-sky-50/60 dark:hover:bg-neutral-900 text-xs text-neutral-700 dark:text-neutral-300 transition"
                             >
                               <p className="font-semibold text-neutral-900 dark:text-white">
                                 {sq.title}
                               </p>
-                              <p className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 truncate mt-0.5">
+                              <p className="font-mono text-[10px] text-sky-600 dark:text-sky-400 truncate mt-0.5">
                                 {sq.query}
                               </p>
                             </button>
@@ -906,11 +906,11 @@ export default function App() {
               </div>
 
               {/* Code Textarea with Line Numbers Gutter */}
-              <div className="flex border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-neutral-50 dark:bg-black focus-within:border-emerald-500 dark:focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500/20 transition">
+              <div className="flex border border-sky-200/80 dark:border-slate-800 rounded-xl overflow-hidden bg-sky-50/40 dark:bg-[#020617] focus-within:border-sky-500 dark:focus-within:border-sky-400 focus-within:ring-1 focus-within:ring-sky-500/25 transition">
                 {/* Line numbers gutter */}
                 <div
                   aria-hidden="true"
-                  className="py-3 px-2 bg-neutral-100/70 dark:bg-neutral-900/60 select-none text-right font-mono text-xs text-neutral-400 dark:text-neutral-600 border-r border-neutral-200 dark:border-neutral-800 shrink-0 min-w-[2.25rem] leading-relaxed"
+                  className="py-3 px-2 bg-sky-100/50 dark:bg-[#081226] select-none text-right font-mono text-xs text-slate-400 dark:text-slate-600 border-r border-sky-200/70 dark:border-slate-800 shrink-0 min-w-[2.25rem] leading-relaxed"
                 >
                   {Array.from({ length: editorLines }).map((_, i) => (
                     <div key={i}>{i + 1}</div>
@@ -972,7 +972,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleEvaluate()}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-xs font-bold shadow-md shadow-emerald-500/20 transition transform active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-black text-xs font-bold shadow-md shadow-sky-500/20 transition transform active:scale-95"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Evaluar</span>
@@ -982,16 +982,16 @@ export default function App() {
             </div>
 
             {/* Results & Inspection Section */}
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl overflow-hidden shadow-xs">
+            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl overflow-hidden shadow-xs">
               {/* Tab Header */}
-              <div className="px-4 py-2 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-black/60 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-4 py-2 border-b border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#040c1c] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1 text-xs">
                   <button
                     type="button"
                     onClick={() => setResultTab('table')}
                     className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'table'
-                        ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
+                        ? 'bg-white dark:bg-neutral-900 text-sky-600 dark:text-sky-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
                     }`}
                   >
@@ -1003,7 +1003,7 @@ export default function App() {
                     onClick={() => setResultTab('steps')}
                     className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'steps'
-                        ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
+                        ? 'bg-white dark:bg-neutral-900 text-sky-600 dark:text-sky-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
                     }`}
                   >
@@ -1015,7 +1015,7 @@ export default function App() {
                     onClick={() => setResultTab('equivalences')}
                     className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'equivalences'
-                        ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
+                        ? 'bg-white dark:bg-neutral-900 text-sky-600 dark:text-sky-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
                     }`}
                   >
@@ -1027,7 +1027,7 @@ export default function App() {
                     onClick={() => setResultTab('inspect')}
                     className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'inspect'
-                        ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
+                        ? 'bg-white dark:bg-neutral-900 text-sky-600 dark:text-sky-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
                     }`}
                   >
@@ -1039,7 +1039,7 @@ export default function App() {
                     onClick={() => setResultTab('notebook')}
                     className={`px-3 py-1.5 rounded-lg font-medium transition ${
                       resultTab === 'notebook'
-                        ? 'bg-white dark:bg-neutral-900 text-emerald-600 dark:text-emerald-400 shadow-xs font-semibold'
+                        ? 'bg-white dark:bg-neutral-900 text-sky-600 dark:text-sky-400 shadow-xs font-semibold'
                         : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
                     }`}
                   >
@@ -1052,7 +1052,7 @@ export default function App() {
                     <span
                       className={
                         result.success
-                          ? 'text-emerald-600 dark:text-emerald-400 font-sans font-semibold'
+                          ? 'text-sky-600 dark:text-sky-400 font-sans font-semibold'
                           : 'text-rose-600 dark:text-rose-400 font-sans font-semibold'
                       }
                     >
@@ -1065,7 +1065,7 @@ export default function App() {
                       type="button"
                       onClick={handleQuickDownloadMkd}
                       title="Descargar esta consulta en .mkd"
-                      className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline font-sans transition"
+                      className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:underline font-sans transition"
                     >
                       <Download className="w-3 h-3" />
                       <span>.mkd</span>
@@ -1111,7 +1111,7 @@ export default function App() {
                                 placeholder="Filtrar tuplas en resultado..."
                                 value={resultSearch}
                                 onChange={(e) => setResultSearch(e.target.value)}
-                                className="pl-7 pr-6 py-1 text-xs rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-emerald-500 w-48 sm:w-56 transition"
+                                className="pl-7 pr-6 py-1 text-xs rounded-lg bg-sky-50/70 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-sky-500 w-48 sm:w-56 transition"
                               />
                               {resultSearch && (
                                 <button
@@ -1159,7 +1159,7 @@ export default function App() {
                           <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
-                                <tr className="bg-neutral-50 dark:bg-black border-b border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 font-mono">
+                                <tr className="bg-sky-50/70 dark:bg-[#040c1c] border-b border-sky-100 dark:border-slate-800 text-neutral-600 dark:text-neutral-400 font-mono">
                                   <th className="px-3 py-2 text-neutral-400 dark:text-neutral-600 w-10">
                                     #
                                   </th>
@@ -1186,12 +1186,12 @@ export default function App() {
                                         <span className="text-[10px] text-neutral-400 font-normal">
                                           ({c.type})
                                         </span>
-                                        <span className="text-neutral-400 group-hover:text-emerald-500 transition">
+                                        <span className="text-neutral-400 group-hover:text-sky-500 transition">
                                           {sortColumn === c.name ? (
                                             sortDirection === 'asc' ? (
-                                              <ArrowUp className="w-3 h-3 text-emerald-500" />
+                                              <ArrowUp className="w-3 h-3 text-sky-500" />
                                             ) : (
-                                              <ArrowDown className="w-3 h-3 text-emerald-500" />
+                                              <ArrowDown className="w-3 h-3 text-sky-500" />
                                             )
                                           ) : (
                                             <ArrowUpDown className="w-2.5 h-2.5 opacity-40 group-hover:opacity-100" />
@@ -1233,7 +1233,7 @@ export default function App() {
                                               <span
                                                 className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
                                                   val
-                                                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                                    ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300'
                                                     : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400'
                                                 }`}
                                               >
@@ -1268,17 +1268,17 @@ export default function App() {
                       result.steps.map((step, idx) => (
                         <div
                           key={step.id}
-                          className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 text-xs space-y-1.5 hover:border-emerald-500/30 transition"
+                          className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5 hover:border-sky-500/30 transition"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold flex items-center justify-center">
+                              <span className="w-5 h-5 rounded-full bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 text-[10px] font-bold flex items-center justify-center">
                                 {idx + 1}
                               </span>
                               <span className="font-bold text-neutral-900 dark:text-white">
                                 {step.operation}
                               </span>
-                              <code className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-white dark:bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-200 dark:border-neutral-800">
+                              <code className="text-[11px] font-mono text-sky-600 dark:text-sky-400 bg-white dark:bg-neutral-900 px-1.5 py-0.5 rounded border border-neutral-200 dark:border-neutral-800">
                                 {step.expression}
                               </code>
                             </div>
@@ -1324,10 +1324,10 @@ export default function App() {
                         ].map((item) => (
                           <div
                             key={item.key}
-                            className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 space-y-2 flex flex-col justify-between"
+                            className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 space-y-2 flex flex-col justify-between"
                           >
                             <div className="space-y-1.5">
-                              <span className="font-bold text-emerald-600 dark:text-emerald-400 text-xs">
+                              <span className="font-bold text-sky-600 dark:text-sky-400 text-xs">
                                 {item.label}
                               </span>
                               <pre className="font-mono text-neutral-800 dark:text-neutral-200 bg-white dark:bg-neutral-950 p-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-x-auto text-[11px] leading-relaxed">
@@ -1346,7 +1346,7 @@ export default function App() {
                                 }}
                                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 text-[11px] font-semibold transition self-start"
                               >
-                                <Play className="w-3 h-3 fill-current text-emerald-600 dark:text-emerald-400" />
+                                <Play className="w-3 h-3 fill-current text-sky-600 dark:text-sky-400" />
                                 <span>Cargar en editor y probar</span>
                               </button>
                             )}
@@ -1373,7 +1373,7 @@ export default function App() {
                           onClick={() => setSelectedTableName(tbl.name)}
                           className={`px-2.5 py-1 rounded-lg text-xs font-mono transition ${
                             tbl.name === inspectedTable.name
-                              ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black font-semibold'
+                              ? 'bg-sky-600 text-white dark:bg-sky-500 dark:text-black font-semibold'
                               : 'bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
                           }`}
                         >
@@ -1397,7 +1397,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleQuickExperimentTable(inspectedTable)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black text-xs font-semibold transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-black text-xs font-semibold transition"
                       >
                         <Play className="w-3 h-3 fill-current" />
                         <span>Experimentar</span>
@@ -1407,7 +1407,7 @@ export default function App() {
                     <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
                       <table className="w-full text-left border-collapse font-mono text-xs">
                         <thead>
-                          <tr className="bg-neutral-50 dark:bg-black border-b border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
+                          <tr className="bg-sky-50/70 dark:bg-[#040c1c] border-b border-sky-100 dark:border-slate-800 text-neutral-600 dark:text-neutral-400">
                             {inspectedTable.columns.map((c) => (
                               <th key={c.name} className="px-3.5 py-2 font-medium whitespace-nowrap">
                                 <div className="flex items-center gap-1">
@@ -1435,7 +1435,7 @@ export default function App() {
                                     <span
                                       className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
                                         row[c.name]
-                                          ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                          ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300'
                                           : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400'
                                       }`}
                                     >
@@ -1471,7 +1471,7 @@ export default function App() {
                         onClick={handleDownloadNotebookMkd}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-800 text-xs font-semibold text-neutral-800 dark:text-neutral-200 transition"
                       >
-                        <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <Download className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                         <span>Exportar Cuaderno (.mkd)</span>
                       </button>
                     </div>
@@ -1485,11 +1485,11 @@ export default function App() {
                         {savedQueries.map((item) => (
                           <div
                             key={item.id}
-                            className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-emerald-500/40 transition"
+                            className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-sky-500/40 transition"
                           >
                             <div className="space-y-1 flex-1 min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-bold font-mono bg-sky-500/15 text-sky-600 dark:text-sky-400">
                                   {item.language}
                                 </span>
                                 <h5 className="font-semibold text-xs text-neutral-900 dark:text-white truncate">
@@ -1502,7 +1502,7 @@ export default function App() {
                                   })}
                                 </span>
                               </div>
-                              <p className="font-mono text-emerald-600 dark:text-emerald-400 text-[11px] truncate">
+                              <p className="font-mono text-sky-600 dark:text-sky-400 text-[11px] truncate">
                                 {item.query}
                               </p>
                               {item.notes && (
@@ -1521,7 +1521,7 @@ export default function App() {
                                   setResultTab('table');
                                   showToast('Consulta cargada en editor');
                                 }}
-                                className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-black text-xs font-semibold transition"
+                                className="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white dark:bg-sky-500 dark:hover:bg-sky-400 dark:text-black text-xs font-semibold transition"
                               >
                                 Cargar
                               </button>
@@ -1549,13 +1549,13 @@ export default function App() {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="border-t border-neutral-200 dark:border-neutral-800 py-3 text-center text-xs text-neutral-500 dark:text-neutral-500 flex flex-wrap items-center justify-center gap-3">
-        <span>ChameleonSQL · Sandbox Relacional · Licencia MIT</span>
+      <footer className="border-t border-sky-100 dark:border-slate-800 py-3 text-center text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-center gap-3">
+        <span>SandboxSQL · Sandbox Relacional · Licencia MIT</span>
         <span>·</span>
         <button
           type="button"
           onClick={navigateToLanding}
-          className="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold"
+          className="text-sky-600 dark:text-sky-400 hover:underline font-semibold"
         >
           Ver Landing Page y Teoría
         </button>
@@ -1574,12 +1574,12 @@ export default function App() {
       {/* Documentation Modal */}
       {isDocsOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black">
+          <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#040c1c]">
               <div className="flex items-center gap-2">
-                <ChameleonLogo className="w-5 h-5 text-neutral-900 dark:text-white" />
+                <SandboxLogo className="w-5 h-5 text-neutral-900 dark:text-white" />
                 <h3 className="font-semibold text-sm text-neutral-900 dark:text-white">
-                  Documentación y Sintaxis ChameleonSQL
+                  Documentación y Sintaxis SandboxSQL
                 </h3>
               </div>
               <button
@@ -1599,7 +1599,7 @@ export default function App() {
                     setTables(fresh);
                     setLanguage(lang);
                     setActiveQuery(q);
-                    setResult(evaluateChameleonQuery(q, lang, fresh));
+                    setResult(evaluateSandboxQuery(q, lang, fresh));
                   } else {
                     setLanguage(lang);
                     setActiveQuery(q);

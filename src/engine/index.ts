@@ -8,7 +8,7 @@ import { evaluateRelationalAlgebra } from './relationalAlgebra.ts';
 import { evaluateSQL } from './sqlEngine.ts';
 import { evaluateTupleCalculus } from './tupleCalculus.ts';
 
-export function evaluateChameleonQuery(
+export function evaluateSandboxQuery(
   query: string,
   language: QueryLanguage,
   tables: RelationTable[]
@@ -102,7 +102,7 @@ export const LANGUAGE_METADATA: Record<
     id: 'DRC',
     label: 'Cálculo Relacional de Dominios',
     shortLabel: 'Cálc. Dominios',
-    badgeColor: 'from-emerald-500 to-teal-600',
+    badgeColor: 'from-sky-500 to-blue-600',
     formulaSymbol: '{ <x₁, x₂> | P }',
     placeholder:
       '{ <cod, tit, depto> | ∃cred, cup (Curso(cod, tit, cred, depto, cup) ∧ cred = 6) }',

@@ -7,7 +7,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-neutral-50 text-neutral-900 dark:bg-black dark:text-neutral-100 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-150;
+    @apply bg-white text-slate-900 dark:bg-[#020617] dark:text-slate-100 antialiased selection:bg-sky-500 selection:text-white transition-colors duration-150;
   }
 }
 
@@ -22,20 +22,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.25);
+  background: rgba(14, 165, 233, 0.28);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.35);
+  background: rgba(56, 189, 248, 0.32);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.7);
+  background: rgba(14, 165, 233, 0.7);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(52, 211, 153, 0.85);
+  background: rgba(56, 189, 248, 0.8);
 }
 
 /* Scroll and entrance animations */
@@ -48,7 +48,7 @@
   }
 }
 
-@keyframes pulse-emerald {
+@keyframes pulse-sky {
   0%, 100% {
     opacity: 0.3;
     transform: scale(1);
@@ -73,7 +73,7 @@
 }
 
 .animate-pulse-glow {
-  animation: pulse-emerald 5s ease-in-out infinite;
+  animation: pulse-sky 5s ease-in-out infinite;
 }
 
 /* Scroll reveal helper classes */

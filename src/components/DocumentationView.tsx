@@ -36,10 +36,10 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Sidebar Nav */}
       <aside className="lg:col-span-3 space-y-3">
-        <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 shadow-sm">
+        <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 shadow-sm">
           <div className="flex items-center gap-2 text-neutral-900 dark:text-white font-semibold text-xs mb-2.5 px-1">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Guía ChameleonSQL</span>
+            <BookOpen className="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" />
+            <span>Guía SandboxSQL</span>
           </div>
           <nav className="space-y-1">
             {sections.map((sec) => {
@@ -51,7 +51,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   onClick={() => setActiveSection(sec.id)}
                   className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-left text-xs font-medium transition ${
                     isActive
-                      ? 'bg-emerald-600 dark:bg-emerald-500 text-white dark:text-black font-semibold shadow-xs'
+                      ? 'bg-sky-500 dark:bg-sky-500 text-white dark:text-slate-950 font-semibold shadow-xs'
                       : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-900'
                   }`}
                 >
@@ -63,27 +63,27 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
           </nav>
         </div>
 
-        <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 text-xs text-neutral-600 dark:text-neutral-400 space-y-1.5 shadow-sm">
+        <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 text-xs text-neutral-600 dark:text-neutral-400 space-y-1.5 shadow-sm">
           <p className="font-semibold text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+            <span className="w-2 h-2 rounded-full bg-sky-500 inline-block" />
             Sin registro ni servidor
           </p>
           <p className="text-[11px] leading-relaxed">
-            ChameleonSQL evalúa las expresiones en memoria en tu navegador. Puedes experimentar con datos ficticios y exportar tus consultas en archivos <code>.mkd</code>.
+            SandboxSQL evalúa las expresiones en memoria en tu navegador. Puedes experimentar con datos ficticios y exportar tus consultas en archivos <code>.mkd</code>.
           </p>
         </div>
       </aside>
 
       {/* Main Content */}
-      <div className="lg:col-span-9 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-sm space-y-5">
+      <div className="lg:col-span-9 bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-5">
         {activeSection === 'overview' && (
           <div className="space-y-5">
             <div>
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 mb-2">
-                ChameleonSQL · Open Source
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/70 mb-2">
+                SandboxSQL · Open Source
               </span>
               <h2 className="text-lg font-bold text-neutral-900 dark:text-white">
-                ChameleonSQL: Motor de Evaluación Relacional Multi-Paradigma
+                SandboxSQL: Motor de Evaluación Relacional Multi-Paradigma
               </h2>
               <p className="text-neutral-600 dark:text-neutral-300 text-xs mt-1.5 leading-relaxed">
                 Diseñado para la experimentación, estudio y verificación de los cinco formalismos del Modelo Relacional:
@@ -92,7 +92,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-3.5">
+              <div className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-3.5">
                 <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   Álgebra Relacional
                 </h3>
@@ -101,7 +101,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   <code>σ, π, ρ, ⋈, ∪, ∩, −, ×, ÷</code>) sin necesidad de guiones bajos.
                 </p>
               </div>
-              <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-3.5">
+              <div className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-3.5">
                 <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   Cálculo Relacional
                 </h3>
@@ -110,7 +110,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   <code>TRC</code> y <code>DRC</code>).
                 </p>
               </div>
-              <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-3.5">
+              <div className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-3.5">
                 <h3 className="text-neutral-900 dark:text-white font-semibold text-xs mb-1">
                   SQL Estándar (DML / DDL)
                 </h3>
@@ -120,13 +120,13 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/60 space-y-2">
+            <div className="p-4 rounded-xl border border-sky-100 dark:border-slate-800 bg-sky-50/40 dark:bg-[#0b162c]/70 space-y-2">
               <h4 className="font-semibold text-xs text-neutral-900 dark:text-white">
                 Teorema de Completitud de Codd
               </h4>
               <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
                 Edgar F. Codd demostró que el Álgebra Relacional básica y el Cálculo Relacional de primer orden seguro
-                poseen el mismo poder expresivo formal. ChameleonSQL traduce automáticamente entre ambos mundos y SQL.
+                poseen el mismo poder expresivo formal. SandboxSQL traduce automáticamente entre ambos mundos y SQL.
               </p>
             </div>
           </div>
@@ -144,7 +144,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden">
-                <thead className="bg-neutral-100 dark:bg-neutral-900 font-semibold text-neutral-800 dark:text-neutral-200">
+                <thead className="bg-sky-50/70 dark:bg-[#0b162c] font-semibold text-neutral-800 dark:text-neutral-200">
                   <tr>
                     <th className="p-2 border-b border-neutral-200 dark:border-neutral-800">Operador</th>
                     <th className="p-2 border-b border-neutral-200 dark:border-neutral-800">Sintaxis Limpia</th>
@@ -153,37 +153,37 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                 </thead>
                 <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 font-mono text-[11px]">
                   <tr>
-                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">σ Selección</td>
+                    <td className="p-2 font-bold text-sky-600 dark:text-sky-400">σ Selección</td>
                     <td className="p-2">σ(condición)(R)</td>
                     <td className="p-2 font-sans">Filtra tuplas que cumplen el predicado booleano</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">π Proyección</td>
+                    <td className="p-2 font-bold text-sky-600 dark:text-sky-400">π Proyección</td>
                     <td className="p-2">π(col1, col2)(R)</td>
                     <td className="p-2 font-sans">Extrae columnas y elimina tuplas duplicadas</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">ρ Renombrar</td>
+                    <td className="p-2 font-bold text-sky-600 dark:text-sky-400">ρ Renombrar</td>
                     <td className="p-2">ρ(NuevoNombre)(R)</td>
                     <td className="p-2 font-sans">Rebautiza la relación o sus atributos</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">⋈ Join Natural</td>
+                    <td className="p-2 font-bold text-sky-600 dark:text-sky-400">⋈ Join Natural</td>
                     <td className="p-2">R ⋈ S</td>
                     <td className="p-2 font-sans">Combina tuplas con valores idénticos en atributos comunes</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">⋈ Theta Join</td>
+                    <td className="p-2 font-bold text-sky-600 dark:text-sky-400">⋈ Theta Join</td>
                     <td className="p-2">R ⋈(condición) S</td>
                     <td className="p-2 font-sans">Reunión condicionada por una expresión explícita</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">∪, ∩, − Conjuntos</td>
+                    <td className="p-2 font-bold text-sky-600 dark:text-sky-400">∪, ∩, − Conjuntos</td>
                     <td className="p-2">R ∪ S, R ∩ S, R − S</td>
                     <td className="p-2 font-sans">Unión, Intersección y Diferencia de esquemas compatibles</td>
                   </tr>
                   <tr>
-                    <td className="p-2 font-bold text-emerald-600 dark:text-emerald-400">÷ División</td>
+                    <td className="p-2 font-bold text-sky-600 dark:text-sky-400">÷ División</td>
                     <td className="p-2">R ÷ S</td>
                     <td className="p-2 font-sans">Encuentra elementos de R asociados a TODOS los elementos de S</td>
                   </tr>
@@ -207,7 +207,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -215,7 +215,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   </div>
                   <button
                     onClick={() => onTryExample('RA', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-[11px] font-semibold shrink-0 transition"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     Probar
@@ -256,7 +256,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -264,7 +264,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   </div>
                   <button
                     onClick={() => onTryExample('TRC', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-[11px] font-semibold shrink-0 transition"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     Probar
@@ -300,7 +300,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -308,7 +308,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   </div>
                   <button
                     onClick={() => onTryExample('DRC', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-[11px] font-semibold shrink-0 transition"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     Probar
@@ -344,7 +344,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -352,7 +352,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   </div>
                   <button
                     onClick={() => onTryExample('SQL_DML', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-[11px] font-semibold shrink-0 transition"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     Probar
@@ -388,7 +388,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
               ].map((ex, i) => (
                 <div
                   key={i}
-                  className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                  className="bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="overflow-hidden">
                     <p className="font-medium text-neutral-800 dark:text-neutral-200">{ex.title}</p>
@@ -396,7 +396,7 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
                   </div>
                   <button
                     onClick={() => onTryExample('SQL_DDL', ex.query, ex.presetId)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black text-[11px] font-semibold shrink-0 transition"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-[11px] font-semibold shrink-0 transition"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     Probar
@@ -424,14 +424,14 @@ export const DocumentationView: React.FC<DocumentationViewProps> = ({ onTryExamp
             <h2 className="text-base font-bold text-neutral-900 dark:text-white">
               7. Bibliografía Oficial de Cátedra
             </h2>
-            <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
+            <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-xl bg-sky-50/50 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800">
               <img
                 src="/silberschatz_book.jpg"
                 alt="Fundamentos de Bases de Datos"
                 className="w-32 rounded-lg shadow-md border border-neutral-200 dark:border-neutral-700 shrink-0"
               />
               <div className="space-y-2 text-xs">
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">
                   Texto Canónico
                 </span>
                 <h3 className="font-bold text-sm text-neutral-900 dark:text-white">

@@ -14,7 +14,7 @@ import {
   User,
   Zap,
 } from 'lucide-react';
-import { ChameleonLogo } from './ChameleonLogo.tsx';
+import { SandboxLogo } from './SandboxLogo.tsx';
 import { ScrollReveal, AnimatedCounter } from './ScrollReveal.tsx';
 
 interface LandingPageProps {
@@ -47,33 +47,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   }, []);
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-black text-neutral-900 dark:text-neutral-100 flex flex-col font-sans transition-colors duration-150 selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-white dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-150 selection:bg-sky-500 selection:text-white">
       {/* Scroll Progress Bar at very top */}
       <div
-        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-300 z-50 transition-all duration-75"
+        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-sky-500 via-sky-400 to-cyan-300 z-50 transition-all duration-75"
         style={{ width: `${scrollProgress}%` }}
       />
 
       {/* Glow Ambient Top Light Effect (Inspiración en maquetas modernas) */}
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[360px] bg-emerald-500/10 dark:bg-emerald-500/15 blur-[120px] rounded-full pointer-events-none -z-10 animate-pulse-glow" />
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[360px] bg-sky-400/20 dark:bg-blue-600/20 blur-[120px] rounded-full pointer-events-none -z-10 animate-pulse-glow" />
 
       {/* Modern Sticky Navigation */}
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'border-b border-neutral-200/90 dark:border-neutral-850/90 bg-white/90 dark:bg-black/90 shadow-sm backdrop-blur-md py-0'
+            ? 'border-b border-sky-100 dark:border-slate-800/90 bg-white/90 dark:bg-[#020617]/90 shadow-sm backdrop-blur-md py-0'
             : 'border-b border-transparent bg-transparent py-1'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center shadow-xs p-1">
-              <ChameleonLogo className="w-full h-full" />
+            <div className="w-9 h-9 rounded-xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 flex items-center justify-center shadow-xs p-1">
+              <SandboxLogo className="w-full h-full" />
             </div>
             <div>
               <span className="font-extrabold text-base tracking-tight text-neutral-900 dark:text-white flex items-center gap-1.5">
-                ChameleonSQL
+                SandboxSQL
               </span>
               <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium -mt-0.5 hidden sm:block">
                 Relational Studio
@@ -83,19 +83,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Center Navigation Links */}
           <nav className="hidden lg:flex items-center gap-6 text-xs font-medium text-neutral-600 dark:text-neutral-400">
-            <a href="#sistema" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+            <a href="#sistema" className="hover:text-sky-600 dark:hover:text-sky-400 transition">
               El Sistema
             </a>
-            <a href="#lenguajes" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+            <a href="#lenguajes" className="hover:text-sky-600 dark:hover:text-sky-400 transition">
               5 Lenguajes
             </a>
-            <a href="#teoria" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+            <a href="#teoria" className="hover:text-sky-600 dark:hover:text-sky-400 transition">
               Apuntes Teóricos
             </a>
-            <a href="#bibliografia" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+            <a href="#bibliografia" className="hover:text-sky-600 dark:hover:text-sky-400 transition">
               Bibliografía
             </a>
-            <a href="#sobre-mi" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+            <a href="#sobre-mi" className="hover:text-sky-600 dark:hover:text-sky-400 transition">
               Sobre el Creador
             </a>
           </nav>
@@ -109,14 +109,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
               className="p-2 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 transition"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-emerald-400" /> : <Moon className="w-4 h-4 text-neutral-700" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-sky-400" /> : <Moon className="w-4 h-4 text-neutral-700" />}
             </button>
 
             {/* Studio Launch CTA */}
             <button
               type="button"
               onClick={onOpenStudio}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-semibold text-xs shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/30 transition transform active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-black font-semibold text-xs shadow-md shadow-sky-500/20 hover:shadow-sky-500/30 transition transform active:scale-95"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Abrir Sandbox</span>
@@ -131,10 +131,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="text-center max-w-3xl mx-auto space-y-6">
             {/* Pill Announcement Badge */}
             <ScrollReveal direction="down" delayMs={50}>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-400 text-xs font-semibold backdrop-blur-sm">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Sandbox Relacional Interactivo de Código Abierto</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
               </div>
             </ScrollReveal>
 
@@ -142,7 +142,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <ScrollReveal direction="up" delayMs={100}>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
                 Domina los fundamentos del <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 dark:from-emerald-400 dark:via-emerald-300 dark:to-teal-200">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-400 dark:from-sky-300 dark:via-sky-400 dark:to-blue-400">
                   Modelo Relacional y SQL
                 </span>
               </h1>
@@ -161,7 +161,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenStudio}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform hover:-translate-y-0.5 active:scale-95"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-sky-500/25 transition transform hover:-translate-y-0.5 active:scale-95"
                 >
                   <span>Probar Sandbox Ahora</span>
                   <ArrowRight className="w-4 h-4" />
@@ -169,9 +169,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 <a
                   href="#teoria"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 font-semibold text-sm transition hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-[#0b162c] dark:hover:bg-[#112240] border border-sky-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition hover:-translate-y-0.5"
                 >
-                  <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <BookOpen className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <span>Explorar Teoría y Apuntes</span>
                 </a>
               </div>
@@ -180,20 +180,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Interactive Floating Hero Mockup (Inspiración en fotos modernas de producto) */}
           <ScrollReveal direction="scale" delayMs={300} className="mt-14 max-w-5xl mx-auto relative">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-emerald-500/20 blur-xl opacity-75 dark:opacity-60 animate-pulse-glow" />
+            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400/25 via-blue-500/20 to-cyan-400/25 blur-xl opacity-75 dark:opacity-60 animate-pulse-glow" />
 
-            <div className="relative rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
+            <div className="relative rounded-2xl bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 shadow-2xl overflow-hidden">
               {/* Window Header */}
-              <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100/70 dark:bg-black/60 flex items-center justify-between">
+              <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-sky-50/80 dark:bg-[#040c1a] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 rounded-full bg-rose-500/80" />
                   <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 font-mono text-xs text-neutral-400">chameleonsql-sandbox.session</span>
+                  <div className="w-3 h-3 rounded-full bg-sky-500/80" />
+                  <span className="ml-2 font-mono text-xs text-neutral-400">sandboxsql-workspace.session</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-sky-500 animate-ping" />
+                  <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400 font-semibold">
                     Bases de Datos Relacionales
                   </span>
                 </div>
@@ -203,8 +203,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-5 space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-1.5 flex items-center justify-center shrink-0">
-                      <ChameleonLogo className="w-full h-full" />
+                    <div className="w-12 h-12 rounded-xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 p-1.5 flex items-center justify-center shrink-0">
+                      <SandboxLogo className="w-full h-full" />
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-neutral-900 dark:text-white">Álgebra Relacional en Acción</h4>
@@ -212,9 +212,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-1">
+                  <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-1">
                     <p className="text-neutral-400 text-[11px]">// Consulta Inciso a) Práctico Nº 2</p>
-                    <p className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                    <p className="text-sky-600 dark:text-sky-400 font-semibold">
                       σ(Mes_Ult_Movim = 'AGOSTO')(Articulo)
                     </p>
                   </div>
@@ -227,7 +227,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <button
                       type="button"
                       onClick={onOpenStudio}
-                      className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline inline-flex items-center gap-1"
+                      className="text-sky-600 dark:text-sky-400 font-bold hover:underline inline-flex items-center gap-1"
                     >
                       <span>Abrir en el Sandbox</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-neutral-50 dark:bg-black">
                     <div className="px-3.5 py-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs">
                       <span className="font-mono font-bold text-neutral-800 dark:text-neutral-200">Relación Resultante (3 tuplas)</span>
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/15 text-sky-600 dark:text-sky-400 font-semibold">
                         ✓ Éxito
                       </span>
                     </div>
@@ -259,19 +259,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                             <td className="px-3 py-1.5 font-bold">1</td>
                             <td className="px-3 py-1.5">Café en Grano 1kg</td>
                             <td className="px-3 py-1.5">$5.20</td>
-                            <td className="px-3 py-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">AGOSTO</td>
+                            <td className="px-3 py-1.5 text-sky-600 dark:text-sky-400 font-semibold">AGOSTO</td>
                           </tr>
                           <tr>
                             <td className="px-3 py-1.5 font-bold">3</td>
                             <td className="px-3 py-1.5">Harina 000 1kg</td>
                             <td className="px-3 py-1.5">$1.10</td>
-                            <td className="px-3 py-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">AGOSTO</td>
+                            <td className="px-3 py-1.5 text-sky-600 dark:text-sky-400 font-semibold">AGOSTO</td>
                           </tr>
                           <tr>
                             <td className="px-3 py-1.5 font-bold">7</td>
                             <td className="px-3 py-1.5">Fideos Tallarines 500g</td>
                             <td className="px-3 py-1.5">$1.80</td>
-                            <td className="px-3 py-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">AGOSTO</td>
+                            <td className="px-3 py-1.5 text-sky-600 dark:text-sky-400 font-semibold">AGOSTO</td>
                           </tr>
                         </tbody>
                       </table>
@@ -285,11 +285,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* KEY METRICS BAR CON ANIMACIÓN NUMÉRICA */}
-      <section className="border-y border-neutral-200 dark:border-neutral-850 bg-white/50 dark:bg-neutral-950/40 py-10">
+      <section className="border-y border-sky-100 dark:border-slate-800/80 bg-sky-50/40 dark:bg-[#071022]/60 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <ScrollReveal delayMs={0} className="space-y-1">
-              <p className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+              <p className="text-3xl sm:text-4xl font-extrabold text-sky-600 dark:text-sky-400 font-mono">
                 <AnimatedCounter target={5} />
               </p>
               <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Paradigmas Relacionales</p>
@@ -303,7 +303,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <p className="text-[11px] text-neutral-500">Ejercicios prácticos reales</p>
             </ScrollReveal>
             <ScrollReveal delayMs={200} className="space-y-1">
-              <p className="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+              <p className="text-3xl sm:text-4xl font-extrabold text-sky-600 dark:text-sky-400 font-mono">
                 &lt; 1 ms
               </p>
               <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Latencia de Evaluación</p>
@@ -321,21 +321,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* SECCIÓN 1: EL SISTEMA CHAMELEONSQL */}
       <section id="sistema" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
             Arquitectura de Software
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-            ¿Qué es ChameleonSQL y cómo funciona?
+            ¿Qué es SandboxSQL y cómo funciona?
           </h2>
           <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            ChameleonSQL es un motor relacional en memoria construido con TypeScript y React 19. Como un camaleón que se adapta a su entorno, el sistema muta entre 5 paradigmas de consulta diferentes mientras preserva rigurosamente las propiedades matemáticas del álgebra de Codd.
+            SandboxSQL es un motor relacional en memoria construido con TypeScript y React 19. Diseñado como un entorno de pruebas interactivo y seguro, el sistema permite experimentar con 5 paradigmas de consulta diferentes mientras preserva rigurosamente las propiedades matemáticas del álgebra de Codd.
           </p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <ScrollReveal delayMs={100}>
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition duration-300">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
+              <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                 <Cpu className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-base text-neutral-900 dark:text-white">Evaluación Directa en Cliente</h3>
@@ -346,8 +346,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </ScrollReveal>
 
           <ScrollReveal delayMs={200}>
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition duration-300">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
+              <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                 <Layers className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-base text-neutral-900 dark:text-white">Teorema de Equivalencia de Codd</h3>
@@ -358,8 +358,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </ScrollReveal>
 
           <ScrollReveal delayMs={300}>
-            <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 space-y-3 shadow-xs hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition duration-300">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 space-y-3 shadow-xs hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition duration-300">
+              <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                 <Terminal className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-base text-neutral-900 dark:text-white">Traza Paso a Paso</h3>
@@ -372,10 +372,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* SECCIÓN 2: LOS 5 LENGUAJES RELACIONALES (INTERACTIVO) */}
-      <section id="lenguajes" className="py-20 border-t border-neutral-200 dark:border-neutral-850 bg-neutral-100/50 dark:bg-black">
+      <section id="lenguajes" className="py-20 border-t border-sky-100 dark:border-slate-800/80 bg-sky-50/40 dark:bg-[#030916]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
           <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
               5 Paradigmas en un solo lugar
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
@@ -400,7 +400,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="button"
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${activeTab === tab.id
-                  ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-black shadow-md'
+                  ? 'bg-sky-600 text-white dark:bg-sky-500 dark:text-black shadow-md'
                   : 'bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white border border-neutral-200 dark:border-neutral-800'
                   }`}
               >
@@ -411,35 +411,35 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Active Tab Panel */}
           <ScrollReveal direction="scale" delayMs={180}>
-            <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="max-w-4xl mx-auto bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
             {activeTab === 'ra' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-mono">RA</span>
+                    <span className="text-sky-600 dark:text-sky-400 font-mono">RA</span>
                     <span>Álgebra Relacional — Procedimental Formal</span>
                   </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono">
                     Sintaxis Limpia (sin _)
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  Es un lenguaje de consulta <strong>procedimental</strong> donde el usuario especifica paso a paso las operaciones matemáticas para producir el resultado. En ChameleonSQL escribes los operadores directamente como <code>σ(condición)(Tabla)</code> y <code>π(columnas)(Tabla)</code>.
+                  Es un lenguaje de consulta <strong>procedimental</strong> donde el usuario especifica paso a paso las operaciones matemáticas para producir el resultado. En SandboxSQL escribes los operadores directamente como <code>σ(condición)(Tabla)</code> y <code>π(columnas)(Tabla)</code>.
                 </p>
-                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-neutral-400">// Ejemplo: Selección y Proyección encadenada</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     π(nombre, precio)(σ(precio &gt; 2.0 ∧ cantidad &gt; 10)(Articulo))
                   </p>
                   <p className="text-neutral-400">// Reunión natural:</p>
-                  <p className="text-emerald-600 dark:text-emerald-400">
+                  <p className="text-sky-600 dark:text-sky-400">
                     Curso ⋈ Realiza ⋈ Alumno
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenStudio}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline pt-2"
                 >
                   <span>Probar Álgebra Relacional en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -451,26 +451,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-mono">TRC</span>
+                    <span className="text-sky-600 dark:text-sky-400 font-mono">TRC</span>
                     <span>Cálculo Relacional de Tuplas (CRT) — Lógica de 1er Orden</span>
                   </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono">
                     Declarativo Seguro
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Es un lenguaje <strong>no procedimental</strong> donde se describe qué tuplas se desean obtener mediante una fórmula de predicados de primer orden: <code>{`{ t | t ∈ Relacion ∧ P(t) }`}</code>. Utiliza indexación por corchetes <code>t[atributo]</code> y cuantificadores acotados (<code>∃p ∈ Relacion (...)</code>, <code>∀p ∈ Relacion (...)</code>).
                 </p>
-                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-neutral-400">// Autos fabricados en Julio de 2026 (Práctico 2 Ejercicio 4)</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold break-all">
+                  <p className="text-sky-600 dark:text-sky-400 font-semibold break-all">
                     {`{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto] ∧ p[año_produccion] = 2026 ∧ p[mes_produccion] = "Julio") }`}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenStudio}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline pt-2"
                 >
                   <span>Probar Cálculo de Tuplas en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -482,26 +482,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-mono">DRC</span>
+                    <span className="text-sky-600 dark:text-sky-400 font-mono">DRC</span>
                     <span>Cálculo Relacional de Dominios (CRD)</span>
                   </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono">
                     Variables por Atributo
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   A diferencia del CRT que usa tuplas completas, el Cálculo de Dominios utiliza variables para cada atributo de la relación: <code>{`{ <x1, x2, ...> | P(x1, x2, ...) }`}</code>, realizando unificación posicional automática.
                 </p>
-                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
                   <p className="text-neutral-400">// Proyección de DNI ligando parámetros posicionales</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     {`{ <dni> | ∃c, n (Realiza(c, dni, n) ∧ c = 'BASES DE DATOS') }`}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenStudio}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline pt-2"
                 >
                   <span>Probar Cálculo de Dominios en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -513,18 +513,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-mono">SQL</span>
+                    <span className="text-sky-600 dark:text-sky-400 font-mono">SQL</span>
                     <span>SQL DML — Data Manipulation Language</span>
                   </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono">
                     SELECT · INSERT · UPDATE · DELETE
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  El estándar industrial por excelencia. ChameleonSQL soporta cláusulas completas: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, funciones agregadas (<code>AVG</code>, <code>SUM</code>, <code>COUNT</code>, <code>MAX</code>, <code>MIN</code>), y operaciones <code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code>.
+                  El estándar industrial por excelencia. SandboxSQL soporta cláusulas completas: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, funciones agregadas (<code>AVG</code>, <code>SUM</code>, <code>COUNT</code>, <code>MAX</code>, <code>MIN</code>), y operaciones <code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code>.
                 </p>
-                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                  <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     SELECT c.nombre_curso, COUNT(r.dni) AS total_alumnos, AVG(r.nota) AS promedio<br />
                     FROM Curso c<br />
                     JOIN Realiza r ON c.nombre_curso = r.nombre_curso<br />
@@ -536,7 +536,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={onOpenStudio}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline pt-2"
                 >
                   <span>Probar SQL DML en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -548,25 +548,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-                    <span className="text-emerald-600 dark:text-emerald-400 font-mono">DDL</span>
+                    <span className="text-sky-600 dark:text-sky-400 font-mono">DDL</span>
                     <span>SQL DDL — Data Definition Language</span>
                   </h3>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono">
                     CREATE · ALTER · DROP
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                   Permite definir y alterar el catálogo de relaciones en vivo: agregar columnas con <code>ALTER TABLE</code>, definir restricciones <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code> con borrado en cascada, y crear nuevas relaciones.
                 </p>
-                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-4 font-mono text-xs text-neutral-800 dark:text-neutral-200 space-y-2">
+                  <p className="text-sky-600 dark:text-sky-400 font-semibold">
                     ALTER TABLE Articulo ADD COLUMN observacion VARCHAR DEFAULT 'Verificado';
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenStudio}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline pt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline pt-2"
                 >
                   <span>Probar SQL DDL en el Sandbox</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -581,7 +581,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* SECCIÓN 3: APUNTES TEÓRICOS DE LA MATERIA (TEÓRICOS 3, 4 y 5) */}
       <section id="teoria" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
             Contenido Académico Oficial
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
@@ -617,7 +617,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
         {/* Deep Theory Content Panels */}
         <ScrollReveal direction="scale" delayMs={150}>
-          <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-850 rounded-2xl p-6 sm:p-10 shadow-xs space-y-8">
+          <div className="bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800/90 rounded-2xl p-6 sm:p-10 shadow-xs space-y-8">
           {activeTheorySection === 'ra' && (
             <div className="space-y-6">
               <div className="border-b border-neutral-200 dark:border-neutral-800 pb-4">
@@ -630,11 +630,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-neutral-700 dark:text-neutral-300">
                 <div className="space-y-3">
                   <h4 className="font-bold text-sm text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Table className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <Table className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     El Modelo Relacional y Tuplas
                   </h4>
                   <p className="leading-relaxed">
-                    Una relación es un subconjunto del producto cartesiano de los dominios de sus atributos: <code className="font-mono text-emerald-600 dark:text-emerald-400">R ⊆ D₁ × D₂ × ... × Dₙ</code>. Cada fila es una <strong>tupla</strong> (valores concretos) y cada columna representa un atributo con un tipo o dominio determinado.
+                    Una relación es un subconjunto del producto cartesiano de los dominios de sus atributos: <code className="font-mono text-sky-600 dark:text-sky-400">R ⊆ D₁ × D₂ × ... × Dₙ</code>. Cada fila es una <strong>tupla</strong> (valores concretos) y cada columna representa un atributo con un tipo o dominio determinado.
                   </p>
                   <p className="leading-relaxed">
                     Se distingue entre <strong>esquema</strong> (diseño lógico e inmutable de la estructura) e <strong>instancia</strong> (conjunto de datos almacenados en un instante de tiempo).
@@ -643,7 +643,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
                 <div className="space-y-3">
                   <h4 className="font-bold text-sm text-neutral-900 dark:text-white flex items-center gap-2">
-                    <Database className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <Database className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     Superclaves, Claves Candidatas y Primaria
                   </h4>
                   <ul className="list-disc pl-4 space-y-1 leading-relaxed">
@@ -659,8 +659,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   Clasificación de Operadores de Codd
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 space-y-2">
-                    <p className="font-bold text-emerald-600 dark:text-emerald-400">Operadores Básicos</p>
+                  <div className="p-3.5 rounded-xl bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 space-y-2">
+                    <p className="font-bold text-sky-600 dark:text-sky-400">Operadores Básicos</p>
                     <ul className="space-y-1 text-neutral-600 dark:text-neutral-400">
                       <li>• <strong>Selección:</strong> <code>σ(p)(R)</code> — Filtra filas según predicado.</li>
                       <li>• <strong>Proyección:</strong> <code>π(cols)(R)</code> — Selecciona atributos y elimina duplicados.</li>
@@ -671,8 +671,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </ul>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 space-y-2">
-                    <p className="font-bold text-emerald-600 dark:text-emerald-400">Operadores Derivados</p>
+                  <div className="p-3.5 rounded-xl bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 space-y-2">
+                    <p className="font-bold text-sky-600 dark:text-sky-400">Operadores Derivados</p>
                     <ul className="space-y-1 text-neutral-600 dark:text-neutral-400">
                       <li>• <strong>Intersección:</strong> <code>R ∩ S = R − (R − S)</code></li>
                       <li>• <strong>Reunión Natural:</strong> <code>R ⋈ S</code> (empareja atributos comunes).</li>
@@ -699,7 +699,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p>
                   El Cálculo Relacional de Tuplas describe la información que se desea obtener sin detallar el algoritmo para recuperarla. Las consultas tienen la forma matemática:
                 </p>
-                <div className="p-3 rounded-lg bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 font-mono text-center text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="p-3 rounded-lg bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 font-mono text-center text-sm font-bold text-sky-600 dark:text-sky-400">
                   {`{ t | P(t) }`}
                 </div>
                 <p>Donde <code>t</code> es una variable de tupla libre y <code>P(t)</code> es una fórmula de primer orden compuesta por:</p>
@@ -709,9 +709,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <li><strong>Cuantificadores acotados:</strong> <code>∃p ∈ R (Q(p))</code> (existe al menos una tupla en R) y <code>∀p ∈ R (Q(p))</code> (para toda tupla en R).</li>
                 </ul>
 
-                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
+                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
                   <p className="text-neutral-400">// Ejemplo canónico adaptado al práctico:</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 break-all font-semibold">
+                  <p className="text-sky-600 dark:text-sky-400 break-all font-semibold">
                     {`{ t | t ∈ auto ∧ ∃p ∈ produccion (t[cod_auto] = p[cod_auto] ∧ p[año_produccion] = 2026 ∧ p[mes_produccion] = "Julio") }`}
                   </p>
                 </div>
@@ -739,15 +739,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p>
                   En lugar de vincular variables a tuplas enteras, el Cálculo de Dominios liga cada variable al dominio de un atributo específico:
                 </p>
-                <div className="p-3 rounded-lg bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 font-mono text-center text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                <div className="p-3 rounded-lg bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 font-mono text-center text-sm font-bold text-sky-600 dark:text-sky-400">
                   {`{ <x₁, x₂, ..., xₙ> | P(x₁, x₂, ..., xₙ) }`}
                 </div>
                 <p>
                   Las fórmulas se componen de átomos relacionales de la forma <code>R(a₁, a₂, ..., aₘ)</code>, donde cada <code>aᵢ</code> puede ser una variable de dominio, una constante literal para filtrar, o el comodín <code>_</code>.
                 </p>
-                <div className="bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
+                <div className="bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 font-mono text-[11px] space-y-1">
                   <p className="text-neutral-400">// Ejemplo del apunte: Préstamos superiores a $200.000</p>
-                  <p className="text-emerald-600 dark:text-emerald-400">
+                  <p className="text-sky-600 dark:text-sky-400">
                     {`{ <np, ns, i, nc> | <np, ns, i, nc> ∈ prestamo ∧ i > 200000 }`}
                   </p>
                 </div>
@@ -791,24 +791,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="space-y-2 pt-2 border-t border-neutral-200 dark:border-neutral-800 text-xs">
                 <h4 className="font-bold text-sm text-neutral-900 dark:text-white">Funciones Agregadas y Mutaciones</h4>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono">
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <p className="font-bold text-emerald-600 dark:text-emerald-400">AVG()</p>
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <p className="font-bold text-sky-600 dark:text-sky-400">AVG()</p>
                     <p className="text-[10px] text-neutral-500">Promedio</p>
                   </div>
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <p className="font-bold text-emerald-600 dark:text-emerald-400">SUM()</p>
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <p className="font-bold text-sky-600 dark:text-sky-400">SUM()</p>
                     <p className="text-[10px] text-neutral-500">Suma total</p>
                   </div>
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <p className="font-bold text-emerald-600 dark:text-emerald-400">COUNT()</p>
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <p className="font-bold text-sky-600 dark:text-sky-400">COUNT()</p>
                     <p className="text-[10px] text-neutral-500">Cantidad</p>
                   </div>
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <p className="font-bold text-emerald-600 dark:text-emerald-400">MAX()</p>
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <p className="font-bold text-sky-600 dark:text-sky-400">MAX()</p>
                     <p className="text-[10px] text-neutral-500">Valor máximo</p>
                   </div>
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <p className="font-bold text-emerald-600 dark:text-emerald-400">MIN()</p>
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <p className="font-bold text-sky-600 dark:text-sky-400">MIN()</p>
                     <p className="text-[10px] text-neutral-500">Valor mínimo</p>
                   </div>
                 </div>
@@ -866,25 +866,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* SECCIÓN 4: BIBLIOGRAFÍA OFICIAL (CON LA IMAGEN DE SILBERSCHATZ) */}
-      <section id="bibliografia" className="py-20 border-t border-neutral-200 dark:border-neutral-850 bg-neutral-100/40 dark:bg-black">
+      <section id="bibliografia" className="py-20 border-t border-sky-100 dark:border-slate-800/80 bg-sky-50/35 dark:bg-[#030916]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
               Soporte Bibliográfico
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
               Libro Oficial de Referencia
             </h2>
             <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-              La teoría, semántica formal y diseño de los operadores de ChameleonSQL siguen los estándares del texto canónico de la materia.
+              La teoría, semántica formal y diseño de los operadores de SandboxSQL siguen los estándares del texto canónico de la materia.
             </p>
           </ScrollReveal>
 
           <ScrollReveal direction="scale" delayMs={150}>
-            <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
+            <div className="max-w-4xl mx-auto bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
               {/* Book Cover Image */}
               <div className="w-48 sm:w-56 shrink-0 relative group">
-                <div className="absolute -inset-1 rounded-xl bg-emerald-500/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-300" />
+                <div className="absolute -inset-1 rounded-xl bg-sky-500/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-300" />
                 <img
                   src="/silberschatz_book.jpg"
                   alt="Fundamentos de Bases de Datos - Silberschatz, Korth, Sudarshan"
@@ -895,7 +895,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* Book Details */}
               <div className="space-y-4 flex-1 text-xs sm:text-sm">
                 <div className="space-y-1">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">
                     Bibliografía Principal de Cátedra
                   </span>
                   <h3 className="text-xl font-extrabold text-neutral-900 dark:text-white">
@@ -908,21 +908,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
 
                 <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed text-xs">
-                  Este texto clásico establece los fundamentos teóricos y las demostraciones formales de completitud relacional implementadas en el motor de ChameleonSQL:
+                  Este texto clásico establece los fundamentos teóricos y las demostraciones formales de completitud relacional implementadas en el motor de SandboxSQL:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 2:</span> El Modelo Relacional
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 2:</span> El Modelo Relacional
                   </div>
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 3:</span> Introducción a SQL
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 3:</span> Introducción a SQL
                   </div>
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 4:</span> SQL Intermedio y Avanzado
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 4:</span> SQL Intermedio y Avanzado
                   </div>
-                  <div className="p-2 rounded bg-neutral-50 dark:bg-black border border-neutral-200 dark:border-neutral-800">
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">Capítulo 6:</span> Álgebra y Cálculos Relacionales
+                  <div className="p-2 rounded bg-sky-50/50 dark:bg-[#030a17] border border-sky-100 dark:border-slate-800">
+                    <span className="font-bold text-sky-600 dark:text-sky-400">Capítulo 6:</span> Álgebra y Cálculos Relacionales
                   </div>
                 </div>
               </div>
@@ -934,7 +934,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* SECCIÓN 5: SOBRE EL AUTOR / CREADOR ("SOBRE MÍ") */}
       <section id="sobre-mi" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
         <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
             Perfil del Proyecto
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
@@ -946,9 +946,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </ScrollReveal>
 
         <ScrollReveal direction="scale" delayMs={150}>
-          <div className="max-w-3xl mx-auto bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="max-w-3xl mx-auto bg-white dark:bg-[#071022] border border-sky-100 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
                 <User className="w-7 h-7" />
               </div>
               <div>
@@ -956,7 +956,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <p className="text-xs text-neutral-500 font-medium">
                   Desarrollador de Software · Estudiante de la Licenciatura en Ciencias de la Computación
                 </p>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                <p className="text-xs text-sky-600 dark:text-sky-400 font-semibold mt-0.5">
                   Ciencias de la Computación / Sistemas
                 </p>
               </div>
@@ -964,7 +964,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <div className="space-y-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
               <p>
-                Hola, soy <strong>Román</strong>. Creé <strong>ChameleonSQL</strong> motivado por una necesidad concreta que enfrentamos los estudiantes al cursar Bases de Datos: la dificultad de experimentar y verificar consultas formales de <em>Álgebra Relacional</em>, <em>Cálculo Relacional de Tuplas</em> y <em>Cálculo de Dominios</em> de manera inmediata, visual e interactiva, comparándolas en tiempo real con sus equivalentes en <em>SQL</em>.
+                Hola, soy <strong>Román</strong>. Creé <strong>SandboxSQL</strong> motivado por una necesidad concreta que enfrentamos los estudiantes al cursar Bases de Datos: la dificultad de experimentar y verificar consultas formales de <em>Álgebra Relacional</em>, <em>Cálculo Relacional de Tuplas</em> y <em>Cálculo de Dominios</em> de manera inmediata, visual e interactiva, comparándolas en tiempo real con sus equivalentes en <em>SQL</em>.
               </p>
               <p>
                 En lugar de depender de herramientas desactualizadas o complejas configuraciones de servidores, diseñé este sistema como una aplicación web de código abierto, moderna, ultra-minimalista y sin fricción de inicio de sesión (*Zero-Auth*), integrando <strong>todas las tablas y datos de las actividades prácticas de la materia</strong>.
@@ -973,13 +973,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4 text-xs">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="w-2 h-2 rounded-full bg-sky-500" />
                 <span className="font-mono text-neutral-500">Licencia MIT · 100% Código Abierto</span>
               </div>
               <button
                 type="button"
                 onClick={onOpenStudio}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-semibold transition"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-black font-semibold transition"
               >
                 <span>Ir al Sandbox de Prácticas</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -990,10 +990,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* CALL TO ACTION FINAL */}
-      <section className="py-16 border-t border-neutral-200 dark:border-neutral-850 bg-gradient-to-b from-transparent to-emerald-500/5">
+      <section className="py-16 border-t border-neutral-200 dark:border-neutral-850 bg-gradient-to-b from-transparent to-sky-500/10 dark:to-blue-950/30">
         <ScrollReveal direction="scale" delayMs={100} className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-2 mx-auto shadow-md">
-            <ChameleonLogo className="w-full h-full" />
+          <div className="w-16 h-16 rounded-2xl bg-sky-50/60 dark:bg-[#0b162c] border border-sky-100 dark:border-slate-800 p-2 mx-auto shadow-md">
+            <SandboxLogo className="w-full h-full" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white">
             ¿Listo para poner a prueba tus consultas?
@@ -1004,20 +1004,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <button
             type="button"
             onClick={onOpenStudio}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-emerald-500/25 transition transform active:scale-95 hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-sky-500/25 transition transform active:scale-95 hover:scale-105"
           >
             <Play className="w-4 h-4 fill-current" />
-            <span>Abrir Sandbox de ChameleonSQL</span>
+            <span>Abrir Sandbox de SandboxSQL</span>
           </button>
         </ScrollReveal>
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-neutral-200 dark:border-neutral-850 py-8 bg-white dark:bg-black text-xs text-neutral-500">
+      <footer className="border-t border-sky-100 dark:border-slate-800/80 py-8 bg-white dark:bg-[#020617] text-xs text-neutral-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <ChameleonLogo className="w-5 h-5" />
-            <span className="font-bold text-neutral-800 dark:text-neutral-200">ChameleonSQL</span>
+            <SandboxLogo className="w-5 h-5" />
+            <span className="font-bold text-neutral-800 dark:text-neutral-200">SandboxSQL</span>
             <span>· Sandbox Relacional</span>
           </div>
           <p>

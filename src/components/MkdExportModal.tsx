@@ -31,9 +31,9 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
   const [exportMode, setExportMode] = useState<'single' | 'notebook'>(
     currentResult ? 'single' : 'notebook'
   );
-  const [filename, setFilename] = useState('chameleonsql-consulta.mkd');
+  const [filename, setFilename] = useState('sandboxsql-consulta.mkd');
   const [customTitle, setCustomTitle] = useState(
-    'Reporte de Evaluación Relacional — ChameleonSQL'
+    'Reporte de Evaluación Relacional — SandboxSQL'
   );
   const [copied, setCopied] = useState(false);
 
@@ -55,26 +55,26 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 dark:bg-black/90 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-      <div className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-colors">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 dark:bg-black/85 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+      <div className="bg-white dark:bg-[#071022] border border-sky-200/80 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-colors">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#0b162c]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800/70 flex items-center justify-center text-sky-600 dark:text-sky-400">
               <FileCode className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Exportar en Formato .mkd
               </h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Documento Markdown estructurado con fórmulas, metadatos y resultados
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-sky-100/70 dark:hover:bg-slate-800 transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -84,7 +84,7 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
         <div className="p-5 space-y-4 overflow-y-auto flex-1 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Contenido a exportar
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -93,12 +93,12 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                   disabled={!currentResult}
                   onClick={() => {
                     setExportMode('single');
-                    setFilename('chameleonsql-consulta.mkd');
+                    setFilename('sandboxsql-consulta.mkd');
                   }}
                   className={`px-3 py-2 rounded-lg font-medium border text-center transition ${
                     exportMode === 'single'
-                      ? 'bg-emerald-600 dark:bg-emerald-500 border-emerald-600 dark:border-emerald-500 text-white dark:text-black font-semibold'
-                      : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 disabled:opacity-40'
+                      ? 'bg-sky-500 dark:bg-sky-500 border-sky-500 dark:border-sky-500 text-white dark:text-slate-950 font-semibold'
+                      : 'bg-white dark:bg-[#0a1529] border-sky-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 disabled:opacity-40'
                   }`}
                 >
                   Consulta Actual
@@ -107,12 +107,12 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                   type="button"
                   onClick={() => {
                     setExportMode('notebook');
-                    setFilename('chameleonsql-cuaderno.mkd');
+                    setFilename('sandboxsql-cuaderno.mkd');
                   }}
                   className={`px-3 py-2 rounded-lg font-medium border text-center transition ${
                     exportMode === 'notebook'
-                      ? 'bg-emerald-600 dark:bg-emerald-500 border-emerald-600 dark:border-emerald-500 text-white dark:text-black font-semibold'
-                      : 'bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200'
+                      ? 'bg-sky-500 dark:bg-sky-500 border-sky-500 dark:border-sky-500 text-white dark:text-slate-950 font-semibold'
+                      : 'bg-white dark:bg-[#0a1529] border-sky-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
                   Cuaderno ({savedQueries.length})
@@ -121,21 +121,21 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
             </div>
 
             <div>
-              <label className="block font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Nombre de archivo
               </label>
               <input
                 type="text"
                 value={filename}
                 onChange={(e) => setFilename(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 font-mono text-xs focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                className="w-full px-3 py-2 rounded-lg bg-sky-50/50 dark:bg-[#020617] border border-sky-200/80 dark:border-slate-800 text-slate-900 dark:text-slate-100 font-mono text-xs focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition"
               />
             </div>
           </div>
 
           {exportMode === 'single' && (
             <div>
-              <label className="block font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+              <label className="block font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                 Título del documento
               </label>
               <input
@@ -143,36 +143,36 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                 value={customTitle}
                 onChange={(e) => setCustomTitle(e.target.value)}
                 placeholder="Título personalizado..."
-                className="w-full px-3 py-2 rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 text-xs focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                className="w-full px-3 py-2 rounded-lg bg-sky-50/50 dark:bg-[#020617] border border-sky-200/80 dark:border-slate-800 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition"
               />
             </div>
           )}
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="font-medium text-neutral-700 dark:text-neutral-300">
+              <label className="font-medium text-slate-700 dark:text-slate-300">
                 Vista previa del archivo (.mkd)
               </label>
-              <span className="text-[11px] text-neutral-400 font-mono">
+              <span className="text-[11px] text-slate-400 font-mono">
                 {mkdContent.split('\n').length} líneas
               </span>
             </div>
-            <pre className="p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-[11px] text-neutral-800 dark:text-neutral-200 max-h-56 overflow-y-auto leading-relaxed select-all">
+            <pre className="p-3.5 rounded-xl bg-sky-50/40 dark:bg-[#020617] border border-sky-100 dark:border-slate-800 font-mono text-[11px] text-slate-800 dark:text-slate-200 max-h-56 overflow-y-auto leading-relaxed select-all">
               {mkdContent}
             </pre>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-neutral-100 dark:border-neutral-800 bg-neutral-50/80 dark:bg-neutral-900/60">
+        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-sky-100 dark:border-slate-800 bg-sky-50/60 dark:bg-[#0b162c]">
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-medium transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sky-200 dark:border-slate-700 hover:bg-sky-100/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium transition"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
+                <Check className="w-3.5 h-3.5 text-sky-500" />
                 <span>Copiado</span>
               </>
             ) : (
@@ -186,7 +186,7 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-black font-semibold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-semibold shadow-xs transition"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Descargar .mkd</span>
