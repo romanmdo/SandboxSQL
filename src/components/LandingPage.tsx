@@ -126,54 +126,73 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </header>
 
       {/* HERO SECTION */}
-      <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+      <section className="relative pt-14 pb-20 md:pt-20 md:pb-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-3xl mx-auto space-y-6">
-            {/* Pill Announcement Badge */}
-            <ScrollReveal direction="down" delayMs={50}>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-400 text-xs font-semibold backdrop-blur-sm">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Sandbox Relacional Interactivo de Código Abierto</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-              </div>
-            </ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center max-w-6xl mx-auto">
+            {/* Left Column: Badge, Headline, Subtitle & CTAs */}
+            <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+              {/* Pill Announcement Badge */}
+              <ScrollReveal direction="down" delayMs={50}>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-400 text-xs font-semibold backdrop-blur-sm">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Sandbox Relacional Interactivo de Código Abierto</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+                </div>
+              </ScrollReveal>
 
-            {/* Main Headline */}
-            <ScrollReveal direction="up" delayMs={100}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.12]">
-                Domina los fundamentos del <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-400 dark:from-sky-300 dark:via-sky-400 dark:to-blue-400">
-                  Modelo Relacional y SQL
-                </span>
-              </h1>
-            </ScrollReveal>
+              {/* Main Headline */}
+              <ScrollReveal direction="up" delayMs={100}>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                  Domina los fundamentos del <br className="hidden sm:inline" />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-400 dark:from-sky-300 dark:via-sky-400 dark:to-blue-400">
+                    Modelo Relacional y SQL
+                  </span>
+                </h1>
+              </ScrollReveal>
 
-            {/* Subtitle */}
-            <ScrollReveal direction="up" delayMs={180}>
-              <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Evalúa interactivamente expresiones de <strong>Álgebra Relacional</strong>, <strong>Cálculo de Tuplas</strong>, <strong>Cálculo de Dominios</strong>, <strong>SQL DML</strong> y <strong>SQL DDL</strong> sobre 22 bases de datos de actividades prácticas reales. Sin registro, en tu navegador y con exportación formal en <code>.mkd</code>.
-              </p>
-            </ScrollReveal>
+              {/* Subtitle */}
+              <ScrollReveal direction="up" delayMs={180}>
+                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                  Evalúa interactivamente expresiones de <strong>Álgebra Relacional</strong>, <strong>Cálculo de Tuplas</strong>, <strong>Cálculo de Dominios</strong>, <strong>SQL DML</strong> y <strong>SQL DDL</strong> sobre 22 bases de datos de actividades prácticas reales. Sin registro, en tu navegador y con exportación formal en <code>.mkd</code>.
+                </p>
+              </ScrollReveal>
 
-            {/* Action Buttons */}
-            <ScrollReveal direction="up" delayMs={240}>
-              <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-                <button
-                  type="button"
-                  onClick={onOpenStudio}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-black font-bold text-sm shadow-xl shadow-sky-500/25 transition transform hover:-translate-y-0.5 active:scale-95"
-                >
-                  <span>Probar Sandbox Ahora</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+              {/* Action Buttons */}
+              <ScrollReveal direction="up" delayMs={240}>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={onOpenStudio}
+                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold text-sm shadow-xl shadow-sky-500/25 transition transform hover:-translate-y-0.5 active:scale-95"
+                  >
+                    <span>Probar Sandbox Ahora</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
 
-                <a
-                  href="#teoria"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-[#0b162c] dark:hover:bg-[#112240] border border-sky-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition hover:-translate-y-0.5"
-                >
-                  <BookOpen className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-                  <span>Explorar Teoría y Apuntes</span>
-                </a>
+                  <a
+                    href="#teoria"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-[#0b162c] dark:hover:bg-[#112240] border border-sky-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition hover:-translate-y-0.5"
+                  >
+                    <BookOpen className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                    <span>Explorar Teoría y Apuntes</span>
+                  </a>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            {/* Right Column: Spinning SandboxSQL Hero Logo */}
+            <ScrollReveal direction="scale" delayMs={200} className="lg:col-span-5 flex items-center justify-center">
+              <div className="relative flex items-center justify-center w-52 h-52 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
+                {/* Ambient Glow */}
+                <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-sky-500/25 via-blue-500/20 to-cyan-400/25 dark:from-sky-500/30 dark:via-blue-600/25 dark:to-cyan-400/20 blur-3xl animate-pulse-glow pointer-events-none" />
+                {/* Subtle Orbital Ring */}
+                <div className="absolute inset-0 rounded-full border border-sky-300/40 dark:border-sky-500/20 border-dashed animate-spin-slow pointer-events-none" />
+                {/* Spinning Logo */}
+                <img
+                  src="/logo.png"
+                  alt="SandboxSQL Logo"
+                  className="relative w-40 h-40 sm:w-52 sm:h-52 lg:w-64 lg:h-64 object-contain select-none animate-spin-slow drop-shadow-[0_0_28px_rgba(56,189,248,0.35)]"
+                />
               </div>
             </ScrollReveal>
           </div>
