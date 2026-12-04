@@ -8,8 +8,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Red Hat Display"', 'system-ui', 'sans-serif'],
+        sans: ['"Radio Canada Big"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Spline Sans Mono"', 'JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
       },
     },
   },
