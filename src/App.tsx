@@ -16,6 +16,7 @@ import {
   FileText,
   Home,
   Key,
+  Layers,
   Moon,
   Play,
   RotateCcw,
@@ -29,6 +30,7 @@ import { DATABASE_PRESETS } from './data/presets.ts';
 import { evaluateSandboxQuery, LANGUAGE_METADATA } from './engine/index.ts';
 import { SandboxLogo } from './components/SandboxLogo.tsx';
 import { LandingPage } from './components/LandingPage.tsx';
+import { DerEditor } from './components/DerEditor.tsx';
 import { DocumentationView } from './components/DocumentationView.tsx';
 import { MkdExportModal } from './components/MkdExportModal.tsx';
 import {
@@ -86,10 +88,11 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  // View: Landing Page or Studio Sandbox
-  const [view, setView] = useState<'landing' | 'studio'>(() => {
-    if (typeof window !== 'undefined' && window.location.hash === '#studio') {
-      return 'studio';
+  // View: Landing Page, Studio Sandbox, or DER Diagrammer
+  const [view, setView] = useState<'landing' | 'studio' | 'der'>(() => {
+    if (typeof window !== 'undefined') {
+      if (window.location.hash === '#studio') return 'studio';
+      if (window.location.hash === '#der') return 'der';
     }
     return 'landing';
   });
@@ -98,6 +101,8 @@ export default function App() {
     const handleHash = () => {
       if (window.location.hash === '#studio') {
         setView('studio');
+      } else if (window.location.hash === '#der') {
+        setView('der');
       } else if (window.location.hash === '#landing' || !window.location.hash) {
         setView('landing');
       }
@@ -109,6 +114,12 @@ export default function App() {
   const navigateToStudio = () => {
     setView('studio');
     window.location.hash = 'studio';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToDer = () => {
+    setView('der');
+    window.location.hash = 'der';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -478,11 +489,23 @@ export default function App() {
     return Math.max(count, 3);
   }, [activeQuery]);
 
-  // VIEW ROUTER: LANDING OR STUDIO
+  // VIEW ROUTER: LANDING, STUDIO OR DER DIAGRAMMER
   if (view === 'landing') {
     return (
       <LandingPage
         onOpenStudio={navigateToStudio}
+        onOpenDer={navigateToDer}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
+
+  if (view === 'der') {
+    return (
+      <DerEditor
+        onNavigateLanding={navigateToLanding}
+        onNavigateSandbox={navigateToStudio}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
@@ -576,6 +599,17 @@ export default function App() {
               </select>
               <ChevronDown className="w-3.5 h-3.5 text-neutral-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
             </div>
+
+            {/* DER Diagrammer quick switch */}
+            <button
+              type="button"
+              onClick={navigateToDer}
+              title="Abrir Diagramador Entidad-Relación (DER)"
+              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-[#EFECE3] hover:bg-sky-500/15 dark:bg-[#0b162c] dark:hover:bg-sky-500/20 border border-[#DCD6C7] dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold transition inline-flex items-center gap-1.5"
+            >
+              <Layers className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+              <span className="hidden lg:inline">DER</span>
+            </button>
 
             {/* Home / Landing navigation button */}
             <button

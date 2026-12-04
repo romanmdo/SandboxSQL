@@ -19,12 +19,14 @@ import { ScrollReveal, AnimatedCounter } from './ScrollReveal.tsx';
 
 interface LandingPageProps {
   onOpenStudio: () => void;
+  onOpenDer: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   onOpenStudio,
+  onOpenDer,
   theme,
   onToggleTheme,
 }) => {
@@ -98,6 +100,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <a href="#sobre-mi" className="hover:text-sky-600 dark:hover:text-sky-400 transition">
               Sobre el Creador
             </a>
+            <button
+              type="button"
+              onClick={onOpenDer}
+              className="text-sky-600 dark:text-sky-400 font-semibold hover:underline transition"
+            >
+              Diagramador DER
+            </button>
           </nav>
 
           {/* Right Action CTAs */}
@@ -110,6 +119,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="p-2 rounded-lg text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 transition"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 text-sky-400" /> : <Moon className="w-4 h-4 text-neutral-700" />}
+            </button>
+
+            {/* DER Tool CTA */}
+            <button
+              type="button"
+              onClick={onOpenDer}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#EFECE3] hover:bg-[#E6E1D5] dark:bg-[#0b162c] dark:hover:bg-[#132547] border border-[#DCD6C7] dark:border-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-xs transition"
+            >
+              <Layers className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+              <span>Diagramador DER</span>
             </button>
 
             {/* Studio Launch CTA */}
@@ -169,12 +188,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <a
-                    href="#teoria"
+                  <button
+                    type="button"
+                    onClick={onOpenDer}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#EFECE3] hover:bg-[#E6E1D5] dark:bg-[#0b162c] dark:hover:bg-[#112240] border border-[#DCD6C7] dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition hover:-translate-y-0.5"
                   >
+                    <Layers className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                    <span>Crear Diagrama DER</span>
+                  </button>
+
+                  <a
+                    href="#teoria"
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 font-semibold text-sm transition"
+                  >
                     <BookOpen className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-                    <span>Explorar Teoría y Apuntes</span>
+                    <span>Explorar Teoría</span>
                   </a>
                 </div>
               </ScrollReveal>
