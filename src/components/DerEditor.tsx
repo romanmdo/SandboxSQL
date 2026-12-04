@@ -4,13 +4,11 @@ import {
   Bold,
   ChevronDown,
   Copy,
-  Database,
   Download,
   FileDown,
   FolderOpen,
   Grid,
   Hand,
-  Home,
   Image as ImageIcon,
   Italic,
   Layers,
@@ -23,6 +21,7 @@ import {
   Save,
   Spline,
   Sun,
+  Terminal,
   Trash2,
   Type,
   Underline,
@@ -89,14 +88,17 @@ const PALETTE_CATEGORIES = [
 
 const COLOR_SWATCHES = [
   '#0f172a',
+  '#111E3C',
   '#ffffff',
-  '#f8fafc',
-  '#e0f2fe',
-  '#fef3c7',
-  '#dcfce7',
-  '#fee2e2',
-  '#0284c7',
-  '#dc2626',
+  '#FAF7F0',
+  '#E8EEFF',
+  '#2563EB',
+  '#38BDF8',
+  '#10B981',
+  '#F59E0B',
+  '#EF4444',
+  '#8B5CF6',
+  '#64748B',
 ];
 
 function renderArrowHeadJsx(
@@ -326,6 +328,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
   const [snapToGrid, setSnapToGrid] = useState<boolean>(true);
 
   // Dropdowns & feedback
+  const [inspectorTab, setInspectorTab] = useState<'props' | 'guia'>('props');
+  const [activeColorTarget, setActiveColorTarget] = useState<'text' | 'fill' | 'stroke'>('stroke');
   const [isTemplatesOpen, setIsTemplatesOpen] = useState<boolean>(false);
   const [isExportMenuOpen, setIsExportMenuOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -891,14 +895,14 @@ export const DerEditor: React.FC<DerEditorProps> = ({
   // Theme-adaptive color resolvers: keep PDF printable (white/dark ink) while adapting the live canvas to Light/Dark mode!
   const isDark = theme === 'dark';
   const resolveFillColor = (color: string, isAgg = false): string => {
-    if (!isDark) return color === '#ffffff' ? '#FAF8F3' : color;
-    if (isAgg && color === 'rgba(255, 255, 255, 0.45)') return 'rgba(11, 22, 44, 0.55)';
-    if (color === '#ffffff' || color === '#f8fafc' || color === '#FAF8F3') return '#0b162c';
+    if (!isDark) return color === '#ffffff' ? '#FAF7F0' : color;
+    if (isAgg && color === 'rgba(255, 255, 255, 0.45)') return 'rgba(17, 30, 60, 0.45)';
+    if (color === '#ffffff' || color === '#f8fafc' || color === '#FAF8F3' || color === '#FAF7F0') return '#111E3C';
     return color;
   };
   const resolveInkColor = (color: string): string => {
     if (!isDark) return color;
-    if (color === '#0f172a') return '#e2e8f0';
+    if (color === '#0f172a') return '#E8EEFF';
     return color;
   };
 
@@ -956,6 +960,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
 
           setSelectedNodeId(node.id);
           setSelectedEdgeId(null);
+          setInspectorTab('props');
           setDraggingNode({
             id: node.id,
             startMouseX: e.clientX,
@@ -1206,10 +1211,10 @@ export const DerEditor: React.FC<DerEditorProps> = ({
   };
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#F5F2EB] dark:bg-[#020617] text-slate-900 dark:text-slate-100 flex flex-col font-sans select-none">
+    <div className="h-screen w-screen overflow-hidden bg-[#F5F1E8] dark:bg-[#070D1F] text-[#191B23] dark:text-[#E1E7F5] flex flex-col font-sans select-none transition-colors duration-150">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-slate-900 dark:bg-sky-500 text-white dark:text-slate-950 px-4 py-2 rounded-xl shadow-2xl text-xs font-semibold">
+        <div className="fixed bottom-5 right-5 z-50 bg-[#191B23] dark:bg-[#2563EB] text-white px-4 py-2 rounded-xl shadow-2xl border border-[#323644] dark:border-[#60A5FA]/40 text-xs font-semibold">
           {toast}
         </div>
       )}
@@ -1223,32 +1228,32 @@ export const DerEditor: React.FC<DerEditorProps> = ({
         onChange={handleLoadJson}
       />
 
-      {/* TOP TOOLBAR */}
-      <header className="h-14 shrink-0 border-b border-[#E2DDD0] dark:border-slate-800 bg-[#FAF8F3] dark:bg-[#071022] px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
-        {/* Left: Brand, Mode Switcher & Diagram Title */}
-        <div className="flex items-center gap-2 min-w-0">
+      {/* Minimal Studio Header (sandboxsql_diagramador_der.html layout) */}
+      <header className="h-16 shrink-0 border-b border-[#D8D0BE] dark:border-[#1E335C] bg-[#FAF7F0] dark:bg-[#070D1F] px-4 sm:px-6 flex items-center justify-between gap-3 z-30">
+        {/* Left: Brand + Title + Example Selector */}
+        <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onNavigateLanding}
-            className="flex items-center gap-2 group shrink-0"
+            className="flex items-center gap-2.5 group shrink-0"
             title="Volver al inicio"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800 p-1">
+            <div className="w-9 h-9 rounded-lg bg-[#EDE8DC] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B] p-1 group-hover:border-[#2563EB] dark:group-hover:border-[#60A5FA] transition-colors">
               <SandboxLogo className="w-full h-full" />
             </div>
-            <span className="font-extrabold text-sm tracking-tight hidden sm:inline text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
+            <span className="font-display font-bold text-base hidden sm:inline text-[#191B23] dark:text-[#EEF2FF] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
               SandboxSQL
             </span>
           </button>
 
-          <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
+          <span className="w-px h-5 bg-[#D8D0BE] dark:bg-[#1E335C] hidden sm:inline-block" aria-hidden="true" />
 
           <input
             type="text"
             value={diagramTitle}
             onChange={(e) => setDiagramTitle(e.target.value)}
-            className="px-2.5 py-1 rounded-lg bg-[#EFECE3] dark:bg-[#0b162c] border border-[#DCD6C7] dark:border-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-sky-500 w-36 sm:w-56 truncate"
-            title="Título del diagrama (se usa en el PDF)"
+            className="px-3 py-1.5 rounded-lg bg-[#EDE8DC] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B] text-xs font-semibold text-[#191B23] dark:text-[#E8EEFF] focus:outline-none focus:border-[#2563EB] w-32 sm:w-52 truncate"
+            title="Título del diagrama (se incluye en el PDF)"
           />
 
           {/* PDF Examples Dropdown */}
@@ -1259,32 +1264,32 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 setIsTemplatesOpen((v) => !v);
                 setIsExportMenuOpen(false);
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EFECE3] hover:bg-[#E5E0D3] dark:bg-[#0b162c] dark:hover:bg-[#132547] border border-[#DCD6C7] dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDE8DC] hover:bg-[#E2DBCC] dark:bg-[#111E3C] dark:hover:bg-[#182B54] border border-[#D8D0BE] dark:border-[#243B6B] hover:border-[#2563EB] dark:hover:border-[#60A5FA] text-xs font-medium text-[#191B23] dark:text-[#E8EEFF] transition-colors"
             >
-              <Layers className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+              <Layers className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
               <span className="hidden md:inline">Ejemplos PDF</span>
-              <ChevronDown className="w-3 h-3 text-slate-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#6B7280] dark:text-[#7E96C4]" />
             </button>
 
             {isTemplatesOpen && (
-              <div className="absolute left-0 top-full mt-1.5 w-80 bg-[#FAF8F3] dark:bg-[#071022] border border-[#DCD6C7] dark:border-slate-800 rounded-xl shadow-2xl p-1.5 z-50 space-y-1">
+              <div className="absolute left-0 top-full mt-1.5 w-80 bg-[#FAF7F0] dark:bg-[#0C152B] border border-[#D8D0BE] dark:border-[#243B6B] rounded-xl shadow-2xl p-1.5 z-50 space-y-1">
                 <button
                   type="button"
                   onClick={() => handleLoadTemplate('blank')}
-                  className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-sky-500/15 text-xs font-semibold text-sky-700 dark:text-sky-400 transition"
+                  className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#2563EB]/15 text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] transition-colors"
                 >
                   + Nuevo Diagrama en Blanco
                 </button>
-                <div className="border-t border-[#E2DDD0] dark:border-slate-800 my-1" />
+                <div className="border-t border-[#D8D0BE] dark:border-[#1E335C] my-1" />
                 {DER_TEMPLATES.map((tpl) => (
                   <button
                     key={tpl.id}
                     type="button"
                     onClick={() => handleLoadTemplate(tpl.id)}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-[#0b162c] transition"
+                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] transition-colors"
                   >
-                    <p className="text-xs font-semibold text-slate-900 dark:text-white">{tpl.name}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">
+                    <p className="text-xs font-semibold text-[#191B23] dark:text-[#EEF2FF]">{tpl.name}</p>
+                    <p className="text-[11px] text-[#6B7280] dark:text-[#7E96C4] line-clamp-2 mt-0.5">
                       {tpl.description}
                     </p>
                   </button>
@@ -1294,8 +1299,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
           </div>
         </div>
 
-        {/* Center: Interactive Tools (Select / Connect / Pan / Undo / Redo / Grid) */}
-        <div className="hidden xl:flex items-center gap-1 p-1 rounded-xl bg-[#EFECE3] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800">
+        {/* Center: Essential Canvas Modes (Mover / Conectar / Lienzo + Undo / Redo / Grid) */}
+        <div className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-[#EDE8DC] dark:bg-[#0C152B] border border-[#D8D0BE] dark:border-[#1E335C]">
           <button
             type="button"
             onClick={() => {
@@ -1303,10 +1308,10 @@ export const DerEditor: React.FC<DerEditorProps> = ({
               setConnectStartNodeId(null);
             }}
             title="Seleccionar y mover objetos"
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               toolMode === 'select'
-                ? 'bg-sky-500 text-white dark:text-slate-950 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#2563EB] text-white'
+                : 'text-[#434655] dark:text-[#A9BCE0] hover:text-[#191B23] dark:hover:text-[#EEF2FF] hover:bg-[#E2DBCC] dark:hover:bg-[#182B54]'
             }`}
           >
             <MousePointer2 className="w-3.5 h-3.5" />
@@ -1319,11 +1324,11 @@ export const DerEditor: React.FC<DerEditorProps> = ({
               setToolMode('connect');
               setConnectStartNodeId(null);
             }}
-            title="Conectar cualquier objeto con otro (clic en origen y clic en destino)"
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+            title="Conectar cualquier objeto con otro"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               toolMode === 'connect'
-                ? 'bg-sky-500 text-white dark:text-slate-950 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#2563EB] text-white'
+                : 'text-[#434655] dark:text-[#A9BCE0] hover:text-[#191B23] dark:hover:text-[#EEF2FF] hover:bg-[#E2DBCC] dark:hover:bg-[#182B54]'
             }`}
           >
             <Spline className="w-3.5 h-3.5" />
@@ -1337,80 +1342,69 @@ export const DerEditor: React.FC<DerEditorProps> = ({
               setConnectStartNodeId(null);
             }}
             title="Arrastrar lienzo"
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
               toolMode === 'pan'
-                ? 'bg-sky-500 text-white dark:text-slate-950 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#2563EB] text-white'
+                : 'text-[#434655] dark:text-[#A9BCE0] hover:text-[#191B23] dark:hover:text-[#EEF2FF] hover:bg-[#E2DBCC] dark:hover:bg-[#182B54]'
             }`}
           >
             <Hand className="w-3.5 h-3.5" />
             <span>Lienzo</span>
           </button>
 
-          <div className="w-px h-4 bg-[#DCD6C7] dark:bg-slate-700 mx-1" />
+          <span className="w-px h-5 bg-[#D8D0BE] dark:bg-[#1E335C] mx-1" aria-hidden="true" />
 
           <button
             type="button"
             onClick={handleUndo}
             disabled={historyIdx <= 0}
             title="Deshacer (Ctrl+Z)"
-            className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 disabled:opacity-35 transition"
+            className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#434655] dark:text-[#A9BCE0] hover:text-[#2563EB] dark:hover:text-[#60A5FA] disabled:opacity-35 transition-colors"
           >
-            <Undo2 className="w-3.5 h-3.5" />
+            <Undo2 className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={handleRedo}
             disabled={historyIdx >= history.length - 1}
             title="Rehacer (Ctrl+Y)"
-            className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800 disabled:opacity-35 transition"
+            className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-[#434655] dark:text-[#A9BCE0] hover:text-[#2563EB] dark:hover:text-[#60A5FA] disabled:opacity-35 transition-colors"
           >
-            <Redo2 className="w-3.5 h-3.5" />
+            <Redo2 className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={() => setShowGrid((g) => !g)}
             title="Mostrar/ocultar cuadrícula"
-            className={`p-1.5 rounded-lg transition ${
+            className={`w-8 h-8 inline-flex items-center justify-center rounded-lg transition-colors ${
               showGrid
-                ? 'text-sky-600 dark:text-sky-400 bg-sky-500/10'
-                : 'text-slate-500 hover:bg-white/60 dark:hover:bg-slate-800'
+                ? 'text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/12'
+                : 'text-[#6B7280] hover:text-[#191B23] dark:hover:text-white'
             }`}
           >
-            <Grid className="w-3.5 h-3.5" />
+            <Grid className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Right: Navigation + Export PDF + Save/Load + Theme */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        {/* Right: Theme + Consultas + Export PDF + More */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title={theme === 'dark' ? 'Cambiar a modo claro beige' : 'Cambiar a modo oscuro azul'}
+            className="p-2 rounded-lg bg-[#EDE8DC] hover:bg-[#E2DBCC] dark:bg-[#111E3C] dark:hover:bg-[#182B54] border border-[#D8D0BE] dark:border-[#243B6B] text-[#434655] dark:text-[#93C5FD] transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
           <button
             type="button"
             onClick={onNavigateSandbox}
-            title="Ir al Sandbox SQL"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#EFECE3] hover:bg-[#E5E0D3] dark:bg-[#0b162c] dark:hover:bg-[#132547] border border-[#DCD6C7] dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
+            title="Ir a Consultas"
+            className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#EDE8DC] hover:bg-[#E2DBCC] dark:bg-[#111E3C] dark:hover:bg-[#182B54] text-[#191B23] dark:text-[#E8EEFF] border border-[#D8D0BE] dark:border-[#243B6B] hover:border-[#2563EB] dark:hover:border-[#60A5FA] text-xs font-semibold transition-colors whitespace-nowrap"
           >
-            <Database className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-            <span className="hidden md:inline">Sandbox SQL</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onNavigateLanding}
-            title="Inicio"
-            className="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-[#EFECE3] dark:hover:bg-slate-800 transition"
-          >
-            <Home className="w-4 h-4" />
-          </button>
-
-          {/* Primary Export PDF Button */}
-          <button
-            type="button"
-            onClick={handleExportPdf}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold text-xs shadow-md shadow-sky-500/20 transition"
-            title="Exportar todo el diagrama completo a PDF"
-          >
-            <FileDown className="w-3.5 h-3.5" />
-            <span>Exportar PDF</span>
+            <Terminal className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
+            <span>Consultas</span>
           </button>
 
           {/* Extra Export / Save / Load menu */}
@@ -1421,23 +1415,23 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 setIsExportMenuOpen((v) => !v);
                 setIsTemplatesOpen(false);
               }}
-              title="Más opciones de guardado y exportación"
-              className="p-1.5 rounded-lg bg-[#EFECE3] hover:bg-[#E5E0D3] dark:bg-[#0b162c] dark:hover:bg-[#132547] border border-[#DCD6C7] dark:border-slate-800 text-slate-700 dark:text-slate-300 transition"
+              title="Más opciones (PNG, SVG, Guardar/Cargar JSON)"
+              className="p-2 rounded-lg bg-[#EDE8DC] hover:bg-[#E2DBCC] dark:bg-[#111E3C] dark:hover:bg-[#182B54] border border-[#D8D0BE] dark:border-[#243B6B] text-[#434655] dark:text-[#A9BCE0] transition-colors"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-4 h-4" />
             </button>
 
             {isExportMenuOpen && (
-              <div className="absolute right-0 top-full mt-1.5 w-48 bg-[#FAF8F3] dark:bg-[#071022] border border-[#DCD6C7] dark:border-slate-800 rounded-xl shadow-2xl p-1.5 z-50 space-y-1 text-xs">
+              <div className="absolute right-0 top-full mt-1.5 w-48 bg-[#FAF7F0] dark:bg-[#0C152B] border border-[#D8D0BE] dark:border-[#243B6B] rounded-xl shadow-2xl p-1.5 z-50 space-y-1 text-xs">
                 <button
                   type="button"
                   onClick={() => {
                     handleExportPng();
                     setIsExportMenuOpen(false);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-[#0b162c] text-slate-800 dark:text-slate-200 transition"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] text-[#191B23] dark:text-[#EEF2FF] transition-colors"
                 >
-                  <ImageIcon className="w-3.5 h-3.5 text-sky-500" />
+                  <ImageIcon className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                   <span>Descargar PNG</span>
                 </button>
                 <button
@@ -1446,21 +1440,21 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     handleExportSvg();
                     setIsExportMenuOpen(false);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-[#0b162c] text-slate-800 dark:text-slate-200 transition"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] text-[#191B23] dark:text-[#EEF2FF] transition-colors"
                 >
-                  <FileDown className="w-3.5 h-3.5 text-sky-500" />
+                  <FileDown className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                   <span>Descargar SVG</span>
                 </button>
-                <div className="border-t border-[#E2DDD0] dark:border-slate-800 my-1" />
+                <div className="border-t border-[#D8D0BE] dark:border-[#1E335C] my-1" />
                 <button
                   type="button"
                   onClick={() => {
                     handleSaveJson();
                     setIsExportMenuOpen(false);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-[#0b162c] text-slate-800 dark:text-slate-200 transition"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] text-[#191B23] dark:text-[#EEF2FF] transition-colors"
                 >
-                  <Save className="w-3.5 h-3.5 text-sky-500" />
+                  <Save className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                   <span>Guardar JSON</span>
                 </button>
                 <button
@@ -1469,48 +1463,41 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     fileInputRef.current?.click();
                     setIsExportMenuOpen(false);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-[#0b162c] text-slate-800 dark:text-slate-200 transition"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] text-[#191B23] dark:text-[#EEF2FF] transition-colors"
                 >
-                  <FolderOpen className="w-3.5 h-3.5 text-sky-500" />
+                  <FolderOpen className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                   <span>Cargar JSON</span>
                 </button>
               </div>
             )}
           </div>
 
+          {/* Primary Export PDF Button */}
           <button
             type="button"
-            onClick={onToggleTheme}
-            title={theme === 'dark' ? 'Cambiar a modo claro beige' : 'Cambiar a modo oscuro'}
-            className="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-[#EFECE3] dark:hover:bg-slate-800 transition"
+            onClick={handleExportPdf}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] text-white font-bold text-xs shadow-sm shadow-blue-600/25 transition-colors whitespace-nowrap"
+            title="Exportar todo el diagrama completo a PDF"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4 text-sky-400" /> : <Moon className="w-4 h-4" />}
+            <FileDown className="w-4 h-4" />
+            <span>Exportar PDF</span>
           </button>
         </div>
       </header>
 
-      {/* MAIN 3-PANEL STUDIO BODY */}
+      {/* 3-COLUMN MINIMAL DER STUDIO */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
-        {/* LEFT PALETTE: ALL DER OBJECTS FROM PDF */}
-        <aside className="w-60 sm:w-64 shrink-0 border-r border-[#E2DDD0] dark:border-slate-800 bg-[#FAF8F3] dark:bg-[#071022] flex flex-col overflow-hidden">
-          <div className="px-3.5 py-2.5 border-b border-[#E2DDD0] dark:border-slate-800">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-              Componentes DER
-            </h2>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-              Arrastra un objeto al espacio gris o haz clic para insertarlo.
-            </p>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-3 space-y-4">
+        {/* LEFT COMPACT PALETTE (sandboxsql_diagramador_der.html style) */}
+        <aside className="w-56 sm:w-60 shrink-0 border-r border-[#D8D0BE] dark:border-[#1E335C] bg-[#EDE8DC] dark:bg-[#0C152B] flex flex-col overflow-hidden">
+          <div className="flex-1 overflow-y-auto p-4 space-y-5">
             {PALETTE_CATEGORIES.map((category) => {
               const items = DER_PALETTE_ITEMS.filter((i) => i.category === category);
               return (
-                <div key={category} className="space-y-1.5">
-                  <h3 className="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 px-1">
+                <div key={category} className="flex flex-col gap-2">
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#7E96C4]">
                     {category}
                   </h3>
-                  <div className="space-y-1.5">
+                  <div className="flex flex-col gap-1.5">
                     {items.map((item) => (
                       <div
                         key={item.type}
@@ -1520,20 +1507,15 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                           e.dataTransfer.effectAllowed = 'copy';
                         }}
                         onClick={() => addNodeAtCenter(item.type)}
-                        className="flex items-center gap-2.5 p-2 rounded-xl bg-[#F2EFE7] dark:bg-[#0b162c] hover:bg-sky-500/15 dark:hover:bg-sky-500/15 border border-[#E2DDD0] dark:border-slate-800 hover:border-sky-400 cursor-grab active:cursor-grabbing transition group"
-                        title={`Arrastrar o hacer clic para agregar: ${item.title}`}
+                        className="px-2.5 py-2 rounded-lg bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B] hover:border-[#2563EB] dark:hover:border-[#60A5FA] flex items-center gap-2.5 cursor-grab active:cursor-grabbing transition-colors group"
+                        title={`${item.subtitle} · Arrastra o haz clic`}
                       >
-                        <div className="text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
+                        <div className="text-[#191B23] dark:text-[#E8EEFF] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors shrink-0">
                           <PaletteShapePreview type={item.type} theme={theme} />
                         </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
-                            {item.title}
-                          </p>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                            {item.subtitle}
-                          </p>
-                        </div>
+                        <span className="text-xs font-semibold text-[#191B23] dark:text-[#EEF2FF] truncate">
+                          {item.title}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -1581,13 +1563,13 @@ export const DerEditor: React.FC<DerEditorProps> = ({
             setEditingNodeId(null);
             if (toolMode === 'connect') setConnectStartNodeId(null);
           }}
-          className="flex-1 relative overflow-hidden bg-[#E5E7EB] dark:bg-[#252b38]"
+          className="flex-1 relative overflow-hidden bg-[#E5E7EB] dark:bg-[#040914]"
           style={{
             cursor: panning ? 'grabbing' : toolMode === 'pan' ? 'grab' : toolMode === 'connect' ? 'crosshair' : 'default',
             backgroundImage: showGrid
               ? theme === 'dark'
-                ? 'radial-gradient(rgba(148,163,184,0.22) 1px, transparent 1px)'
-                : 'radial-gradient(rgba(15,23,42,0.16) 1px, transparent 1px)'
+                ? 'radial-gradient(rgba(96, 165, 250, 0.28) 1px, transparent 1px)'
+                : 'radial-gradient(rgba(25, 27, 35, 0.18) 1px, transparent 1px)'
               : 'none',
             backgroundSize: `${20 * zoom}px ${20 * zoom}px`,
             backgroundPosition: `${pan.x}px ${pan.y}px`,
@@ -1631,6 +1613,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       setSelectedEdgeId(edge.id);
                       setSelectedNodeId(null);
                       setEditingNodeId(null);
+                      setInspectorTab('props');
                     }}
                     style={{ cursor: 'pointer' }}
                   >
@@ -1785,12 +1768,12 @@ export const DerEditor: React.FC<DerEditorProps> = ({
             })()}
 
           {/* Bottom-Left Floating Zoom & View Controls */}
-          <div className="absolute bottom-4 left-4 z-20 flex items-center gap-1 p-1 rounded-xl bg-[#FAF8F3]/95 dark:bg-[#071022]/95 border border-[#DCD6C7] dark:border-slate-700 shadow-lg text-xs">
+          <div className="absolute bottom-4 left-4 z-20 flex items-center gap-1 p-1 rounded-xl bg-[#FAF7F0]/95 dark:bg-[#111E3C]/95 border border-[#D8D0BE] dark:border-[#243B6B] shadow-lg text-xs">
             <button
               type="button"
               onClick={() => setZoom((z) => Number(Math.max(0.3, z - 0.1).toFixed(2)))}
               title="Alejar"
-              className="p-1.5 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition"
+              className="p-1.5 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] text-[#434655] dark:text-[#A9BCE0] transition-colors"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
@@ -1798,7 +1781,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
               type="button"
               onClick={() => setZoom(1)}
               title="Restablecer zoom 100%"
-              className="px-2 py-1 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-slate-800 font-mono font-semibold text-slate-800 dark:text-slate-200 min-w-[3.2rem] text-center"
+              className="px-2 py-1 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] font-mono font-semibold text-[#191B23] dark:text-[#EEF2FF] min-w-[3.2rem] text-center tabular-nums"
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -1806,16 +1789,16 @@ export const DerEditor: React.FC<DerEditorProps> = ({
               type="button"
               onClick={() => setZoom((z) => Number(Math.min(2.4, z + 0.1).toFixed(2)))}
               title="Acercar"
-              className="p-1.5 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition"
+              className="p-1.5 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] text-[#434655] dark:text-[#A9BCE0] transition-colors"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <div className="w-px h-4 bg-[#DCD6C7] dark:bg-slate-700 mx-0.5" />
+            <div className="w-px h-4 bg-[#D8D0BE] dark:bg-[#243B6B] mx-0.5" />
             <button
               type="button"
               onClick={handleFitView}
               title="Encuadrar todo el diagrama"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-[#EFECE3] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium transition"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-[#EDE8DC] dark:hover:bg-[#182B54] text-[#434655] dark:text-[#A9BCE0] hover:text-[#2563EB] dark:hover:text-[#60A5FA] font-medium transition-colors"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Encuadrar</span>
@@ -1823,11 +1806,11 @@ export const DerEditor: React.FC<DerEditorProps> = ({
           </div>
 
           {/* Mobile/Compact Tool Switcher */}
-          <div className="xl:hidden absolute top-3 left-3 z-20 flex items-center gap-1 p-1 rounded-xl bg-[#FAF8F3]/95 dark:bg-[#071022]/95 border border-[#DCD6C7] dark:border-slate-700 shadow-lg">
+          <div className="lg:hidden absolute top-3 left-3 z-20 flex items-center gap-1 p-1 rounded-xl bg-[#FAF7F0]/95 dark:bg-[#111E3C]/95 border border-[#D8D0BE] dark:border-[#243B6B] shadow-lg">
             <button
               type="button"
               onClick={() => setToolMode('select')}
-              className={`p-1.5 rounded-lg ${toolMode === 'select' ? 'bg-sky-500 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+              className={`p-1.5 rounded-lg ${toolMode === 'select' ? 'bg-[#2563EB] text-white' : 'text-[#434655] dark:text-[#A9BCE0]'}`}
               title="Mover"
             >
               <MousePointer2 className="w-3.5 h-3.5" />
@@ -1835,7 +1818,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
             <button
               type="button"
               onClick={() => setToolMode('connect')}
-              className={`p-1.5 rounded-lg ${toolMode === 'connect' ? 'bg-sky-500 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+              className={`p-1.5 rounded-lg ${toolMode === 'connect' ? 'bg-[#2563EB] text-white' : 'text-[#434655] dark:text-[#A9BCE0]'}`}
               title="Conectar"
             >
               <Spline className="w-3.5 h-3.5" />
@@ -1843,7 +1826,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
             <button
               type="button"
               onClick={() => setToolMode('pan')}
-              className={`p-1.5 rounded-lg ${toolMode === 'pan' ? 'bg-sky-500 text-white' : 'text-slate-600 dark:text-slate-300'}`}
+              className={`p-1.5 rounded-lg ${toolMode === 'pan' ? 'bg-[#2563EB] text-white' : 'text-[#434655] dark:text-[#A9BCE0]'}`}
               title="Mover lienzo"
             >
               <Hand className="w-3.5 h-3.5" />
@@ -1851,9 +1834,46 @@ export const DerEditor: React.FC<DerEditorProps> = ({
           </div>
         </main>
 
-        {/* RIGHT INSPECTOR PANEL: TYPOGRAPHY, SIZE, ARROWHEADS, CARDINALITY */}
-        <aside className="w-64 sm:w-72 shrink-0 border-l border-[#E2DDD0] dark:border-slate-800 bg-[#FAF8F3] dark:bg-[#071022] flex flex-col overflow-y-auto">
-          {selectedNode ? (
+        {/* RIGHT MINIMAL INSPECTOR (sandboxsql_diagramador_der.html 2-tab style) */}
+        <aside className="w-72 lg:w-80 shrink-0 border-l border-[#D8D0BE] dark:border-[#1E335C] bg-[#EDE8DC] dark:bg-[#0C152B] flex flex-col justify-between overflow-hidden">
+          {/* Top Segmented Switcher: Propiedades | Guía */}
+          <div className="p-3.5 pb-0 shrink-0">
+            <div
+              role="tablist"
+              aria-label="Panel derecho"
+              className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B]"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inspectorTab === 'props'}
+                onClick={() => setInspectorTab('props')}
+                className={`py-1.5 rounded-md text-xs font-semibold transition-colors ${
+                  inspectorTab === 'props'
+                    ? 'bg-[#2563EB] text-white'
+                    : 'text-[#434655] dark:text-[#A9BCE0] hover:text-[#191B23] dark:hover:text-[#EEF2FF]'
+                }`}
+              >
+                Propiedades
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={inspectorTab === 'guia'}
+                onClick={() => setInspectorTab('guia')}
+                className={`py-1.5 rounded-md text-xs font-semibold transition-colors ${
+                  inspectorTab === 'guia'
+                    ? 'bg-[#2563EB] text-white'
+                    : 'text-[#434655] dark:text-[#A9BCE0] hover:text-[#191B23] dark:hover:text-[#EEF2FF]'
+                }`}
+              >
+                Guía
+              </button>
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto">
+          {inspectorTab === 'props' && selectedNode ? (
             <div className="p-3.5 space-y-4 text-xs">
               <div className="flex items-center justify-between border-b border-[#E2DDD0] dark:border-slate-800 pb-2.5">
                 <div className="flex items-center gap-1.5">
@@ -1888,7 +1908,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                   value={selectedNode.label}
                   onChange={(e) => updateNode(selectedNode.id, { label: e.target.value })}
                   placeholder="Escribe el nombre..."
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
                 />
               </div>
 
@@ -1906,7 +1926,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       patch.underline = 'none';
                     updateNode(selectedNode.id, patch);
                   }}
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
                 >
                   {DER_PALETTE_ITEMS.map((item) => (
                     <option key={item.type} value={item.type}>
@@ -1954,7 +1974,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     max={48}
                     value={selectedNode.fontSize}
                     onChange={(e) => updateNode(selectedNode.id, { fontSize: Number(e.target.value) })}
-                    className="w-full accent-sky-500 cursor-pointer"
+                    className="w-full accent-[#2563EB] cursor-pointer"
                   />
                 </div>
 
@@ -1973,8 +1993,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       onClick={() => updateNode(selectedNode.id, { fontFamily: f.id })}
                       className={`py-1 rounded-lg border text-[11px] font-medium transition ${
                         selectedNode.fontFamily === f.id
-                          ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950 font-semibold'
-                          : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                          ? 'bg-[#2563EB] border-[#2563EB] text-white font-semibold'
+                          : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B] text-slate-700 dark:text-slate-300'
                       }`}
                     >
                       {f.label}
@@ -1994,8 +2014,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     title="Negrita"
                     className={`py-1.5 rounded-lg border flex items-center justify-center transition ${
                       selectedNode.fontWeight === 'bold'
-                        ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950'
-                        : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800'
+                        ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                        : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B]'
                     }`}
                   >
                     <Bold className="w-3.5 h-3.5" />
@@ -2010,8 +2030,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     title="Cursiva"
                     className={`py-1.5 rounded-lg border flex items-center justify-center transition ${
                       selectedNode.fontStyle === 'italic'
-                        ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950'
-                        : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800'
+                        ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                        : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B]'
                     }`}
                   >
                     <Italic className="w-3.5 h-3.5" />
@@ -2026,8 +2046,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     title="Subrayado continuo (Clave Primaria)"
                     className={`py-1.5 rounded-lg border flex items-center justify-center transition ${
                       selectedNode.underline === 'solid'
-                        ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950'
-                        : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800'
+                        ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                        : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B]'
                     }`}
                   >
                     <Underline className="w-3.5 h-3.5" />
@@ -2042,8 +2062,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     title="Subrayado punteado (Clave Parcial / Determinante)"
                     className={`py-1.5 rounded-lg border font-mono text-[11px] font-bold transition ${
                       selectedNode.underline === 'dashed'
-                        ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950'
-                        : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800'
+                        ? 'bg-[#2563EB] border-[#2563EB] text-white'
+                        : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B]'
                     }`}
                   >
                     U--
@@ -2067,7 +2087,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       onChange={(e) =>
                         updateNode(selectedNode.id, { width: Math.max(50, Number(e.target.value) || 50) })
                       }
-                      className="w-full mt-0.5 px-2 py-1 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 font-mono"
+                      className="w-full mt-0.5 px-2 py-1 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] font-mono"
                     />
                   </div>
                   <div>
@@ -2080,77 +2100,145 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       onChange={(e) =>
                         updateNode(selectedNode.id, { height: Math.max(30, Number(e.target.value) || 30) })
                       }
-                      className="w-full mt-0.5 px-2 py-1 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 font-mono"
+                      className="w-full mt-0.5 px-2 py-1 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] font-mono"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Colors & Border */}
-              <div className="space-y-2 pt-2 border-t border-[#E2DDD0] dark:border-slate-800">
-                <label className="font-bold text-slate-800 dark:text-slate-200 block">Colores y Borde</label>
-                <div className="grid grid-cols-3 gap-2">
-                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
-                    <span>Texto</span>
-                    <input
-                      type="color"
-                      value={resolveInkColor(selectedNode.textColor)}
-                      onChange={(e) => updateNode(selectedNode.id, { textColor: e.target.value })}
-                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7] dark:border-slate-700 bg-transparent"
-                    />
-                  </label>
-                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
-                    <span>Relleno</span>
-                    <input
-                      type="color"
-                      value={
-                        resolveFillColor(selectedNode.fillColor, selectedNode.type === 'aggregation').startsWith('#')
-                          ? resolveFillColor(selectedNode.fillColor, selectedNode.type === 'aggregation')
-                          : isDark
-                            ? '#0b162c'
-                            : '#FAF8F3'
-                      }
-                      onChange={(e) => updateNode(selectedNode.id, { fillColor: e.target.value })}
-                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7] dark:border-slate-700 bg-transparent"
-                    />
-                  </label>
-                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
-                    <span>Borde</span>
-                    <input
-                      type="color"
-                      value={
-                        selectedNode.strokeColor.startsWith('#')
-                          ? resolveInkColor(selectedNode.strokeColor)
-                          : isDark
-                            ? '#e2e8f0'
-                            : '#0f172a'
-                      }
-                      onChange={(e) => updateNode(selectedNode.id, { strokeColor: e.target.value })}
-                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7] dark:border-slate-700 bg-transparent"
-                    />
-                  </label>
+              {/* Colors & Border (Unified 3-tab selector + left-aligned picker so it never clips off-screen) */}
+              <div className="space-y-2.5 pt-2 border-t border-[#D8D0BE] dark:border-[#1E335C]">
+                <label className="font-bold text-[#191B23] dark:text-[#EEF2FF] block">Colores y Borde</label>
+
+                {/* Target Tabs: Texto | Relleno | Borde */}
+                <div className="grid grid-cols-3 gap-1">
+                  {(
+                    [
+                      {
+                        id: 'text',
+                        label: 'Texto',
+                        preview: resolveInkColor(selectedNode.textColor),
+                      },
+                      {
+                        id: 'fill',
+                        label: 'Relleno',
+                        preview: resolveFillColor(selectedNode.fillColor, selectedNode.type === 'aggregation'),
+                      },
+                      {
+                        id: 'stroke',
+                        label: 'Borde',
+                        preview:
+                          selectedNode.strokeColor === 'transparent'
+                            ? 'transparent'
+                            : resolveInkColor(selectedNode.strokeColor),
+                      },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveColorTarget(tab.id)}
+                      className={`py-1.5 px-1.5 rounded-lg border text-[11px] font-medium flex items-center justify-center gap-1.5 transition-colors ${
+                        activeColorTarget === tab.id
+                          ? 'bg-[#2563EB] border-[#2563EB] text-white font-semibold'
+                          : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B] text-[#434655] dark:text-[#A9BCE0]'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 rounded-full border border-slate-400/70 shrink-0"
+                        style={{
+                          backgroundColor: tab.preview === 'transparent' ? 'transparent' : tab.preview,
+                        }}
+                      />
+                      <span>{tab.label}</span>
+                    </button>
+                  ))}
                 </div>
 
-                {/* Quick Fill Swatches */}
-                <div className="flex items-center gap-1 flex-wrap pt-1">
-                  {COLOR_SWATCHES.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => updateNode(selectedNode.id, { fillColor: c })}
-                      style={{ backgroundColor: c }}
-                      title={`Relleno ${c}`}
-                      className="w-5 h-5 rounded-full border border-slate-400/60 hover:scale-110 transition"
-                    />
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() => updateNode(selectedNode.id, { fillColor: 'transparent' })}
-                    className="px-1.5 py-0.5 rounded text-[10px] border border-[#DCD6C7] dark:border-slate-700 hover:bg-sky-500/10"
-                  >
-                    Sin fondo
-                  </button>
-                </div>
+                {/* Left-aligned Native Color Picker + Hex + Auto/Transparent Controls */}
+                {(() => {
+                  const currentVal =
+                    activeColorTarget === 'text'
+                      ? resolveInkColor(selectedNode.textColor)
+                      : activeColorTarget === 'fill'
+                        ? resolveFillColor(selectedNode.fillColor, selectedNode.type === 'aggregation')
+                        : selectedNode.strokeColor === 'transparent'
+                          ? 'transparent'
+                          : resolveInkColor(selectedNode.strokeColor);
+
+                  const safeHex = currentVal.startsWith('#')
+                    ? currentVal
+                    : isDark
+                      ? activeColorTarget === 'fill'
+                        ? '#111E3C'
+                        : '#E8EEFF'
+                      : activeColorTarget === 'fill'
+                        ? '#FAF7F0'
+                        : '#0f172a';
+
+                  const applyColor = (nextColor: string) => {
+                    if (activeColorTarget === 'text') updateNode(selectedNode.id, { textColor: nextColor });
+                    else if (activeColorTarget === 'fill') updateNode(selectedNode.id, { fillColor: nextColor });
+                    else updateNode(selectedNode.id, { strokeColor: nextColor });
+                  };
+
+                  return (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="color"
+                          value={safeHex}
+                          onChange={(e) => applyColor(e.target.value)}
+                          title={`Elegir color personalizado de ${activeColorTarget}`}
+                          className="w-9 h-7 rounded-md cursor-pointer border border-[#D8D0BE] dark:border-[#243B6B] bg-transparent shrink-0"
+                        />
+                        <span className="font-mono text-[11px] text-[#434655] dark:text-[#A9BCE0] uppercase flex-1 truncate">
+                          {currentVal === 'transparent' ? 'Transparente' : safeHex}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (activeColorTarget === 'text') applyColor('#0f172a');
+                            else if (activeColorTarget === 'fill')
+                              applyColor(selectedNode.type === 'aggregation' ? 'rgba(255, 255, 255, 0.45)' : '#ffffff');
+                            else applyColor('#0f172a');
+                          }}
+                          title="Restaurar color automático según el tema"
+                          className="px-2 py-1 rounded-md text-[10px] font-semibold bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B] hover:border-[#2563EB] transition-colors"
+                        >
+                          Auto
+                        </button>
+                      </div>
+
+                      {/* Quick Swatches Grid */}
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {COLOR_SWATCHES.map((c) => (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() => applyColor(c)}
+                            style={{ backgroundColor: c }}
+                            title={`Aplicar ${c}`}
+                            className={`w-5 h-5 rounded-full border transition hover:scale-110 ${
+                              safeHex.toLowerCase() === c.toLowerCase()
+                                ? 'border-[#2563EB] ring-2 ring-[#2563EB]/40'
+                                : 'border-slate-400/70'
+                            }`}
+                          />
+                        ))}
+                        {activeColorTarget !== 'text' && (
+                          <button
+                            type="button"
+                            onClick={() => applyColor('transparent')}
+                            className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B] hover:border-[#2563EB] transition-colors"
+                          >
+                            {activeColorTarget === 'fill' ? 'Sin fondo' : 'Sin borde'}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Layer Order (essential for Aggregation boxes) */}
@@ -2174,7 +2262,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 </div>
               </div>
             </div>
-          ) : selectedEdge ? (
+          ) : inspectorTab === 'props' && selectedEdge ? (
             <div className="p-3.5 space-y-4 text-xs">
               <div className="flex items-center justify-between border-b border-[#E2DDD0] dark:border-slate-800 pb-2.5">
                 <div className="flex items-center gap-1.5">
@@ -2218,7 +2306,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     onChange={(e) =>
                       updateEdge(selectedEdge.id, { startMarker: e.target.value as ArrowHeadType })
                     }
-                    className="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+                    className="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
                   >
                     {ARROW_HEAD_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -2235,7 +2323,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     onChange={(e) =>
                       updateEdge(selectedEdge.id, { endMarker: e.target.value as ArrowHeadType })
                     }
-                    className="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+                    className="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
                   >
                     {ARROW_HEAD_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -2263,8 +2351,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       onClick={() => updateEdge(selectedEdge.id, { lineType: lt.id })}
                       className={`py-1 rounded-lg border text-[11px] font-medium transition ${
                         selectedEdge.lineType === lt.id
-                          ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950 font-semibold'
-                          : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800'
+                          ? 'bg-[#2563EB] border-[#2563EB] text-white font-semibold'
+                          : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B]'
                       }`}
                     >
                       {lt.label}
@@ -2286,8 +2374,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       onClick={() => updateEdge(selectedEdge.id, { strokeStyle: st.id })}
                       className={`py-1 rounded-lg border text-[11px] font-medium transition ${
                         selectedEdge.strokeStyle === st.id
-                          ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950 font-semibold'
-                          : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800'
+                          ? 'bg-[#2563EB] border-[#2563EB] text-white font-semibold'
+                          : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B]'
                       }`}
                     >
                       {st.label}
@@ -2306,7 +2394,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                   value={selectedEdge.cardinality}
                   onChange={(e) => updateEdge(selectedEdge.id, { cardinality: e.target.value })}
                   placeholder="Ej: 0..1, 1, 0..N, 1..N"
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 font-mono text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] font-mono text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
                 />
                 <div className="flex flex-wrap gap-1">
                   {CARDINALITY_PRESETS.map((card) => (
@@ -2316,8 +2404,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       onClick={() => updateEdge(selectedEdge.id, { cardinality: card })}
                       className={`px-2 py-0.5 rounded font-mono text-[11px] border transition ${
                         selectedEdge.cardinality === card
-                          ? 'bg-sky-500 border-sky-500 text-white dark:text-slate-950 font-bold'
-                          : 'bg-[#F2EFE7] dark:bg-[#0b162c] border-[#DCD6C7] dark:border-slate-800 hover:border-sky-400'
+                          ? 'bg-[#2563EB] border-[#2563EB] text-white font-bold'
+                          : 'bg-[#FAF7F0] dark:bg-[#111E3C] border-[#D8D0BE] dark:border-[#243B6B] hover:border-sky-400'
                       }`}
                     >
                       {card}
@@ -2343,7 +2431,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     value={selectedEdge.role}
                     onChange={(e) => updateEdge(selectedEdge.id, { role: e.target.value })}
                     placeholder="Opcional..."
-                    className="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#F2EFE7] dark:bg-[#020617] border border-[#DCD6C7] dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+                    className="w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#243B6B] text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
                   />
                 </div>
 
@@ -2377,69 +2465,107 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">Color de línea</span>
-                  <input
-                    type="color"
-                    value={resolveInkColor(selectedEdge.strokeColor)}
-                    onChange={(e) =>
-                      updateEdge(selectedEdge.id, {
-                        strokeColor: e.target.value,
-                        labelColor: e.target.value,
-                      })
-                    }
-                    className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7]"
-                  />
+                <div className="space-y-2 pt-1">
+                  <span className="text-[11px] font-semibold text-[#434655] dark:text-[#A9BCE0] block">
+                    Color de línea
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={resolveInkColor(selectedEdge.strokeColor)}
+                      onChange={(e) =>
+                        updateEdge(selectedEdge.id, {
+                          strokeColor: e.target.value,
+                          labelColor: e.target.value,
+                        })
+                      }
+                      className="w-9 h-7 rounded-md cursor-pointer border border-[#D8D0BE] dark:border-[#243B6B] bg-transparent shrink-0"
+                    />
+                    <span className="font-mono text-[11px] text-[#434655] dark:text-[#A9BCE0] uppercase flex-1">
+                      {resolveInkColor(selectedEdge.strokeColor)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateEdge(selectedEdge.id, { strokeColor: '#0f172a', labelColor: '#0f172a' })
+                      }
+                      className="px-2 py-1 rounded-md text-[10px] font-semibold bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B] hover:border-[#2563EB]"
+                    >
+                      Auto
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {COLOR_SWATCHES.slice(0, 8).map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => updateEdge(selectedEdge.id, { strokeColor: c, labelColor: c })}
+                        style={{ backgroundColor: c }}
+                        className="w-4 h-4 rounded-full border border-slate-400/70 hover:scale-110 transition"
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="p-4 space-y-4 text-xs">
-              <div className="border-b border-[#E2DDD0] dark:border-slate-800 pb-3">
-                <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                  Editor de Diagramas DER
-                </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                  Basado en el Teórico 2 (Modelo Entidad-Relación).
-                </p>
-              </div>
+            <div className="p-4 space-y-3.5 text-xs">
+              {inspectorTab === 'props' && !selectedNode && !selectedEdge && (
+                <div className="p-3 rounded-lg bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B] text-[#434655] dark:text-[#A9BCE0] leading-relaxed">
+                  Selecciona un objeto o una flecha en el lienzo para editar su texto, fuente, tamaño, puntas o cardinalidad.
+                </div>
+              )}
 
-              <div className="space-y-2.5 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                <div className="p-2.5 rounded-xl bg-[#F2EFE7] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800">
-                  <p className="font-bold text-slate-900 dark:text-white mb-0.5">1. Agregar objetos</p>
-                  <p>Arrastra cualquier figura desde la izquierda hacia el espacio gris, o haz clic para insertarla.</p>
+              <div className="space-y-2.5 text-[11px] text-[#434655] dark:text-[#A9BCE0] leading-relaxed">
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B]">
+                  <p className="font-bold text-[#191B23] dark:text-[#EEF2FF] mb-0.5">1. Agregar objetos</p>
+                  <p>Arrastra cualquier figura desde la izquierda hacia el lienzo, o haz clic para insertarla.</p>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-[#F2EFE7] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800">
-                  <p className="font-bold text-slate-900 dark:text-white mb-0.5">2. Conectar todo con todo</p>
-                  <p>Pasa el cursor sobre un objeto y arrastra desde cualquiera de sus 4 puntos celestes hacia otro objeto (o usa el botón <strong>Conectar</strong>).</p>
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B]">
+                  <p className="font-bold text-[#191B23] dark:text-[#EEF2FF] mb-0.5">2. Conectar todo con todo</p>
+                  <p>Arrastra desde cualquiera de los 4 puntos azules de un objeto hacia otro, o usa el modo <strong>Conectar</strong>.</p>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-[#F2EFE7] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800">
-                  <p className="font-bold text-slate-900 dark:text-white mb-0.5">3. Editar puntas y cardinalidad</p>
-                  <p>Haz clic sobre cualquier línea o flecha para elegir puntas de inicio/fin, cardinalidad (<code>0..1</code>, <code>1</code>, <code>0..N</code>, <code>1..N</code>) y roles.</p>
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B]">
+                  <p className="font-bold text-[#191B23] dark:text-[#EEF2FF] mb-0.5">3. Editar puntas y cardinalidad</p>
+                  <p>Haz clic sobre cualquier línea o flecha para editar puntas de inicio/fin, cardinalidad (<code>0..1</code>, <code>1</code>, <code>0..N</code>, <code>1..N</code>) y roles.</p>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-[#F2EFE7] dark:bg-[#0b162c] border border-[#E2DDD0] dark:border-slate-800">
-                  <p className="font-bold text-slate-900 dark:text-white mb-0.5">4. Texto, fuente y tamaño</p>
-                  <p>Haz doble clic en un objeto para escribir, arrastra sus esquinas para redimensionarlo, o ajusta su tipografía aquí.</p>
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#111E3C] border border-[#D8D0BE] dark:border-[#243B6B]">
+                  <p className="font-bold text-[#191B23] dark:text-[#EEF2FF] mb-0.5">4. Texto, fuente y PDF</p>
+                  <p>Haz doble clic para editar texto, arrastra las esquinas para redimensionar y exporta el diagrama completo en <strong>PDF</strong>.</p>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#E2DDD0] dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
+              <div className="pt-2 border-t border-[#D8D0BE] dark:border-[#1E335C] flex items-center justify-between text-[11px] font-mono text-[#6B7280] dark:text-[#7E96C4]">
                 <span>Objetos: {nodes.length}</span>
                 <span>Conexiones: {edges.length}</span>
               </div>
 
-              <label className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400 cursor-pointer">
+              <label className="flex items-center gap-2 text-[11px] text-[#434655] dark:text-[#A9BCE0] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={snapToGrid}
                   onChange={(e) => setSnapToGrid(e.target.checked)}
-                  className="accent-sky-500 rounded"
+                  className="accent-[#2563EB] rounded"
                 />
                 <span>Ajustar automáticamente a la cuadrícula</span>
               </label>
+            </div>
+          )}
+          </div>
+
+          {/* Pinned Bottom Action: Eliminar selección (sandboxsql_diagramador_der.html style) */}
+          {(selectedNode || selectedEdge) && (
+            <div className="p-3.5 border-t border-[#D8D0BE] dark:border-[#1E335C] shrink-0">
+              <button
+                type="button"
+                onClick={handleDeleteSelected}
+                className="w-full py-2 rounded-lg border border-[#D8D0BE] dark:border-[#243B6B] text-rose-600 dark:text-rose-400 hover:bg-rose-500/15 text-xs font-semibold transition-colors"
+              >
+                Eliminar selección
+              </button>
             </div>
           )}
         </aside>
