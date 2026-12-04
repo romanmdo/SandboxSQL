@@ -106,7 +106,8 @@ function renderArrowHeadJsx(
   angleDeg: number,
   color: string,
   strokeWidth: number,
-  key: string
+  key: string,
+  hollowFill = '#ffffff'
 ) {
   if (type === 'none') return null;
   const sw = Math.max(1.5, strokeWidth);
@@ -153,13 +154,13 @@ function renderArrowHeadJsx(
     case 'circle':
       return (
         <g key={key} transform={tf}>
-          <circle cx="-7" cy="0" r="5" fill="#ffffff" stroke={color} strokeWidth={sw} />
+          <circle cx="-7" cy="0" r="5" fill={hollowFill} stroke={color} strokeWidth={sw} />
         </g>
       );
     case 'diamond':
       return (
         <g key={key} transform={tf}>
-          <polygon points="0,0 -7,-5 -14,0 -7,5" fill="#ffffff" stroke={color} strokeWidth={sw} />
+          <polygon points="0,0 -7,-5 -14,0 -7,5" fill={hollowFill} stroke={color} strokeWidth={sw} />
         </g>
       );
     default:
@@ -167,33 +168,37 @@ function renderArrowHeadJsx(
   }
 }
 
-function PaletteShapePreview({ type }: { type: DerNodeType }) {
+function PaletteShapePreview({ type, theme }: { type: DerNodeType; theme: 'light' | 'dark' }) {
+  const shapeFill = theme === 'dark' ? '#071022' : '#FAF8F3';
+  const softFill = theme === 'dark' ? '#0f1f3d' : '#f1ede4';
+  const aggFill = theme === 'dark' ? 'rgba(15, 31, 61, 0.55)' : 'rgba(250, 248, 243, 0.65)';
+
   return (
     <svg viewBox="0 0 46 30" className="w-10 h-7 shrink-0">
       {type === 'entity' && (
-        <rect x="4" y="5" width="38" height="20" fill="#ffffff" stroke="currentColor" strokeWidth="1.8" />
+        <rect x="4" y="5" width="38" height="20" fill={shapeFill} stroke="currentColor" strokeWidth="1.8" />
       )}
       {type === 'weak-entity' && (
         <>
-          <rect x="3" y="4" width="40" height="22" fill="#ffffff" stroke="currentColor" strokeWidth="1.6" />
+          <rect x="3" y="4" width="40" height="22" fill={shapeFill} stroke="currentColor" strokeWidth="1.6" />
           <rect x="7" y="8" width="32" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" />
         </>
       )}
       {type === 'relationship' && (
-        <polygon points="23,3 42,15 23,27 4,15" fill="#ffffff" stroke="currentColor" strokeWidth="1.8" />
+        <polygon points="23,3 42,15 23,27 4,15" fill={shapeFill} stroke="currentColor" strokeWidth="1.8" />
       )}
       {type === 'weak-relationship' && (
         <>
-          <polygon points="23,2 43,15 23,28 3,15" fill="#ffffff" stroke="currentColor" strokeWidth="1.5" />
+          <polygon points="23,2 43,15 23,28 3,15" fill={shapeFill} stroke="currentColor" strokeWidth="1.5" />
           <polygon points="23,6 37,15 23,24 9,15" fill="none" stroke="currentColor" strokeWidth="1.3" />
         </>
       )}
       {type === 'attribute' && (
-        <ellipse cx="23" cy="15" rx="19" ry="11" fill="#ffffff" stroke="currentColor" strokeWidth="1.8" />
+        <ellipse cx="23" cy="15" rx="19" ry="11" fill={shapeFill} stroke="currentColor" strokeWidth="1.8" />
       )}
       {type === 'key-attribute' && (
         <>
-          <ellipse cx="23" cy="15" rx="19" ry="11" fill="#ffffff" stroke="currentColor" strokeWidth="1.8" />
+          <ellipse cx="23" cy="15" rx="19" ry="11" fill={shapeFill} stroke="currentColor" strokeWidth="1.8" />
           <line x1="12" y1="19" x2="34" y2="19" stroke="currentColor" strokeWidth="1.8" />
           <text x="23" y="15" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor">
             PK
@@ -202,7 +207,7 @@ function PaletteShapePreview({ type }: { type: DerNodeType }) {
       )}
       {type === 'partial-key' && (
         <>
-          <ellipse cx="23" cy="15" rx="19" ry="11" fill="#ffffff" stroke="currentColor" strokeWidth="1.8" />
+          <ellipse cx="23" cy="15" rx="19" ry="11" fill={shapeFill} stroke="currentColor" strokeWidth="1.8" />
           <line x1="11" y1="19" x2="35" y2="19" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 2" />
           <text x="23" y="15" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="currentColor">
             #id
@@ -211,7 +216,7 @@ function PaletteShapePreview({ type }: { type: DerNodeType }) {
       )}
       {type === 'multivalued-attr' && (
         <>
-          <ellipse cx="23" cy="15" rx="20" ry="11.5" fill="#ffffff" stroke="currentColor" strokeWidth="1.5" />
+          <ellipse cx="23" cy="15" rx="20" ry="11.5" fill={shapeFill} stroke="currentColor" strokeWidth="1.5" />
           <ellipse cx="23" cy="15" rx="16" ry="8" fill="none" stroke="currentColor" strokeWidth="1.3" />
         </>
       )}
@@ -221,7 +226,7 @@ function PaletteShapePreview({ type }: { type: DerNodeType }) {
           cy="15"
           rx="19"
           ry="11"
-          fill="#ffffff"
+          fill={shapeFill}
           stroke="currentColor"
           strokeWidth="1.8"
           strokeDasharray="4 3"
@@ -229,16 +234,16 @@ function PaletteShapePreview({ type }: { type: DerNodeType }) {
       )}
       {type === 'composite-attr' && (
         <>
-          <ellipse cx="23" cy="18" rx="14" ry="8" fill="#f8fafc" stroke="currentColor" strokeWidth="1.6" />
+          <ellipse cx="23" cy="18" rx="14" ry="8" fill={softFill} stroke="currentColor" strokeWidth="1.6" />
           <line x1="15" y1="11" x2="10" y2="5" stroke="currentColor" strokeWidth="1.3" />
           <line x1="31" y1="11" x2="36" y2="5" stroke="currentColor" strokeWidth="1.3" />
-          <circle cx="9" cy="4.5" r="2.5" fill="#ffffff" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="37" cy="4.5" r="2.5" fill="#ffffff" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="9" cy="4.5" r="2.5" fill={shapeFill} stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="37" cy="4.5" r="2.5" fill={shapeFill} stroke="currentColor" strokeWidth="1.2" />
         </>
       )}
       {type === 'isa' && (
         <>
-          <polygon points="23,3 40,26 6,26" fill="#ffffff" stroke="currentColor" strokeWidth="1.8" />
+          <polygon points="23,3 40,26 6,26" fill={shapeFill} stroke="currentColor" strokeWidth="1.8" />
           <text x="23" y="22" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor">
             ISA
           </text>
@@ -246,10 +251,10 @@ function PaletteShapePreview({ type }: { type: DerNodeType }) {
       )}
       {type === 'aggregation' && (
         <>
-          <rect x="3" y="4" width="40" height="22" fill="rgba(255,255,255,0.5)" stroke="currentColor" strokeWidth="1.5" />
-          <rect x="7" y="11" width="9" height="8" fill="#ffffff" stroke="currentColor" strokeWidth="1" />
-          <polygon points="23,9 28,15 23,21 18,15" fill="#ffffff" stroke="currentColor" strokeWidth="1" />
-          <rect x="30" y="11" width="9" height="8" fill="#ffffff" stroke="currentColor" strokeWidth="1" />
+          <rect x="3" y="4" width="40" height="22" fill={aggFill} stroke="currentColor" strokeWidth="1.5" />
+          <rect x="7" y="11" width="9" height="8" fill={shapeFill} stroke="currentColor" strokeWidth="1" />
+          <polygon points="23,9 28,15 23,21 18,15" fill={shapeFill} stroke="currentColor" strokeWidth="1" />
+          <rect x="30" y="11" width="9" height="8" fill={shapeFill} stroke="currentColor" strokeWidth="1" />
         </>
       )}
       {type === 'text' && (
@@ -883,18 +888,37 @@ export const DerEditor: React.FC<DerEditorProps> = ({
   const selectedNode = selectedNodeId ? nodeMap.get(selectedNodeId) ?? null : null;
   const selectedEdge = selectedEdgeId ? edges.find((e) => e.id === selectedEdgeId) ?? null : null;
 
+  // Theme-adaptive color resolvers: keep PDF printable (white/dark ink) while adapting the live canvas to Light/Dark mode!
+  const isDark = theme === 'dark';
+  const resolveFillColor = (color: string, isAgg = false): string => {
+    if (!isDark) return color === '#ffffff' ? '#FAF8F3' : color;
+    if (isAgg && color === 'rgba(255, 255, 255, 0.45)') return 'rgba(11, 22, 44, 0.55)';
+    if (color === '#ffffff' || color === '#f8fafc' || color === '#FAF8F3') return '#0b162c';
+    return color;
+  };
+  const resolveInkColor = (color: string): string => {
+    if (!isDark) return color;
+    if (color === '#0f172a') return '#e2e8f0';
+    return color;
+  };
+
   const renderSvgNode = (node: DerNode) => {
     const isSelected = node.id === selectedNodeId;
     const isConnectStart = node.id === connectStartNodeId;
     const isHovered = node.id === hoveredNodeId;
-    const { x, y, width: w, height: h, fillColor, strokeColor, strokeWidth } = node;
+    const { x, y, width: w, height: h, strokeWidth } = node;
+    const fillColor = resolveFillColor(node.fillColor, node.type === 'aggregation');
+    const strokeColor = node.strokeColor === 'transparent' ? 'transparent' : resolveInkColor(node.strokeColor);
+    const textColor = resolveInkColor(node.textColor);
     const cx = x + w / 2;
     const cy = y + h / 2;
 
     const activeStroke = isConnectStart
-      ? '#0ea5e9'
+      ? '#38bdf8'
       : isSelected
-        ? '#0284c7'
+        ? isDark
+          ? '#38bdf8'
+          : '#0284c7'
         : strokeColor;
 
     const lines = node.label.split('\n');
@@ -1070,7 +1094,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
               y={textY}
               textAnchor="middle"
               dominantBaseline="central"
-              fill={node.textColor}
+              fill={textColor}
               fontSize={node.fontSize}
               fontFamily={getFontFamilyCss(node.fontFamily)}
               fontWeight={node.fontWeight}
@@ -1089,7 +1113,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 y1={underlineY}
                 x2={cx + approxHalfWidth}
                 y2={underlineY}
-                stroke={node.textColor}
+                stroke={textColor}
                 strokeWidth={1.5}
                 strokeDasharray={node.underline === 'dashed' ? '4 3' : undefined}
                 className="pointer-events-none"
@@ -1127,8 +1151,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 width={9}
                 height={9}
                 rx={2}
-                fill="#ffffff"
-                stroke="#0284c7"
+                fill={isDark ? '#0b162c' : '#ffffff'}
+                stroke={isDark ? '#38bdf8' : '#0284c7'}
                 strokeWidth={1.8}
                 style={{ cursor: hnd.cur }}
                 onMouseDown={(e) => {
@@ -1160,7 +1184,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 cy={pt.y}
                 r={5.5}
                 fill={draftWire ? '#38bdf8' : '#0ea5e9'}
-                stroke="#ffffff"
+                stroke={isDark ? '#071022' : '#ffffff'}
                 strokeWidth={2}
                 style={{ cursor: 'crosshair' }}
                 onMouseDown={(e) => {
@@ -1500,7 +1524,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                         title={`Arrastrar o hacer clic para agregar: ${item.title}`}
                       >
                         <div className="text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
-                          <PaletteShapePreview type={item.type} />
+                          <PaletteShapePreview type={item.type} theme={theme} />
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
@@ -1594,7 +1618,9 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 const idx = siblings.findIndex((item) => item.id === edge.id);
                 const geom = computeEdgeGeometry(edge, s, t, idx, siblings.length);
                 const isSelected = edge.id === selectedEdgeId;
-                const strokeCol = isSelected ? '#0284c7' : edge.strokeColor;
+                const strokeCol = isSelected ? '#38bdf8' : resolveInkColor(edge.strokeColor);
+                const labelInk = resolveInkColor(edge.labelColor);
+                const hollowFill = isDark ? '#0b162c' : '#FAF8F3';
                 const combinedLabel = [edge.cardinality.trim(), edge.role.trim()].filter(Boolean).join(' · ');
 
                 return (
@@ -1651,7 +1677,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       geom.startAngle,
                       strokeCol,
                       edge.strokeWidth,
-                      `${edge.id}_start`
+                      `${edge.id}_start`,
+                      hollowFill
                     )}
                     {renderArrowHeadJsx(
                       edge.endMarker,
@@ -1660,7 +1687,8 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                       geom.endAngle,
                       strokeCol,
                       edge.strokeWidth,
-                      `${edge.id}_end`
+                      `${edge.id}_end`,
+                      hollowFill
                     )}
 
                     {/* Edge Cardinality & Role Pill */}
@@ -1672,17 +1700,17 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                           width={Math.max(26, combinedLabel.length * edge.labelFontSize * 0.62 + 12)}
                           height={edge.labelFontSize + 8}
                           rx={4}
-                          fill="#ffffff"
-                          fillOpacity={0.92}
-                          stroke={isSelected ? '#0284c7' : '#cbd5e1'}
-                          strokeWidth={isSelected ? 1.4 : 0.8}
+                          fill={isDark ? '#0b162c' : '#FAF8F3'}
+                          fillOpacity={0.95}
+                          stroke={isSelected ? '#38bdf8' : isDark ? '#334155' : '#cbd5e1'}
+                          strokeWidth={isSelected ? 1.4 : 0.9}
                         />
                         <text
                           x={geom.labelPos.x}
                           y={geom.labelPos.y}
                           textAnchor="middle"
                           dominantBaseline="central"
-                          fill={edge.labelColor}
+                          fill={labelInk}
                           fontSize={edge.labelFontSize}
                           fontFamily='Georgia, "Times New Roman", serif'
                           fontWeight="600"
@@ -1751,7 +1779,7 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                     fontSize: n.fontSize * zoom,
                     fontFamily: getFontFamilyCss(n.fontFamily),
                   }}
-                  className="z-30 bg-white/95 text-slate-900 text-center rounded-lg border-2 border-sky-500 shadow-xl px-2 py-1 resize-none focus:outline-none"
+                  className="z-30 bg-[#FAF8F3]/95 dark:bg-[#0b162c]/95 text-slate-900 dark:text-slate-100 text-center rounded-lg border-2 border-sky-500 shadow-xl px-2 py-1 resize-none focus:outline-none"
                 />
               );
             })()}
@@ -2062,31 +2090,43 @@ export const DerEditor: React.FC<DerEditorProps> = ({
               <div className="space-y-2 pt-2 border-t border-[#E2DDD0] dark:border-slate-800">
                 <label className="font-bold text-slate-800 dark:text-slate-200 block">Colores y Borde</label>
                 <div className="grid grid-cols-3 gap-2">
-                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 cursor-pointer">
+                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
                     <span>Texto</span>
                     <input
                       type="color"
-                      value={selectedNode.textColor}
+                      value={resolveInkColor(selectedNode.textColor)}
                       onChange={(e) => updateNode(selectedNode.id, { textColor: e.target.value })}
-                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7]"
+                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7] dark:border-slate-700 bg-transparent"
                     />
                   </label>
-                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 cursor-pointer">
+                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
                     <span>Relleno</span>
                     <input
                       type="color"
-                      value={selectedNode.fillColor.startsWith('#') ? selectedNode.fillColor : '#ffffff'}
+                      value={
+                        resolveFillColor(selectedNode.fillColor, selectedNode.type === 'aggregation').startsWith('#')
+                          ? resolveFillColor(selectedNode.fillColor, selectedNode.type === 'aggregation')
+                          : isDark
+                            ? '#0b162c'
+                            : '#FAF8F3'
+                      }
                       onChange={(e) => updateNode(selectedNode.id, { fillColor: e.target.value })}
-                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7]"
+                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7] dark:border-slate-700 bg-transparent"
                     />
                   </label>
-                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 cursor-pointer">
+                  <label className="flex flex-col items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400 cursor-pointer">
                     <span>Borde</span>
                     <input
                       type="color"
-                      value={selectedNode.strokeColor.startsWith('#') ? selectedNode.strokeColor : '#0f172a'}
+                      value={
+                        selectedNode.strokeColor.startsWith('#')
+                          ? resolveInkColor(selectedNode.strokeColor)
+                          : isDark
+                            ? '#e2e8f0'
+                            : '#0f172a'
+                      }
                       onChange={(e) => updateNode(selectedNode.id, { strokeColor: e.target.value })}
-                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7]"
+                      className="w-8 h-6 rounded cursor-pointer border border-[#DCD6C7] dark:border-slate-700 bg-transparent"
                     />
                   </label>
                 </div>
@@ -2338,10 +2378,10 @@ export const DerEditor: React.FC<DerEditorProps> = ({
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] text-slate-500">Color de línea</span>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">Color de línea</span>
                   <input
                     type="color"
-                    value={selectedEdge.strokeColor}
+                    value={resolveInkColor(selectedEdge.strokeColor)}
                     onChange={(e) =>
                       updateEdge(selectedEdge.id, {
                         strokeColor: e.target.value,
