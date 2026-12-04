@@ -9,9 +9,11 @@ import {
 } from 'lucide-react';
 import { SandboxLogo } from './SandboxLogo.tsx';
 import { ScrollReveal } from './ScrollReveal.tsx';
+import { QUERY_SECTION_ROUTES } from '../utils/routes.ts';
+import type { QueryLanguage } from '../types/database.ts';
 
 interface LandingPageProps {
-  onOpenStudio: () => void;
+  onOpenStudio: (language?: QueryLanguage) => void;
   onOpenDer: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
@@ -84,7 +86,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <button
               type="button"
-              onClick={onOpenStudio}
+              onClick={() => onOpenStudio('RA')}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] text-white transition-colors text-xs font-bold shadow-sm shadow-blue-600/25 whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
@@ -112,7 +114,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   type="button"
-                  onClick={onOpenStudio}
+                  onClick={() => onOpenStudio('RA')}
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#2563EB] dark:hover:bg-[#3B82F6] text-white font-semibold text-sm shadow-md shadow-blue-600/25 transition-colors"
                 >
                   <Terminal className="w-4 h-4" />
@@ -183,55 +185,39 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     Ejecuta y compara expresiones formales con traza paso a paso y equivalencias automáticas de Codd.
                   </p>
 
-                  {/* 5 Subsections Clean List */}
+                  {/* 5 Subsections Clean List (each with its own dedicated URL) */}
                   <ul className="divide-y divide-[#D8D0BE] dark:divide-[#243B6B] border-y border-[#D8D0BE] dark:border-[#243B6B]">
-                    <li className="py-3 flex items-center justify-between gap-4">
-                      <span className="font-semibold text-sm text-[#191B23] dark:text-[#EEF2FF]">
-                        Álgebra Relacional
-                      </span>
-                      <code className="font-mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
-                        σ · π · ⋈ · ÷
-                      </code>
-                    </li>
-                    <li className="py-3 flex items-center justify-between gap-4">
-                      <span className="font-semibold text-sm text-[#191B23] dark:text-[#EEF2FF]">
-                        Cálculo Relacional de Tuplas
-                      </span>
-                      <code className="font-mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
-                        {'{ t | P(t) }'}
-                      </code>
-                    </li>
-                    <li className="py-3 flex items-center justify-between gap-4">
-                      <span className="font-semibold text-sm text-[#191B23] dark:text-[#EEF2FF]">
-                        Cálculo Relacional de Dominios
-                      </span>
-                      <code className="font-mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
-                        {'{ <x₁, x₂> | P }'}
-                      </code>
-                    </li>
-                    <li className="py-3 flex items-center justify-between gap-4">
-                      <span className="font-semibold text-sm text-[#191B23] dark:text-[#EEF2FF]">
-                        Consultas SQL DML
-                      </span>
-                      <code className="font-mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
-                        SELECT · JOIN
-                      </code>
-                    </li>
-                    <li className="py-3 flex items-center justify-between gap-4">
-                      <span className="font-semibold text-sm text-[#191B23] dark:text-[#EEF2FF]">
-                        Consultas SQL DDL
-                      </span>
-                      <code className="font-mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA]">
-                        CREATE · ALTER
-                      </code>
-                    </li>
+                    {QUERY_SECTION_ROUTES.map((route) => (
+                      <li key={route.language}>
+                        <a
+                          href={route.path}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onOpenStudio(route.language);
+                          }}
+                          className="py-3 flex items-center justify-between gap-4 group hover:px-1.5 transition-all"
+                        >
+                          <div className="flex flex-col">
+                            <span className="font-semibold text-sm text-[#191B23] dark:text-[#EEF2FF] group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors">
+                              {route.title}
+                            </span>
+                            <span className="text-[11px] text-[#6B7280] dark:text-[#7E96C4]">
+                              {route.paradigmTag}
+                            </span>
+                          </div>
+                          <code className="font-mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] shrink-0">
+                            {route.path}
+                          </code>
+                        </a>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
                 <footer>
                   <button
                     type="button"
-                    onClick={onOpenStudio}
+                    onClick={() => onOpenStudio('RA')}
                     className="inline-flex items-center gap-2 text-sm font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
                   >
                     <span>Abrir estudio de Consultas</span>
@@ -328,7 +314,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex items-center gap-6 font-semibold">
             <button
               type="button"
-              onClick={onOpenStudio}
+              onClick={() => onOpenStudio('RA')}
               className="text-[#434655] dark:text-[#A9BCE0] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               Consultas

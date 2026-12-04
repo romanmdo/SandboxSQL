@@ -56,9 +56,9 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 dark:bg-black/85 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-      <div className="bg-[#FAF8F3] dark:bg-[#071022] border border-[#E2DDD0] dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-colors">
+      <div className="bg-[#FAF7F0] dark:bg-[#0C152B] border border-[#D8D0BE] dark:border-[#243B6B] rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-colors">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2DDD0] dark:border-slate-800 bg-[#F3EFE6] dark:bg-[#0b162c]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#D8D0BE] dark:border-[#1E335C] bg-[#EDE8DC] dark:bg-[#070D1F]">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800/70 flex items-center justify-center text-sky-600 dark:text-sky-400">
               <FileCode className="w-4 h-4" />
@@ -97,7 +97,7 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                   }}
                   className={`px-3 py-2 rounded-lg font-medium border text-center transition ${
                     exportMode === 'single'
-                      ? 'bg-sky-500 dark:bg-sky-500 border-sky-500 dark:border-sky-500 text-white dark:text-slate-950 font-semibold'
+                      ? 'bg-[#2563EB] border-[#2563EB] text-white font-semibold'
                       : 'bg-white dark:bg-[#0a1529] border-sky-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 disabled:opacity-40'
                   }`}
                 >
@@ -111,7 +111,7 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                   }}
                   className={`px-3 py-2 rounded-lg font-medium border text-center transition ${
                     exportMode === 'notebook'
-                      ? 'bg-sky-500 dark:bg-sky-500 border-sky-500 dark:border-sky-500 text-white dark:text-slate-950 font-semibold'
+                      ? 'bg-[#2563EB] border-[#2563EB] text-white font-semibold'
                       : 'bg-white dark:bg-[#0a1529] border-sky-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
@@ -128,7 +128,7 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                 type="text"
                 value={filename}
                 onChange={(e) => setFilename(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-[#F3EFE6] dark:bg-[#020617] border border-[#DDD7C8] dark:border-slate-800 text-slate-900 dark:text-slate-100 font-mono text-xs focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition"
+                className="w-full px-3 py-2 rounded-lg bg-[#F2EDE2] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#1E335C] text-slate-900 dark:text-slate-100 font-mono text-xs focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition"
               />
             </div>
           </div>
@@ -143,7 +143,7 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                 value={customTitle}
                 onChange={(e) => setCustomTitle(e.target.value)}
                 placeholder="Título personalizado..."
-                className="w-full px-3 py-2 rounded-lg bg-[#F3EFE6] dark:bg-[#020617] border border-[#DDD7C8] dark:border-slate-800 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition"
+                className="w-full px-3 py-2 rounded-lg bg-[#F2EDE2] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#1E335C] text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition"
               />
             </div>
           )}
@@ -157,14 +157,14 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
                 {mkdContent.split('\n').length} líneas
               </span>
             </div>
-            <pre className="p-3.5 rounded-xl bg-[#F3EFE6] dark:bg-[#020617] border border-[#E2DDD0] dark:border-slate-800 font-mono text-[11px] text-slate-800 dark:text-slate-200 max-h-56 overflow-y-auto leading-relaxed select-all">
+            <pre className="p-3.5 rounded-xl bg-[#F2EDE2] dark:bg-[#040914] border border-[#D8D0BE] dark:border-[#1E335C] font-mono text-[11px] text-slate-800 dark:text-slate-200 max-h-56 overflow-y-auto leading-relaxed select-all">
               {mkdContent}
             </pre>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[#E2DDD0] dark:border-slate-800 bg-[#F3EFE6] dark:bg-[#0b162c]">
+        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[#D8D0BE] dark:border-[#1E335C] bg-[#EDE8DC] dark:bg-[#070D1F]">
           <button
             type="button"
             onClick={handleCopy}
@@ -186,7 +186,7 @@ export const MkdExportModal: React.FC<MkdExportModalProps> = ({
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-semibold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold shadow-xs transition"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Descargar .mkd</span>
